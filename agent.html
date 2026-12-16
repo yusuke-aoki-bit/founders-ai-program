@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="googlebot" content="noindex,nofollow">
-<meta name="description" content="個別資料。オーケストレーション・ガードレール・エージェント設計を、図の上で動かして決める設計ボード。">
+<meta name="description" content="オーケストレーション・ガードレール・エージェント設計を、図の上で動かして決める設計ボードと120分の実習例。">
 <title>自分でエージェントを設計する｜AI実装講座</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>🧩</text></svg>">
 <link rel="stylesheet" href="assets/nav.css">
@@ -203,12 +203,12 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
 </style>
 
 <main class="pl">
-<p class="eyebrow">AI実装講座 1対1版 ／ 個別資料 ／ 2026年10月時点</p>
+<p class="eyebrow">AI実装講座 1対1版 ／ 実習用の資料 ／ 2026年10月時点</p>
 <h1>自分でエージェントを設計する</h1>
 <p class="lead">AIに仕事を任せる仕組みを、ご自身で設計して作っていけるようにするための資料です。文章で覚えるのではなく、<strong>図で見て、図の上で動かして</strong>決めます。下の設計ボードで組んだものが、そのまま設計書と、ChatGPTに入れる指示文になります。</p>
 
 <nav class="toc">
-  <a href="#today2h">今日の2時間</a>
+  <a href="#today2h">120分の実習例</a>
   <a href="#words">1｜3つの言葉を図でつかむ</a>
   <a href="#board">2｜設計ボード</a>
   <a href="#doc">3｜設計書と指示文</a>
@@ -216,8 +216,8 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
   <a href="#road">5｜これからの進め方</a>
 </nav>
 
-<h2 id="today2h"><span class="no">今日</span>今日の2時間</h2>
-<p class="h2sub">今日は、ご自身で手を動かしていただきます。講師は隣で手順をお伝えします。終わったら左の四角を押してください。2時間で、<strong>ご自身で設計したエージェントが1体、ChatGPTの中で動いている</strong>ところまで進めます。</p>
+<h2 id="today2h"><span class="no">実習</span>120分の実習例</h2>
+<p class="h2sub">ご自身で手を動かす実習の一例です。講師は隣で手順をお伝えします。終わった項目は左の四角を押してください。120分を目安に、<strong>ご自身で設計したエージェント1体をChatGPTの中で動かし、確かめる</strong>ことを目指します。取り組む範囲は、使える時間と環境に合わせて決めます。</p>
 <div class="today">
   <div class="prog"><span id="progTxt">0 / 7</span><span class="track"><i id="progBar"></i></span></div>
   <ol class="tl" id="tl">
@@ -227,9 +227,9 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     <li><button class="ck" aria-label="済みにする">✓</button><span class="tm">55〜80分</span><div><b>ChatGPTで箱を作る<span class="wh gpt">ChatGPT</span></b><span class="d">新規プロジェクトを作り、「03」の指示文をコピーして「指示」の欄に貼ります。資料を3本だけ入れ、メモリを「プロジェクト専用」にします。</span><span class="okk">できたら：サイドバーにプロジェクトが増え、資料の名前が並んでいる</span></div></li>
     <li><button class="ck" aria-label="済みにする">✓</button><span class="tm">80〜95分</span><div><b>ある質問・ない質問で確かめる<span class="wh gpt">ChatGPT</span></b><span class="d">資料にある質問と、ない質問を1つずつ投げます。答えがおかしければ、ボードに戻って「やらないこと」を直し、指示文を貼り直します。</span><span class="okk">できたら：ない質問に「記載がありません」と答えた</span></div></li>
     <li><button class="ck" aria-label="済みにする">✓</button><span class="tm">95〜110分</span><div><b>2つ目の箱を足して、関所を置く<span class="wh">この資料</span><span class="wh gpt">ChatGPT</span></b><span class="d">ボードで「箱を足す」を押し、1つ目の直後に関所を置きます。ChatGPTでは会話を分け、1つ目の出力を読んでから、2つ目の冒頭に貼ります。</span><span class="okk">できたら：1つ目の出力を、ご自身の目で読んでから渡した</span></div></li>
-    <li><button class="ck" aria-label="済みにする">✓</button><span class="tm">110〜120分</span><div><b>設計書を残す<span class="wh">この資料</span><span class="wh gpt">ChatGPT</span></b><span class="d">「03」の設計書をコピーし、プロジェクトのソースに貼って残します。次回までに1回、今日の箱を実際の仕事で使ってみます。</span><span class="okk">できたら：設計書がプロジェクトに入っている</span></div></li>
+    <li><button class="ck" aria-label="済みにする">✓</button><span class="tm">110〜120分</span><div><b>設計書を残す<span class="wh">この資料</span><span class="wh gpt">ChatGPT</span></b><span class="d">「03」の設計書をコピーし、プロジェクトのソースに貼って残します。作った箱を実際の仕事で1回使い、結果を確かめます。</span><span class="okk">できたら：設計書がプロジェクトに入っている</span></div></li>
   </ol>
-  <p class="fine">時間が余ったら、「03」のいちばん下の頼み方を使って、ChatGPTに操作できる画面を作らせてみます。時間が足りなければ、6つ目は次回に回します。4つ目と5つ目（作って、確かめる）までは今日やりきります。読ませる資料が手元になければ、講師が用意した見本の資料で進めます。</p>
+  <p class="fine">時間が余ったら、「03」のいちばん下の頼み方を使って、ChatGPTに操作できる画面を作らせてみます。まずは4つ目と5つ目（作って、確かめる）を優先し、6つ目は必要に応じて別の実習に分けます。読ませる資料が手元になければ、講師が用意した見本の資料で進めます。</p>
 </div>
 
 <h2 id="words"><span class="no">01</span>3つの言葉を、図でつかむ</h2>
@@ -428,7 +428,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
 </div>
 
 <h2 id="road"><span class="no">05</span>これからの進め方（案）</h2>
-<p class="h2sub">ご自身で作っていけることを目標に、残りの回をこの順に組み替える案です。その場のお話に合わせて入れ替えます。</p>
+<p class="h2sub">ご自身で作っていくための段階と、カリキュラムの対応表です。標準の12回を基本に、前提となる成果物と習熟度を確認して取り組む範囲を決めます。</p>
 <div class="card tbl" style="padding:.4rem .6rem">
 <table>
   <thead><tr><th>段階</th><th>やること</th><th>持ち帰るもの</th><th>もとの回</th></tr></thead>
@@ -886,7 +886,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
   [['fName','name'],['fDo','doo'],['fDont','dont']].forEach(function(p){
     $(p[0]).addEventListener('input',function(e){S.agents[sel][p[1]]=e.target.value;render()});
   });
-  // 今日の2時間：済みの印
+  // 120分の実習例：済みの印（保存キーは既存のまま）
   (function(){
     var K='agentTodayV1', st=[]; try{st=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
     var items=[].slice.call(document.querySelectorAll('#tl li'));
