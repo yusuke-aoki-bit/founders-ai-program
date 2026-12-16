@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="googlebot" content="noindex,nofollow">
-<meta name="description" content="前回のおさらい、今日やること、12回の進め方、第1回のご質問への回答。受講者に画面共有でお見せする資料。">
-<title>前回のおさらいと、今日やること｜AI実装講座</title>
+<meta name="description" content="受講者向け資料の汎用見本。振り返りの観点、実習の進め方、12回の標準計画、現在地のものさし、よくある質問。">
+<title>12回の進め方と、実習の手引き｜AI実装講座</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>💬</text></svg>">
 <link rel="stylesheet" href="assets/nav.css">
 <style>:root{color-scheme:light dark}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -89,13 +89,6 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
 .step .k{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.3rem;text-align:center;color:var(--ink-3)}
 .step .t{font-weight:700}
 .step .d{font-size:.87rem;color:var(--ink-2)}
-.step.now{border-color:var(--pine);background:var(--pine-soft)}
-.step.now .k{color:var(--pine)}
-.step.goal{border-color:var(--brass);background:var(--brass-soft)}
-.step.goal .k{color:var(--brass)}
-.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.05rem .6rem;margin-left:.5rem;vertical-align:.1em}
-.tag.now{background:var(--pine);color:#fff}
-.tag.goal{background:var(--brass);color:#fff}
 .fine{font-size:.84rem;color:var(--ink-3);margin:.6rem 0 0}
 
 /* 約束 */
@@ -112,8 +105,6 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
 .plan td.adj{color:var(--ink)}
 .plan tr.stage td{background:var(--brass-soft)}
 .plan .badge{display:inline-block;font-size:.7rem;font-weight:700;background:var(--brass);color:#fff;border-radius:4px;padding:0 .4rem;margin-left:.3rem}
-.plan tr.today td{background:var(--pine-soft)}
-.plan .tdb{display:inline-block;font-size:.7rem;font-weight:700;background:var(--pine);color:#fff;border-radius:4px;padding:0 .4rem;margin-left:.3rem}
 
 .today-box{border:2px solid var(--pine);border-radius:12px;background:var(--card);padding:1.3rem 1.5rem}
 .today-box ol{margin:.4rem 0 0;padding-left:1.3em}
@@ -127,22 +118,22 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
 
 <main class="pl">
 <p class="eyebrow">AI実装講座 1対1版 ／ 受講者向け資料</p>
-<h1>前回のおさらいと、<br>今日やること</h1>
-<p class="lead">前回お話しした内容をまとめ、今日やることを並べました。後半には、12回の進め方と、第1回でいただいたご質問への回答を残してあります。</p>
+<h1>12回の進め方と、<br>実習の手引き</h1>
+<p class="lead">講座で使う考え方、実習の手順、12回の標準の進め方をまとめた汎用の見本です。現在地を確かめる観点と、よくある質問も載せています。実際の題材や進め方は、到達目標と使える環境を確認して決めます。</p>
 
-<p class="say" style="margin:0 0 1.4rem"><b>個別資料</b>ご自身でAIの仕組みを設計していくための資料を用意しました。図の上で動かしながら決められます。→ <a href="agent.html" style="color:var(--pine);font-weight:700">自分でエージェントを設計する</a></p>
+<p class="say" style="margin:0 0 1.4rem"><b>実習用の資料</b>ご自身でAIの仕組みを設計したいときは、図の上で動かしながら決められます。→ <a href="agent.html" style="color:var(--pine);font-weight:700">自分でエージェントを設計する</a></p>
 
 <nav class="toc">
-  <a href="#recap">1｜前回のおさらい</a>
-  <a href="#today">2｜今日やること</a>
+  <a href="#recap">1｜振り返りの観点</a>
+  <a href="#today">2｜実習の進め方</a>
   <a href="#plan">3｜12回の進め方</a>
-  <a href="#now">4｜いまの現在地</a>
-  <a href="#answers">5｜第1回のご質問への回答</a>
+  <a href="#now">4｜現在地のものさし</a>
+  <a href="#answers">5｜よくある質問</a>
 </nav>
 
 <!-- ============ recap ============ -->
-<h2 id="recap"><span class="no">01</span>前回のおさらい</h2>
-<p class="h2sub">前回お話しした中から、これからも使うものを5つにまとめました。</p>
+<h2 id="recap"><span class="no">01</span>振り返りの観点</h2>
+<p class="h2sub">実習の前後に確かめたい観点を5つにまとめました。扱った内容と実際に使えたものを、講師と一緒に確認します。</p>
 
 <div class="two">
   <div class="col">
@@ -169,7 +160,7 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
       <li>これまでのチャットは、まとめては移せません。1つずつ移します</li>
       <li>「最近のチャットを探しにくい」は、箱に入れておくと解消しやすくなります</li>
     </ul>
-    <p class="fine"><strong>決めたこと：</strong>社内で使う文章のひな形と基本の設定を整理して、共有します。</p>
+    <p class="fine"><strong>確認すること：</strong>社内で使う文章のひな形と基本の設定を、誰がどの範囲で使うか決めます。</p>
   </div>
   <div class="col">
     <h4>④ 会話の引き継ぎ</h4>
@@ -192,8 +183,8 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
 </div>
 
 <!-- ============ today ============ -->
-<h2 id="today"><span class="no">02</span>今日やること</h2>
-<p class="h2sub">今日は、ご自身で手を動かしていただきます。2時間で、<strong>ご自身で設計したエージェントが1体、ChatGPTの中で動いている</strong>ところまで進めます。手順は個別資料に並べてあります。</p>
+<h2 id="today"><span class="no">02</span>実習の進め方</h2>
+<p class="h2sub">自社専用AIを作るときの実習例です。ご自身で手を動かし、<strong>設計したエージェント1体をChatGPTの中で動かして確かめる</strong>ことを目指します。使える時間と環境に合わせて、講師と取り組む範囲を決めます。</p>
 <div class="today-box">
   <ol>
     <li><strong>3つの言葉を図で見る。</strong>箱（エージェント）、つなぎ方（オーケストレーション）、囲い（ガードレール）</li>
@@ -201,33 +192,33 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
     <li><strong>箱を1つ設計する。</strong>ご自身の仕事から題材を1つ選び、やること・やらないこと・任せる深さを決めます</li>
     <li><strong>ChatGPTで箱を作る。</strong>プロジェクトを1つ作り、指示文を貼り、資料を3本入れます</li>
     <li><strong>ある質問・ない質問で確かめる。</strong>ない質問に「記載がありません」と答えれば合格です</li>
-    <li><strong>2つ目の箱を足して、関所を置く。</strong>時間が足りなければ次回に回します</li>
-    <li><strong>設計書を残す。</strong>次回までに1回、今日の箱を実際の仕事で使ってみます</li>
+    <li><strong>2つ目の箱を足して、関所を置く。</strong>最初の箱を確かめてから、必要に応じて進めます</li>
+    <li><strong>設計書を残す。</strong>作った箱を実際の仕事で1回使い、結果を確かめます</li>
   </ol>
-  <p class="say" style="margin-top:1rem"><b>今日使う資料</b><a href="agent.html#today2h" style="color:var(--pine);font-weight:700">自分でエージェントを設計する（今日の2時間）</a></p>
+  <p class="say" style="margin-top:1rem"><b>実習に使う資料</b><a href="agent.html#today2h" style="color:var(--pine);font-weight:700">自分でエージェントを設計する（120分の実習例）</a></p>
 </div>
 
 <!-- ============ plan ============ -->
 <h2 id="plan"><span class="no">03</span>12回の進め方</h2>
-<p class="h2sub">1回の打ち合わせで2回分の時間を取り、その場のお話に合わせて進めています。ここまでで、第3回の内容まで進みました。今日からは、ご自身でAIの仕組みを設計して作っていく進め方に寄せます。下の表の順番は、それに合わせて入れ替えます。</p>
+<p class="h2sub">標準は1回120分・全12回で、前の回の成果物を次の回に使います。時間の取り方、操作する人、宿題、扱う順番は、目標と環境に合わせて講師と相談します。打ち合わせの回数と、カリキュラムの第何回を扱うかは分けて確認します。</p>
 
 <div class="promise">
-  <div class="p"><div class="n">1</div><h4>毎回、その場で完成させる</h4><p>作るものは講座の時間内に、その場で一緒に仕上げます。宿題で作っていただく前提にはしません。</p></div>
-  <div class="p"><div class="n">2</div><h4>宿題は1つ、使うだけ</h4><p>宿題は「作ったものを1回使ってみる」が基本です。調べものの宿題は、こちらからは出しません。</p></div>
-  <div class="p"><div class="n">3</div><h4>道具はChatGPTと、いまお使いの仕事の道具だけ</h4><p>新しいサービスは増やしません。今日からは、ご自身で手を動かしていただきます。講師は隣で手順をお伝えします。</p></div>
+  <div class="p"><div class="n">1</div><h4>毎回、手元に残す</h4><p>実際の仕事を題材に、使える成果物をその場で形にします。本人が操作し、講師が手順を支えるのが標準です。</p></div>
+  <div class="p"><div class="n">2</div><h4>宿題は1つ、15分以内</h4><p>作るものや試すものを1つに絞ります。時間が取りにくい場合は、講座内で完成させて「1回使う」宿題に調整します。</p></div>
+  <div class="p"><div class="n">3</div><h4>いまの道具から始める</h4><p>ChatGPTと、いまお使いの仕事の道具を基本にします。追加するのは、必要と分かったときの1つに絞ります。</p></div>
 </div>
 
 <p class="phase">基礎編（第1回〜第6回）<small>自分の使い方を作り直し、社内にお披露目する</small></p>
 <div class="card tbl" style="padding:.4rem .6rem">
 <table class="plan">
-  <thead><tr><th>回</th><th>テーマ</th><th>持ち帰るもの</th><th>いまの現在地に合わせた進め方</th></tr></thead>
+  <thead><tr><th>回</th><th>テーマ</th><th>持ち帰るもの</th><th>取り組むこと・調整の観点</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>現状把握と地図づくり</td><td>AI化の候補</td><td class="adj">済。AI化の候補を、ご自身の言葉で挙げていただきました</td></tr>
-    <tr><td>2</td><td>今のChatGPTの使い方を作り直す</td><td>頼み方の型／保存した頼み方</td><td class="adj">済。頼み方の工夫、プロジェクト機能、Gmail・カレンダーとの連携を扱いました</td></tr>
-    <tr><td>3</td><td>文書とコミュニケーションのAI化</td><td>社内文書のひな形</td><td class="adj">社内で使う文章のひな形と基本の設定を整理して共有する、と決めました。<strong>ひな形づくりは、このあとの回でも続けます</strong>（提案書の型もここに）</td></tr>
-    <tr><td>4</td><td>数字と判断のAI化</td><td>月次レポートのひな形</td><td class="adj">あとの回で、「数字を扱う箱」として作ります。計算は表計算に任せ、検算を関所として置きます。報告の型もここで</td></tr>
-    <tr class="today"><td>5<span class="tdb">今日</span></td><td>自社専用のAIをつくる</td><td>ご自身で設計したエージェント1体／設計書</td><td class="adj"><strong>今日、ご自身の手で作ります。</strong>囲い（ガードレール）を先に決め、箱を1つ設計して、ChatGPTのプロジェクトで動かします</td></tr>
-    <tr class="stage"><td>6<span class="badge">社員同席</span></td><td>社内へのお披露目と12か月計画</td><td>12か月の計画／社内説明</td><td class="adj">日程は、社員の方のご予定と合わせて先に決めます。事前に30分、発表を一緒に準備します。発表資料は5枚まで</td></tr>
+    <tr><td>1</td><td>現状把握と地図づくり</td><td>業務棚卸しシート／AI化候補 上位3</td><td class="adj">普段の使い方を実演し、AI化の候補と12回の目標を、ご自身の言葉で決めます</td></tr>
+    <tr><td>2</td><td>今のChatGPTの使い方を作り直す</td><td>指示の型／プロンプト集 v1（5本）／プロジェクト</td><td class="adj">役割・前提・依頼・制約・出力形式を整え、繰り返し使える形で保存します</td></tr>
+    <tr><td>3</td><td>文書とコミュニケーションのAI化</td><td>プロンプト集 v2（10本）／社内文書テンプレ3種</td><td class="adj">自社文書の見本からひな形を作り、使う人と確認する所を決めます</td></tr>
+    <tr><td>4</td><td>数字と判断のAI化</td><td>分析用プロンプト／月次レポートのひな形</td><td class="adj">自社の数字から示唆を引き出します。計算は表計算に任せ、検算する所を決めます</td></tr>
+    <tr><td>5</td><td>自社専用AIをつくる</td><td>実働AIツール1つ／AI利用ルール v1</td><td class="adj">入れない情報と人の確認を先に決め、自社資料を読むAIを作って確かめます</td></tr>
+    <tr class="stage"><td>6<span class="badge">社員同席</span></td><td>社内へのお披露目と12か月計画</td><td>12か月ロードマップ／社内説明</td><td class="adj">日程と参加者を先に決め、1週間前に別枠30分で発表を準備します。発表資料は5枚まで</td></tr>
   </tbody>
 </table>
 </div>
@@ -235,60 +226,60 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
 <p class="phase">上級編（第7回〜第12回）<small>つなぐ・任せる・測る・組織に載せる</small></p>
 <div class="card tbl" style="padding:.4rem .6rem">
 <table class="plan">
-  <thead><tr><th>回</th><th>テーマ</th><th>持ち帰るもの</th><th>いまの現在地に合わせた進め方</th></tr></thead>
+  <thead><tr><th>回</th><th>テーマ</th><th>持ち帰るもの</th><th>取り組むこと・調整の観点</th></tr></thead>
   <tbody>
-    <tr><td>7</td><td>手作業のつなぎ目をなくす</td><td>自動化の設計メモ</td><td class="adj">まず<strong>ChatGPTの「スケジュール」</strong>で組みます。それで足りない部分（カレンダーをきっかけにした処理や、表への書き込みなど）だけ、講師がGoogleの機能で組んで見せます。<strong>外部に頼める設計図</strong>も持ち帰ります</td></tr>
-    <tr><td>8</td><td>社内の知識を検索できるようにする</td><td>社内検索AI／足りない資料の一覧</td><td class="adj">題材は<strong>上の方や関係者への情報共有</strong>（Q2）を第一候補にします</td></tr>
-    <tr><td>9</td><td>複数の工程をまとめて任せる</td><td>仕事の任せ方の設計書</td><td class="adj">設計ボードで箱を並べ、関所の位置を決めます。今日、時間があれば2つ目の箱まで進みます（提案書の点検を題材に）</td></tr>
-    <tr><td>10</td><td>品質を測る・壊れたら気づく</td><td>確認用の質問10問／毎月の点検手順</td><td class="adj">10問のうち5問は講師が下書きし、残り5問を一緒に埋めます</td></tr>
-    <tr><td>11</td><td>組織に載せる</td><td>推進体制・費用の一覧・効果の測り方</td><td class="adj">役割は「決める人」と「回す人」の2つに絞ります</td></tr>
-    <tr class="stage"><td>12<span class="badge">社員同席</span></td><td>AIを前提に事業を組み直す</td><td>3年後の構想</td><td class="adj">AIの将来像のお話はここでじっくり扱います。社員の方には「空いた時間を何に使うか」をお伝えします</td></tr>
+    <tr><td>7</td><td>手作業のつなぎ目をなくす</td><td>つながった自動化フロー1本</td><td class="adj">いまの仕事の基盤で1工程をつなぎます。習熟度に合わせ、設計メモと発注先候補の確認までに範囲を絞る進め方もあります</td></tr>
+    <tr><td>8</td><td>社内の知識を検索できるようにする</td><td>社内ナレッジ検索AI／不足資料リスト</td><td class="adj">検索したい領域と使ってよい資料を選び、資料にある質問・ない質問で確かめます</td></tr>
+    <tr><td>9</td><td>複数の工程をまとめて任せる</td><td>多工程タスク設計書／確認ポイント</td><td class="adj">仕事を工程に分け、人が確認する所を決めます。必要に応じて設計ボードを使います</td></tr>
+    <tr><td>10</td><td>品質を測る・壊れたら気づく</td><td>正解セット10件／月次チェック手順</td><td class="adj">同じ質問で品質を測ります。習熟度に合わせて5件から始める進め方もあります</td></tr>
+    <tr><td>11</td><td>組織に載せる</td><td>推進体制図／権限・費用管理表／効果測定シート</td><td class="adj">決める人・回す人と必要な役割を整理し、権限・費用・効果の確認方法を決めます</td></tr>
+    <tr class="stage"><td>12<span class="badge">社員同席</span></td><td>AIを前提に事業を組み直す</td><td>3年構想／改訂版12か月ロードマップ</td><td class="adj">事業の将来像と、空いた時間の使い方を整理して社員に説明します。1週間前に別枠30分で発表を準備します</td></tr>
   </tbody>
 </table>
 </div>
 
 <!-- ============ now ============ -->
-<h2 id="now"><span class="no">04</span>いまの現在地</h2>
-<p class="h2sub">これまでのお話から見た、現時点の位置です。今日の内容のあとで、あらためて確かめます。</p>
+<h2 id="now"><span class="no">04</span>現在地のものさし</h2>
+<p class="h2sub">できることを確かめる5つの観点です。実演と成果物を見て、確認できたこと・未確認のこと・次に試すことを整理します。この見本に個人の現在地は示していません。</p>
 
 <div class="card">
   <div class="ladder">
-    <div class="step now"><div class="k">A</div><div><div class="t">調べものの代わりに使う<span class="tag now">いまここ</span></div><div class="d">短く質問して、答えを読む。会話は1〜2往復で終わる</div></div></div>
-    <div class="step now"><div class="k">B</div><div><div class="t">文章の下書きに使う<span class="tag now">いまここ</span></div><div class="d">メールや案内文を書かせる。毎回ゼロから頼んでいる</div></div></div>
+    <div class="step"><div class="k">A</div><div><div class="t">検索の代わり</div><div class="d">短く質問して、答えを読む。会話は1〜2往復で終わる</div></div></div>
+    <div class="step"><div class="k">B</div><div><div class="t">文章の下書き</div><div class="d">メールや案内文を書かせる。毎回ゼロから頼んでいる</div></div></div>
     <div class="step"><div class="k">C</div><div><div class="t">資料を読ませて考えさせる</div><div class="d">ファイルを渡して、要約や分析をさせる</div></div></div>
     <div class="step"><div class="k">D</div><div><div class="t">仕組みにする</div><div class="d">会社専用のAIを作り、仕事の流れに組み込む</div></div></div>
-    <div class="step goal"><div class="k">E</div><div><div class="t">会社全体で使う<span class="tag goal">12回後の目標</span></div><div class="d">社員が使い、ルールと担当者があり、社長がいなくても回る</div></div></div>
+    <div class="step"><div class="k">E</div><div><div class="t">社内展開に着手</div><div class="d">複数名が業務で使い、ルールと担当者がある</div></div></div>
   </div>
-  <p class="fine">「いまここ」は目安です。プロジェクト機能を使い始めておられるので、Cに入りかけています。</p>
+  <p class="fine">操作の巧さだけで組織での活用を判断しません。目指す状態は、12回の到達目標としてご自身の言葉で決めます。</p>
 </div>
 
 <div class="two">
   <div class="col">
-    <h4>すでにできていること</h4>
+    <h4>実演で確かめること</h4>
     <ul>
-      <li>ChatGPTに質問して、答えを読む</li>
-      <li>メールや予定表で、日々の仕事を回す</li>
-      <li><strong>自社のどこにAIが効きそうかを、ご自身の言葉で言える</strong></li>
-      <li>AIに向く仕事の見分け方（回数が多い・型がある・やり直しがきく）を理解している</li>
-      <li><strong>プロジェクト機能で、会話と資料をまとめる</strong>使い方を始めている</li>
-      <li>AIに権限を渡すときの危うさを、ご自身で指摘できる</li>
+      <li>普段、どのように質問し、答えを使うか</li>
+      <li>会社や相手の前提を、どう渡すか</li>
+      <li><strong>自社のどこにAIが効きそうかを、ご自身の言葉で説明できるか</strong></li>
+      <li>AIに向く仕事を、回数・型・やり直しやすさで選べるか</li>
+      <li><strong>会話・資料・うまくいった指示を保存し、再利用できるか</strong></li>
+      <li>AIの出力と、渡す情報や権限を確認できるか</li>
     </ul>
   </div>
   <div class="col">
-    <h4>これから身につけること</h4>
+    <h4>次に試すことの候補</h4>
     <ul>
       <li>うまくいった頼み方を保存して使い回す</li>
       <li>決まった時間に、AIに自動で動いてもらう（第7回）</li>
       <li>資料や数字を読ませて考えさせる（第4回）</li>
       <li>AIの答えを確かめる習慣（第4回・第10回）</li>
-      <li>社員の方に渡せる形にする（第3回・第5回）</li>
+      <li>使える環境と共有範囲を確認して、社員の方に渡す形を決める（第3回・第5回）</li>
     </ul>
   </div>
 </div>
 
 <!-- ============ answers ============ -->
-<h2 id="answers"><span class="no">05</span>第1回のご質問への回答</h2>
-<p class="h2sub">6つのご質問をいただきました。講座のどの回で扱うかも添えています。</p>
+<h2 id="answers"><span class="no">05</span>よくある質問</h2>
+<p class="h2sub">業務への活用を考えるときの質問例です。扱う回を添えています。個別の環境や希望は、実習前に確認します。</p>
 
 <article class="card qa">
   <div class="qhead"><span class="qmark">Q1</span><span>ChatGPTは、GmailやGoogleカレンダーとつながりますか？</span></div>
@@ -307,14 +298,14 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
       </tbody>
     </table></div>
     <p>どこまで使えるかは、<strong>ChatGPTのご契約プラン</strong>と、<strong>会社のGoogleアカウントの設定</strong>（管理者がChatGPTとの接続を許可しているか）で変わります。<strong>講師が実際の画面で確認しながら進めます。</strong></p>
-    <p class="where">扱う回：<b>第2回</b>で連携を扱いました／<b>第7回</b>で、ChatGPTだけでは足りない部分をGoogleの機能で補う</p>
+    <p class="where">扱う回：<b>第2回</b>で利用環境と連携を確認／<b>第7回</b>で、必要に応じていまの仕事の基盤で補う</p>
   </div>
 </article>
 
 <article class="card qa">
-  <div class="qhead"><span class="qmark">Q2</span><span>会長や役員など、上の方への報告や連絡は、どうするのがよいですか？</span></div>
+  <div class="qhead"><span class="qmark">Q2</span><span>社内の関係者への報告や情報共有に、AIをどう使えますか？</span></div>
   <div class="abody">
-    <p class="ans"><span class="amark">A</span><span>「Webで定期的に更新して、自由に見ていただく」形がおすすめです。順番だけ整えます。</span></p>
+    <p class="ans"><span class="amark">A</span><span>読む人が必要とする情報と、報告の型を先に決めます。置き場所と共有範囲は、そのあとに選びます。</span></p>
     <p>いきなり置き場所を作っても、見ていただけるものにはなりません。次の順で進めます。</p>
     <div class="tbl"><table>
       <thead><tr><th>順番</th><th>やること</th><th>扱う回</th></tr></thead>
@@ -324,7 +315,7 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
         <tr><td>③</td><td>型が固まったら、置き場所を作る</td><td>第8回</td></tr>
       </tbody>
     </table></div>
-    <p class="where">扱う回：<b>第3回・第4回</b>で型を作る／<b>第8回</b>（社内の知識を検索できるようにする）の題材にします</p>
+    <p class="where">扱う回：<b>第3回・第4回</b>で型を作る／<b>第8回</b>で必要な情報を検索する題材として使えます</p>
   </div>
 </article>
 
@@ -351,18 +342,18 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
 </article>
 
 <article class="card qa">
-  <div class="qhead"><span class="qmark">Q4</span><span>家電の操作など、「自分を楽にする」ことにも使えますか？</span></div>
+  <div class="qhead"><span class="qmark">Q4</span><span>講座の範囲外で関心のあることは、どう扱いますか？</span></div>
   <div class="abody">
-    <p class="ans"><span class="amark">A</span><span>この講座では、会社のお仕事を先に扱います。「楽にする」という考え方はそのまま使います。</span></p>
-    <p>家電の操作には別の道具が必要になり、この講座の「道具は増やさない」方針から外れます。一方で、<strong>「これが無くなったら楽になる」は、仕事の棚卸しで一番よく効く問い</strong>です。業務の棚卸しで、この問いを使います。</p>
-    <p class="where">扱う回：業務の棚卸しで使う</p>
+    <p class="ans"><span class="amark">A</span><span>到達目標とのつながりを確認し、扱う回に結び付けるか、別枠にするかを相談します。</span></p>
+    <p>将来像や新しい事業への関心も、どこで扱うかを決めて残します。身近な不便から題材を探すときは、<strong>「これが無くなったら楽になる」</strong>を業務棚卸しの問いとして使えます。</p>
+    <p class="where">扱う回：<b>第1回</b>で関心と目標を整理／将来像は<b>第12回</b>などに結び付けて相談</p>
   </div>
 </article>
 
 <article class="card qa">
   <div class="qhead"><span class="qmark">Q5</span><span>AIとの相性が良くない気がします。</span></div>
   <div class="abody">
-    <p class="ans"><span class="amark">A</span><span>相性よりも、「渡し方」で大きく変わります。これが第2回の本題でした。</span></p>
+    <p class="ans"><span class="amark">A</span><span>まず、目的や前提の渡し方を確かめます。第2回で、指示の型を使って試します。</span></p>
     <p>社員の方に仕事を頼むとき、いきなり「やっといて」とは言わないはずです。何のためか、誰に出すものか、どこまでやるか。AIも同じで、それを伝えないと当たり障りのない答えしか返ってきません。</p>
     <div class="tbl"><table>
       <thead><tr><th>伝えること</th><th>中身</th><th>抜けるとどうなるか</th></tr></thead>
@@ -370,8 +361,8 @@ td.no{color:var(--brass);font-weight:700;white-space:nowrap}
         <tr><td>① 役割</td><td>誰として答えるか</td><td>一般論しか出ない</td></tr>
         <tr><td>② 前提</td><td>会社・相手・状況</td><td>毎回説明し直すことになる</td></tr>
         <tr><td>③ 依頼</td><td>何をしてほしいか（1つに絞る）</td><td>話が広がる</td></tr>
-        <tr><td>④ 条件</td><td>文字数・口調・避けたい表現</td><td>手直しが増える</td></tr>
-        <tr><td>⑤ 形</td><td>箇条書き・表・メール本文など</td><td>そのまま使えない</td></tr>
+        <tr><td>④ 制約</td><td>文字数・口調・避けたい表現</td><td>手直しが増える</td></tr>
+        <tr><td>⑤ 出力形式</td><td>箇条書き・表・メール本文など</td><td>そのまま使えない</td></tr>
       </tbody>
     </table></div>
     <p class="where">扱う回：<b>第2回</b>。一度作れば、次からはコピーして直すだけになります</p>
