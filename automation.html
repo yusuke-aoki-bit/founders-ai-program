@@ -227,13 +227,13 @@ footer{margin-top:clamp(3rem,7vw,4rem); padding:1.5rem 0 3rem; border-top:1px so
   <div class="step warn">
     <div class="sn">2</div>
     <div class="sb">
-      <h2>初回の「赤」を片付けてから自動にする</h2>
-      <p>2026年12月時点では、<code>privacy_check.py</code> が <code>forms.html</code> と <code>index.html</code> にある <strong>Apps Script とフォームの個別ID</strong>を検出するため、このままでは毎回失敗になります。どちらかに決めてから次へ進みます。</p>
+      <h2>個人情報の点検が「緑」になることを確かめる</h2>
+      <p><code>privacy_check.py</code> が何か見つけたままだと、自動の点検は毎回失敗になります。手元で「見つかったもの：0 件」になってから次へ進みます。</p>
       <ul>
-        <li><strong>公開してよいID</strong>なら、<code>privacy_check.py</code> の <code>ALLOW</code> にそのURLを足す。</li>
-        <li><strong>公開したくない</strong>なら、ページから外して「ご自身のアカウントで作ったものを開く」と書き換える。</li>
+        <li>見つかったものが<strong>載せてよいもの</strong>なら、<code>privacy_check.py</code> の <code>ALLOW</code> に足す。</li>
+        <li><strong>載せたくないもの</strong>なら、原稿（<code>src/</code>）から外して <code>build.py</code> をかけ直す。</li>
       </ul>
-      <div class="callout"><b>ここは人が決めます。</b>どちらにするかで公開範囲が変わるため、点検を通すためだけに許可リストへ足すことはしません。</div>
+      <div class="callout"><b>ここは人が決めます。</b>どちらにするかで公開範囲が変わるため、点検を通すためだけに許可リストへ足すことはしません。なお、ページから外しても Git の過去の記録には残ります。見られて困るものは、元のサービス側で共有範囲を確かめてください。</div>
     </div>
   </div>
 
