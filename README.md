@@ -5,7 +5,7 @@ GitHub Pages で公開していますが、検索エンジンには登録して�
 
 **https://yusuke-aoki-bit.github.io/founders-ai-program/**
 
-## ページ（9枚）
+## ページ（10枚）
 
 | ファイル | 内容 | 主な用途 |
 |---|---|---|
@@ -18,6 +18,7 @@ GitHub Pages で公開していますが、検索エンジンには登録して�
 | `student.html` | 受講のご案内 | 受講が決まった方に送る（**講師用ページへのリンクは張っていない**） |
 | `plan.html` | 12回の進め方・現在地のものさし・よくある質問の汎用見本 | 受講者向け説明を準備するとき |
 | `agent.html` | エージェント設計ボードと120分の実習例 | 自分でAIの仕組みを設計する実習 |
+| `automation.html` | 改修の自動点検（GitHub Actions）と改修まとめ（Claude の予定タスク）の手順 | 改修を入れるとき・仕組みを置くとき |
 
 ## 配布物
 
@@ -59,6 +60,18 @@ python privacy_check.py   # 見つかれば一覧を出して、終了コード 
 - メールアドレス、電話番号、郵便番号、Google のフォームやスクリプトの個別ID、Office ファイルの作成者を自動で調べます。Word・PowerPoint・Excel・zip の中身も見ます（PDF は pdftotext があるときだけ）。
 - 受講者の名前や社名は、`.privacy_words.txt` に1行に1語で書いておくと、それも調べます。このファイルは `.gitignore` に入れてあり、公開されません。
 - 公開ページ（`plan.html`・`agent.html`）には、名前・社名・日付・その人だけの事情は書かず、どの受講者にも使える書き方にします。記入済みの個別原稿は公開用ファイルへ戻しません。
+
+## 改修の自動点検
+
+手順は `automation.html` にあります。道具は `tools/` に入っています。
+
+```
+python3 tools/site_check.py              # サイト内リンクと配布物のリンク切れ（--external で外部サイトも）
+python3 tools/view_check.py              # 全ページをPC幅・スマホ幅で開いて、エラー・404・横はみ出しを点検（要 playwright）
+python3 tools/change_summary.py          # 直近7日の改修の下書き（Markdown）
+```
+
+`tools/workflows/site-check.yml` は GitHub Actions の見本です。`.github/workflows/` に複写した時点から動きます。
 
 配布物（docx / pdf / pptx / xlsx）のビルドスクリプトは、このリポジトリには入れていません。claude.ai のプロジェクト「AI講師」側で管理しています。
 
