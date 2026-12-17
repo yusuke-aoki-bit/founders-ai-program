@@ -20,6 +20,8 @@ PAGES = [
      "受講者向け資料の汎用見本。振り返りの観点、実習の進め方、12回の標準計画、現在地のものさし、よくある質問。"),
     ("agent.html",        "エージェント設計", "src/agent_body.html",
      "オーケストレーション・ガードレール・エージェント設計を、図の上で動かして決める設計ボードと120分の実習例。"),
+    ("automation.html",   "自動点検", "src/automation_body.html",
+     "改修のたびにGitHub Actionsで動作を確かめ、Claudeの予定タスクで改修内容をまとめる手順。"),
 ]
 
 # 受講者向けページには講師用ナビを出さない
@@ -58,7 +60,7 @@ TPL = """<!doctype html>
 </html>
 """
 
-EMOJI = {"index.html":"🗂️","deliverables.html":"📐","roadmap.html":"🧭","forms.html":"📋","slides.html":"🖥️","models.html":"🧮","student.html":"📘","plan.html":"💬","agent.html":"🧩"}
+EMOJI = {"index.html":"🗂️","deliverables.html":"📐","roadmap.html":"🧭","forms.html":"📋","slides.html":"🖥️","models.html":"🧮","student.html":"📘","plan.html":"💬","agent.html":"🧩","automation.html":"🔁"}
 
 for out, label, src, desc in PAGES:
     raw = io.open(src, encoding="utf-8").read()

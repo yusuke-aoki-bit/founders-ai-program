@@ -1,0 +1,355 @@
+<title>改修の自動点検と改修まとめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Source+Code+Pro:wght@400;500&display=swap">
+
+<style>
+:root{
+  --bg:#F5F6F9; --card:#FFFFFF; --card-2:#EDEFF4;
+  --ink:#161A22; --ink-2:#525A6B; --ink-3:#828A9B;
+  --rule:#DEE2EA; --rule-2:#C6CCD8;
+  --indigo:#3D4A7A; --indigo-soft:#E7EAF3; --indigo-line:#A3ADCB;
+  --brick:#A8413A; --brick-soft:#F7E9E7;
+  --code-bg:#1C2030; --code-ink:#DCE0EC; --code-dim:#7F89A6;
+  --shadow:0 1px 2px rgba(22,26,34,.05), 0 10px 30px -18px rgba(22,26,34,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141A; --card:#1A1D25; --card-2:#22262F;
+    --ink:#E7E9EF; --ink-2:#AEB4C2; --ink-3:#7E8595;
+    --rule:#2A2E38; --rule-2:#3A3F4C;
+    --indigo:#93A3D8; --indigo-soft:#1E2333; --indigo-line:#414A6B;
+    --brick:#DE8078; --brick-soft:#2E1D1B;
+    --code-bg:#0E1017; --code-ink:#DCE0EC; --code-dim:#6B7490;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -18px rgba(0,0,0,.75);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12141A; --card:#1A1D25; --card-2:#22262F;
+  --ink:#E7E9EF; --ink-2:#AEB4C2; --ink-3:#7E8595;
+  --rule:#2A2E38; --rule-2:#3A3F4C;
+  --indigo:#93A3D8; --indigo-soft:#1E2333; --indigo-line:#414A6B;
+  --brick:#DE8078; --brick-soft:#2E1D1B;
+  --code-bg:#0E1017; --code-ink:#DCE0EC; --code-dim:#6B7490;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -18px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  font-size:15.5px; line-height:1.95; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:56rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2.4rem);}
+h1,h2,h3{font-family:"M PLUS 1","Noto Sans JP",sans-serif; margin:0; font-weight:800; text-wrap:balance; letter-spacing:.01em;}
+p{margin:0;}
+code{font-family:"Source Code Pro",ui-monospace,monospace; font-size:.88em; background:var(--card-2); padding:.1em .38em; border-radius:2px;}
+
+header{background:var(--card); border-bottom:1px solid var(--rule);}
+.hd{padding:clamp(2.2rem,6vw,3.6rem) 0 clamp(1.6rem,4vw,2.2rem);}
+.kick{font-family:"Source Code Pro",monospace; font-size:.7rem; letter-spacing:.2em; color:var(--indigo); font-weight:500; margin-bottom:1rem;}
+h1{font-size:clamp(1.75rem,4.6vw,2.6rem); line-height:1.4;}
+.sub{margin-top:1rem; color:var(--ink-2); max-width:38rem; line-height:2.05; font-size:.96rem;}
+.made{display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:0; margin-top:1.8rem; border:1px solid var(--rule-2);}
+.made div{padding:.85rem 1rem; border-right:1px solid var(--rule); background:var(--bg);}
+.made div:last-child{border-right:none;}
+.made b{display:block; font-family:"Source Code Pro",monospace; font-size:.62rem; letter-spacing:.16em; color:var(--ink-3); font-weight:500;}
+.made span{font-size:.92rem; font-weight:700;}
+
+main{padding:clamp(2rem,5vw,3rem) 0 0;}
+.steps{position:relative; margin-top:.5rem;}
+.step{display:grid; grid-template-columns:3.2rem minmax(0,1fr); gap:1.1rem; padding-bottom:2rem; position:relative;}
+.step:last-child{padding-bottom:.5rem;}
+.step::before{content:""; position:absolute; left:1.55rem; top:2.6rem; bottom:0; width:1px; background:var(--rule-2);}
+.step:last-child::before{display:none;}
+.sn{
+  width:2.4rem; height:2.4rem; display:grid; place-items:center; position:relative; z-index:1;
+  background:var(--indigo); color:var(--card); border-radius:50%;
+  font-family:"Source Code Pro",monospace; font-size:.95rem; font-weight:500;
+}
+.step.warn .sn{background:var(--brick);}
+.sb{min-width:0;}
+.sb h2{font-size:1.15rem; line-height:1.55; margin-bottom:.5rem; padding-top:.3rem;}
+.sb p{font-size:.94rem; color:var(--ink-2); line-height:2;}
+.sb p + p{margin-top:.5rem;}
+.sb strong{color:var(--ink); font-weight:700;}
+.sb a{color:var(--indigo); word-break:break-all;}
+.sb ol,.sb ul{margin:.7rem 0 0; padding-left:1.3rem; display:flex; flex-direction:column; gap:.4rem;}
+.sb li{font-size:.92rem; color:var(--ink-2); line-height:1.95;}
+.sb li strong{color:var(--ink);}
+
+.quote{
+  margin:.8rem 0 0; padding:.75rem 1rem; background:var(--card); border:1px solid var(--rule-2);
+  font-family:"Source Code Pro",monospace; font-size:.82rem; color:var(--ink); line-height:1.8;
+  overflow-wrap:anywhere; word-break:break-word;
+}
+.callout{
+  margin:.9rem 0 0; padding:.95rem 1.15rem; background:var(--brick-soft); border-left:3px solid var(--brick);
+  font-size:.9rem; line-height:1.95; color:var(--ink-2);
+}
+.callout b{color:var(--brick); font-weight:700;}
+.tip{
+  margin:.9rem 0 0; padding:.95rem 1.15rem; background:var(--indigo-soft); border-left:3px solid var(--indigo);
+  font-size:.9rem; line-height:1.95; color:var(--ink-2);
+}
+.tip b{color:var(--indigo); font-weight:700;}
+
+.codewrap{margin-top:1rem; max-width:100%; overflow:hidden; border:1px solid var(--rule-2); background:var(--code-bg); box-shadow:var(--shadow);}
+.codebar{
+  display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  padding:.55rem .8rem; border-bottom:1px solid rgba(255,255,255,.09); flex-wrap:wrap;
+}
+.codebar .fn{font-family:"Source Code Pro",monospace; font-size:.72rem; color:var(--code-dim); letter-spacing:.06em;}
+.codebar .btns{display:flex; gap:.4rem; align-items:center;}
+.codebar button,.codebar a.dl{
+  font-family:"Noto Sans JP",sans-serif; font-size:.76rem; font-weight:500; text-decoration:none;
+  background:rgba(255,255,255,.09); color:var(--code-ink); border:1px solid rgba(255,255,255,.16);
+  padding:.32rem .75rem; cursor:pointer; border-radius:2px; line-height:1.7;
+}
+.codebar button:hover,.codebar a.dl:hover{background:rgba(255,255,255,.16);}
+.codebar button:focus-visible,.codebar a.dl:focus-visible{outline:2px solid var(--indigo-line); outline-offset:2px;}
+pre.code{
+  margin:0; padding:.9rem 1rem; overflow:auto; max-height:24rem;
+  font-family:"Source Code Pro",ui-monospace,monospace; font-size:.74rem; line-height:1.75;
+  color:var(--code-ink); tab-size:2; white-space:pre;
+}
+
+section.blk{margin-top:clamp(2.6rem,6vw,3.8rem);}
+section.blk > h2{font-size:clamp(1.25rem,3vw,1.6rem); margin-bottom:.5rem;}
+section.blk > .lead{color:var(--ink-2); font-size:.94rem; line-height:2; max-width:40rem; margin-bottom:1.2rem;}
+
+.tw{overflow-x:auto;}
+table{border-collapse:collapse; width:100%; min-width:30rem; font-size:.89rem; background:var(--card);}
+th,td{padding:.65rem .85rem; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top; line-height:1.85;}
+thead th{background:var(--indigo); color:#fff; font-size:.76rem; letter-spacing:.06em; border-bottom:none; font-weight:700;}
+:root[data-theme="dark"] thead th{color:#12141A;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) thead th{color:#12141A;}}
+@media(max-width:520px){
+  .step{grid-template-columns:2.4rem minmax(0,1fr); gap:.85rem;}
+  .step::before{left:1.2rem;}
+  .sn{width:2rem; height:2rem; font-size:.82rem;}
+  table td:first-child{width:auto;}
+}
+tbody tr:nth-child(even){background:var(--card-2);}
+table td:first-child{font-weight:700; color:var(--ink); width:34%;}
+
+.flow{display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:0; border:1px solid var(--rule-2); margin-top:1.1rem;}
+.flow .c{padding:1rem 1.1rem; border-right:1px solid var(--rule); background:var(--card); display:flex; flex-direction:column; gap:.35rem;}
+.flow .c:last-child{border-right:none;}
+.flow .c .w{font-family:"Source Code Pro",monospace; font-size:.65rem; letter-spacing:.14em; color:var(--indigo);}
+.flow .c .n{font-size:.95rem; font-weight:700;}
+.flow .c .d{font-size:.83rem; color:var(--ink-2); line-height:1.8;}
+
+footer{margin-top:clamp(3rem,7vw,4rem); padding:1.5rem 0 3rem; border-top:1px solid var(--rule); font-size:.79rem; color:var(--ink-3); line-height:1.9;}
+:focus-visible{outline:2px solid var(--indigo); outline-offset:2px;}
+
+.mine{margin-top:1.4rem; border:1px solid var(--indigo-line); background:var(--card); padding:1.1rem 1.25rem; box-shadow:var(--shadow);}
+.mine h3{font-size:1rem; margin-bottom:.5rem; color:var(--indigo);}
+.mine ul{margin:.6rem 0 0; padding-left:1.1rem; display:flex; flex-direction:column; gap:.6rem;}
+.mine li{font-size:.9rem; line-height:1.85;}
+.mine li a{color:var(--indigo); word-break:break-all; font-weight:700;}
+.mine li span{display:block; font-size:.83rem; color:var(--ink-2); line-height:1.8;}
+.mine .note{font-size:.82rem; color:var(--ink-3); line-height:1.8;}
+</style>
+
+<header>
+<div class="wrap hd">
+  <div class="kick">AUTO CHECK &amp; CHANGE REPORT</div>
+  <h1>改修のたびに、<br>自動で確かめて、まとめる。</h1>
+  <p class="sub">このサイトに改修が入ったら、GitHub Actions が動作を確かめ、毎週 Claude の予定タスクが改修内容を「改修の記録」ページの下書きにします。人がやるのは、届いた下書きのプルリクエストを読んでマージすることだけです。</p>
+  <div class="made">
+    <div><b>確かめる</b><span>GitHub Actions</span></div>
+    <div><b>まとめる</b><span>Claude 予定タスク</span></div>
+    <div><b>いつ</b><span>push ごと＋毎週月曜</span></div>
+    <div><b>人の出番</b><span>下書きPRを読んでマージ</span></div>
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+
+<div class="tip" style="margin-top:0;"><b>結論。</b>合否がはっきり決まる確認（ビルドのずれ・個人情報・リンク切れ・表示）は <strong>GitHub Actions</strong> に任せます。公開リポジトリなら無料です。文章にする仕事（何が変わり、誰に関係し、次に何をするか）は <strong>Claude の予定タスク</strong>に任せ、必ず下書きのプルリクエストで止めます。公開サイトへの反映は、人がマージしたときだけです。</div>
+
+<section class="blk">
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <div class="c"><span class="w">01 改修</span><span class="n">src/ を直して push</span><span class="d">いつも通り <code>build.py</code> で全ページを作り直してから push します。</span></div>
+    <div class="c"><span class="w">02 自動点検</span><span class="n">GitHub Actions</span><span class="d">push・プルリクエストごとに5項目を確認。週1回は外部リンクも。結果と改修の下書きが実行画面に出ます。</span></div>
+    <div class="c"><span class="w">03 まとめ</span><span class="n">Claude 予定タスク</span><span class="d">毎週月曜に変更を読み、「改修の記録」を書いて下書きPRを作ります。</span></div>
+    <div class="c"><span class="w">04 確認</span><span class="n">人がマージ</span><span class="d">点検が緑で、文面に個人の情報が無ければマージ。GitHub Pages に反映されます。</span></div>
+  </div>
+</section>
+
+<section class="blk">
+  <h2>何を、何で、いつ確かめるか</h2>
+  <p class="lead">道具はすべてこのリポジトリに入っています（<code>tools/</code>）。手元でも同じコマンドで動きます。</p>
+  <div class="tw"><table>
+    <thead><tr><th>確かめること</th><th>道具</th><th>いつ</th></tr></thead>
+    <tbody>
+      <tr><td>原稿とHTMLのずれ（HTMLを直接直していないか、<code>build.py</code> のかけ忘れ）</td><td><code>build.py</code> を実行して <code>git diff</code> が空か</td><td>毎回</td></tr>
+      <tr><td>個人や会社を特定できる情報</td><td><code>privacy_check.py</code>（受講者名はシークレットから渡す）</td><td>毎回</td></tr>
+      <tr><td>サイト内リンクと配布物のリンク切れ</td><td><code>tools/site_check.py</code></td><td>毎回</td></tr>
+      <tr><td>外部サイト（料金ページなど）のリンク切れ</td><td><code>tools/site_check.py --external</code></td><td>毎週</td></tr>
+      <tr><td>表示：スクリプトエラー、読み込めない画像やCSS、スマホ幅の横はみ出し、画面写真</td><td><code>tools/view_check.py</code></td><td>毎回</td></tr>
+      <tr><td>改修の下書き（変更の一覧を場所別に）</td><td><code>tools/change_summary.py</code></td><td>毎回（実行画面に表示）</td></tr>
+      <tr><td>改修の記録（読める文章のまとめ）</td><td>Claude の予定タスク</td><td>毎週</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="blk">
+<h2>手順</h2>
+<div class="steps">
+
+  <div class="step">
+    <div class="sn">1</div>
+    <div class="sb">
+      <h2>手元で一度、全部通す</h2>
+      <p>リポジトリの一番上で、次を順に実行します。どれも問題が見つかると一覧を出し、終了コード 1 で終わります。</p>
+      <div class="quote">python3 build.py<br>git diff --stat            # 何も出なければ、原稿とHTMLは揃っている<br>python3 privacy_check.py<br>python3 tools/site_check.py<br>pip install playwright &amp;&amp; python3 -m playwright install chromium<br>python3 tools/view_check.py   # 画面写真は shots/ に出る（Git には入れない）<br>python3 tools/change_summary.py --since "30 days ago"</div>
+      <div class="tip"><b>表示の点検。</b>全ページをパソコン幅（1150px）とスマホ幅（390px）で開きます。手元に Chrome があれば <code>CHROME_PATH</code> にその場所を入れると、Chromium をダウンロードせずに動きます。</div>
+    </div>
+  </div>
+
+  <div class="step warn">
+    <div class="sn">2</div>
+    <div class="sb">
+      <h2>初回の「赤」を片付けてから自動にする</h2>
+      <p>2026年12月時点では、<code>privacy_check.py</code> が <code>forms.html</code> と <code>index.html</code> にある <strong>Apps Script とフォームの個別ID</strong>を検出するため、このままでは毎回失敗になります。どちらかに決めてから次へ進みます。</p>
+      <ul>
+        <li><strong>公開してよいID</strong>なら、<code>privacy_check.py</code> の <code>ALLOW</code> にそのURLを足す。</li>
+        <li><strong>公開したくない</strong>なら、ページから外して「ご自身のアカウントで作ったものを開く」と書き換える。</li>
+      </ul>
+      <div class="callout"><b>ここは人が決めます。</b>どちらにするかで公開範囲が変わるため、点検を通すためだけに許可リストへ足すことはしません。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn">3</div>
+    <div class="sb">
+      <h2>点検の設定ファイルを置く</h2>
+      <p>見本の <code>tools/workflows/site-check.yml</code> を <code>.github/workflows/site-check.yml</code> に複写して push します。<strong>置いた時点から動き出します。</strong>止めたいときは GitHub の Actions タブでこのワークフローを開き、「Disable workflow」を押します。</p>
+      <ul>
+        <li><code>push</code>（main）と <code>pull_request</code>：改修のたびに点検</li>
+        <li><code>schedule</code>：毎週月曜 9:17（日本時間）。cron は UTC で書くので <code>17 0 * * 1</code> です</li>
+        <li><code>workflow_dispatch</code>：Actions タブから手で動かすボタン</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="codewrap" id="ymlbox">
+  <div class="codebar">
+    <span class="fn">tools/workflows/site-check.yml</span>
+    <span class="btns"><button type="button" data-copy="yml">コピー</button><a class="dl" href="tools/workflows/site-check.yml" target="_blank" rel="noopener">ファイルで開く</a></span>
+  </div>
+  <pre class="code" id="yml" data-src="tools/workflows/site-check.yml">読み込み中…</pre>
+</div>
+
+<div class="steps" style="margin-top:2rem;">
+
+  <div class="step">
+    <div class="sn">4</div>
+    <div class="sb">
+      <h2>（任意）受講者名の一覧をシークレットに入れる</h2>
+      <p>受講者や会社の名前も点検したいときは、リポジトリの <strong>Settings → Secrets and variables → Actions → New repository secret</strong> で、名前を <code>PRIVACY_WORDS</code>、値を「1行に1語」で登録します。ワークフローが実行のたびに <code>.privacy_words.txt</code> に書き出して使います。</p>
+      <div class="callout"><b>名前を書くのはここだけ。</b>リポジトリのファイル、プルリクエスト、Claude へのプロンプトには書きません。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn">5</div>
+    <div class="sb">
+      <h2>結果を見る</h2>
+      <p>Actions タブで実行を開くと、どの項目が失敗したか、その一覧が出ます。実行画面の Summary には<strong>改修の下書き</strong>（日付・内容・変わった場所の表）が、下の Artifacts には<strong>画面写真</strong>（shots、14日保存）が付きます。</p>
+      <p>プルリクエストでは、点検が終わるまでマージボタンの上に結果が出ます。赤のままマージしないのが基本です。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn">6</div>
+    <div class="sb">
+      <h2>Claude の予定タスクで「改修の記録」を作る</h2>
+      <p><a href="https://claude.ai/code/routines" target="_blank" rel="noopener">claude.ai/code/routines</a> を開き、<strong>New</strong> から作ります（Claude Code で <code>/schedule</code> と打っても作れます）。</p>
+      <ol>
+        <li><strong>名前</strong>：改修の記録（毎週）</li>
+        <li><strong>プロンプト</strong>：下の文面をそのまま貼る</li>
+        <li><strong>トリガー</strong>：Schedule で毎週月曜 9:37（Actions の点検が終わった後。正時は数分遅れることがあるので外す）</li>
+        <li><strong>リポジトリ</strong>：<code>founders-ai-program</code></li>
+        <li><strong>環境</strong>：Default のままでよい（Python は入っています）</li>
+        <li><strong>コネクタ</strong>：この仕事には要らないので全部外す</li>
+      </ol>
+      <p>作ったら詳細ページの <strong>Run now</strong> で一度動かし、下書きのプルリクエストができることを確かめます。</p>
+      <div class="tip"><b>マージのたびに動かしたいとき。</b>同じタスクに GitHub トリガーを足し、プルリクエストの <code>closed</code> を選んで「マージ済み＝true」で絞ります。リポジトリに Claude の GitHub アプリが入っている必要があります。</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="codewrap" id="promptbox">
+  <div class="codebar">
+    <span class="fn">tools/workflows/claude-weekly-prompt.md</span>
+    <span class="btns"><button type="button" data-copy="prompt">コピー</button><a class="dl" href="tools/workflows/claude-weekly-prompt.md" target="_blank" rel="noopener">ファイルで開く</a></span>
+  </div>
+  <pre class="code" id="prompt" data-src="tools/workflows/claude-weekly-prompt.md" style="white-space:pre-wrap;">読み込み中…</pre>
+</div>
+
+<div class="steps" style="margin-top:2rem;">
+  <div class="step">
+    <div class="sn">7</div>
+    <div class="sb">
+      <h2>マージの前に見る3点</h2>
+      <ol>
+        <li>プルリクエストの点検が<strong>緑</strong>か</li>
+        <li>「改修の記録」に<strong>名前・社名・その人だけの事情</strong>が書かれていないか</li>
+        <li>「講師が次にやること」が本当にやることになっているか（料金や制度の数字が変わったなら、出典を確かめ直す）</li>
+      </ol>
+      <p>問題なければマージします。数分で GitHub Pages に反映されます。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="blk">
+  <h2>知っておくこと</h2>
+  <div class="tw"><table>
+    <thead><tr><th>こと</th><th>中身</th></tr></thead>
+    <tbody>
+      <tr><td>費用（GitHub Actions）</td><td>公開リポジトリで GitHub が用意する標準の実行環境を使う限り無料です。</td></tr>
+      <tr><td>費用（Claude 予定タスク）</td><td>対話で使うときと同じく、契約プランの使用量を消費します。Pro・Max・Team・Enterprise などで使えます。いまはリサーチプレビューで、動きや制限が変わることがあります。</td></tr>
+      <tr><td>毎週の点検が止まる</td><td>公開リポジトリで <strong>60日間何も活動が無い</strong>と、<code>schedule</code> は自動で無効になります。講座の合間が空いたら、Actions タブで有効に戻します。</td></tr>
+      <tr><td>時刻がずれる</td><td>GitHub の <code>schedule</code> は混雑時に遅れ、正時は特に混みます。間隔は最短5分、動くのは既定のブランチ（main）だけです。Claude の予定タスクは最短1時間ごとです。</td></tr>
+      <tr><td>GitHub の接続が切れたら</td><td>Claude の予定タスクは実行を飛ばし、72時間たつとオフになります。再接続したあと、自分でオンに戻します。</td></tr>
+      <tr><td>Claude が勝手に公開しない理由</td><td>Claude は <code>claude/</code> で始まるブランチに push し、下書きのプルリクエストで止まるようにプロンプトで指示しています。main へのマージは人だけが行います。心配なら GitHub のブランチ保護で main への直接 push を禁止します。</td></tr>
+      <tr><td>外部リンクの「要目視」</td><td>自動の点検を断るサイト（401・403・429 など）は失敗にせず「要目視」と出します。週1回、一覧を見て手で開きます。</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>出典（2026年12月17日に確認）：<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs「Events that trigger workflows」</a>（schedule の UTC・最短5分・遅延・既定ブランチのみ・60日で無効）／<a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs「Billing and usage」</a>（公開リポジトリの標準ランナーは無料）／<a href="https://code.claude.com/docs/ja/routines" target="_blank" rel="noopener">Claude Code Docs「スケジュールタスクで作業を自動化する」</a>（対応プラン・最短1時間・使用量・claude/ ブランチ・72時間・GitHub トリガー）。仕様と料金は変わるため、使い始める前に確認し直してください。</p>
+  <p style="margin-top:.6rem;">関連：<a href="index.html">全体像</a>／<a href="forms.html">フォーム設置手順</a>／リポジトリの README「サイトのビルド」「公開前の点検」</p>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll('pre.code[data-src]').forEach(function(pre){
+    var src = pre.getAttribute('data-src');
+    fetch(src).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(t){ pre.textContent = t; })
+      .catch(function(){ pre.textContent = '読み込めませんでした。「ファイルで開く」から ' + src + ' を開いてください。'; });
+  });
+  document.querySelectorAll('button[data-copy]').forEach(function(btn){
+    var label = btn.textContent;
+    btn.addEventListener('click', function(){
+      var pre = document.getElementById(btn.getAttribute('data-copy'));
+      var done = function(m){ btn.textContent = m; setTimeout(function(){ btn.textContent = label; }, 2200); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(pre.textContent).then(function(){ done('コピーしました'); }).catch(function(){ done('選択してコピーしてください'); });
+      } else { done('選択してコピーしてください'); }
+    });
+  });
+})();
+</script>
