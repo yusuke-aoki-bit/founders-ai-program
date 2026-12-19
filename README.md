@@ -71,7 +71,7 @@ python3 tools/view_check.py              # 全ページをPC幅・スマホ幅�
 python3 tools/change_summary.py          # 直近7日の改修の下書き（Markdown）
 ```
 
-`tools/workflows/site-check.yml` は GitHub Actions の見本です。`.github/workflows/` に複写した時点から動きます。
+GitHub Actions の点検は `.github/workflows/site-check.yml` で動いています（2026年12月19日から）。`tools/workflows/site-check.yml` はサイトから見せる写しで、中身は同じにしておきます。
 
 配布物（docx / pdf / pptx / xlsx）のビルドスクリプトは、このリポジトリには入れていません。claude.ai のプロジェクト「AI講師」側で管理しています。
 

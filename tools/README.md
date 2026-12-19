@@ -46,7 +46,7 @@ python3 tools/change_summary.py --since "30 days ago"
 
 ### 3. 点検の設定ファイルを置く
 
-`tools/workflows/site-check.yml` を `.github/workflows/site-check.yml` に複写して push する。**置いた時点から動き出す。** 止めるときは Actions タブでこのワークフローを開き「Disable workflow」。
+2026年12月19日に `.github/workflows/site-check.yml` へ置いた（この時点から動いている）。`tools/workflows/site-check.yml` はサイトから見せる写しで、直すときは2つとも同じ中身にする（違うと点検の手順1で失敗する）。止めるときは Actions タブでこのワークフローを開き「Disable workflow」。
 
 - `push`（main）と `pull_request`：改修のたびに点検
 - `schedule`：毎週月曜 9:17（日本時間）。cron は UTC で `17 0 * * 1`

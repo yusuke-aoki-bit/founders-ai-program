@@ -1,0 +1,76 @@
+# サイトの自動点検
+# 動いているのは .github/workflows/site-check.yml。tools/workflows/ のものはサイトから見せる写し。
+# 2つは同じ中身にしておく（違うと手順 1 で失敗する）。止めるときは Actions タブで「Disable workflow」。
+name: サイトの自動点検
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 0 * * 1"   # 毎週月曜 0:17（UTC）＝ 日本時間 9:17。正時は混むので少しずらす
+  workflow_dispatch:        # Actions タブから手で動かすボタン
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 50   # 改修の下書きを作るために、少し前までの記録を取る
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 1. 原稿とHTMLのずれ
+        run: |
+          if ! cmp -s .github/workflows/site-check.yml tools/workflows/site-check.yml; then
+            echo "::error::.github/workflows/site-check.yml と tools/workflows/site-check.yml の中身が違います"
+            exit 1
+          fi
+          python3 build.py
+          if ! git diff --quiet -- '*.html' robots.txt; then
+            git diff --stat -- '*.html' robots.txt
+            echo "::error::src/ を直したあと build.py を実行していないページがあります"
+            exit 1
+          fi
+
+      - name: 2. 個人や会社を特定できる情報
+        env:
+          PRIVACY_WORDS: ${{ secrets.PRIVACY_WORDS }}
+        run: |
+          if [ -n "$PRIVACY_WORDS" ]; then printf '%s\n' "$PRIVACY_WORDS" > .privacy_words.txt; fi
+          python3 privacy_check.py
+
+      - name: 3. リンク切れ（毎週の回だけ外部サイトも）
+        if: always()
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 tools/site_check.py --external
+          else
+            python3 tools/site_check.py
+          fi
+
+      - name: 4. 表示（エラー・404・スマホ幅のはみ出し・画面写真）
+        if: always()
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+          python3 tools/view_check.py
+
+      - name: 5. 改修の下書き（実行結果の画面に出す）
+        if: always()
+        run: python3 tools/change_summary.py --since "7 days ago" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 画面写真を保存
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots/
+          retention-days: 14
