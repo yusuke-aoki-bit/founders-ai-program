@@ -1,4 +1,4 @@
-<title>改修の自動点検と改修まとめ</title>
+<title>版の管理・言語の特徴・自動点検</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Source+Code+Pro:wght@400;500&display=swap">
@@ -149,198 +149,239 @@ footer{margin-top:clamp(3rem,7vw,4rem); padding:1.5rem 0 3rem; border-top:1px so
 .mine li a{color:var(--indigo); word-break:break-all; font-weight:700;}
 .mine li span{display:block; font-size:.83rem; color:var(--ink-2); line-height:1.8;}
 .mine .note{font-size:.82rem; color:var(--ink-3); line-height:1.8;}
+
+.h3{font-size:1.05rem; margin:2rem 0 .5rem;}
+.langs{display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:1rem; margin-top:1rem;}
+.lg{background:var(--card); border:1px solid var(--rule-2); padding:1rem 1.15rem; box-shadow:var(--shadow); min-width:0;}
+.lh{display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:.45rem; margin-bottom:.55rem;}
+.ln{font-family:"M PLUS 1","Noto Sans JP",sans-serif; font-weight:800; font-size:1.02rem;}
+.lt{font-size:.72rem; color:var(--indigo); font-weight:700;}
+.lg p{font-size:.85rem; color:var(--ink-2); line-height:1.85;}
+.lg p + p{margin-top:.35rem;}
+.lg p b{display:block; color:var(--ink); font-weight:700; font-size:.76rem; letter-spacing:.04em;}
+footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
+.lg strong{color:var(--ink);}
+.codewrap + .codewrap{margin-top:.7rem;}
 </style>
 
 <header>
 <div class="wrap hd">
-  <div class="kick">AUTO CHECK &amp; CHANGE REPORT</div>
-  <h1>改修のたびに、<br>自動で確かめて、まとめる。</h1>
-  <p class="sub">このサイトに改修が入ったら、GitHub Actions が動作を確かめ、毎週 Claude の予定タスクが改修内容を「改修の記録」ページの下書きにします。人がやるのは、届いた下書きのプルリクエストを読んでマージすることだけです。</p>
+  <div class="kick">VERSION CONTROL · LANGUAGES · AUTO CHECK</div>
+  <h1>AIに作らせたものを、<br>壊さずに育てる。</h1>
+  <p class="sub">AIに仕組みや文書を作らせると、次は「直してほしい」が必ず来ます。そのときに困らないための3つの土台をまとめました。変更の記録を残すこと（バージョン管理）、作ったものがどの言語で、どこで動くかを知ること、そして確かめる作業を自動にすることです。</p>
   <div class="made">
-    <div><b>確かめる</b><span>GitHub Actions</span></div>
-    <div><b>まとめる</b><span>Claude 予定タスク</span></div>
-    <div><b>いつ</b><span>push ごと＋毎週月曜</span></div>
-    <div><b>人の出番</b><span>下書きPRを読んでマージ</span></div>
+    <div><b>01 残す</b><span>直す前に版を残す</span></div>
+    <div><b>02 知る</b><span>言語と動く場所</span></div>
+    <div><b>03 確かめる</b><span>点検は自動で</span></div>
+    <div><b>人の出番</b><span>差分を見て決める</span></div>
   </div>
 </div>
 </header>
 
 <main class="wrap">
 
-<div class="tip" style="margin-top:0;"><b>結論。</b>合否がはっきり決まる確認（ビルドのずれ・個人情報・リンク切れ・表示）は <strong>GitHub Actions</strong> に任せます。公開リポジトリなら無料です。文章にする仕事（何が変わり、誰に関係し、次に何をするか）は <strong>Claude の予定タスク</strong>に任せ、必ず下書きのプルリクエストで止めます。公開サイトへの反映は、人がマージしたときだけです。</div>
+<div class="tip" style="margin-top:0;"><b>結論。</b>AIは一度に何十行も書き換えます。だから<strong>直す前に「戻れる版」を残し</strong>、<strong>何が変わったか（差分）を見てから</strong>取り込みます。作ったものが<strong>どの言語で、どこで動くか</strong>を知っておくと、AIへの頼み方と、壊れたときの相談先が決まります。決まった確認は機械に任せ、取り込むかどうかは人が決めます。</div>
 
-<section class="blk">
-  <h2>全体の流れ</h2>
-  <div class="flow">
-    <div class="c"><span class="w">01 改修</span><span class="n">src/ を直して push</span><span class="d">いつも通り <code>build.py</code> で全ページを作り直してから push します。</span></div>
-    <div class="c"><span class="w">02 自動点検</span><span class="n">GitHub Actions</span><span class="d">push・プルリクエストごとに5項目を確認。週1回は外部リンクも。結果と改修の下書きが実行画面に出ます。</span></div>
-    <div class="c"><span class="w">03 まとめ</span><span class="n">Claude 予定タスク</span><span class="d">毎週月曜に変更を読み、「改修の記録」を書いて下書きPRを作ります。</span></div>
-    <div class="c"><span class="w">04 確認</span><span class="n">人がマージ</span><span class="d">点検が緑で、文面に個人の情報が無ければマージ。GitHub Pages に反映されます。</span></div>
-  </div>
-</section>
+<section class="blk" id="version">
+  <h2>1. バージョン管理：直す前に、戻れる版を残す</h2>
+  <p class="lead">バージョン管理とは「いつ、誰が、何を、なぜ変えたか」を残し、いつでも前の状態に戻せるようにすることです。紙の書類でいえば、改訂のたびに日付と改訂理由を書いて旧版を綴じておくのと同じです。特別な道具が無くても、普段使っているサービスに版の履歴が入っています。</p>
 
-<section class="blk">
-  <h2>何を、何で、いつ確かめるか</h2>
-  <p class="lead">道具はすべてこのリポジトリに入っています（<code>tools/</code>）。手元でも同じコマンドで動きます。</p>
   <div class="tw"><table>
-    <thead><tr><th>確かめること</th><th>道具</th><th>いつ</th></tr></thead>
+    <thead><tr><th>使っているもの</th><th>版の残り方</th><th>気をつけること</th></tr></thead>
     <tbody>
-      <tr><td>原稿とHTMLのずれ（HTMLを直接直していないか、<code>build.py</code> のかけ忘れ）</td><td><code>build.py</code> を実行して <code>git diff</code> が空か</td><td>毎回</td></tr>
-      <tr><td>個人や会社を特定できる情報</td><td><code>privacy_check.py</code>（受講者名はシークレットから渡す）</td><td>毎回</td></tr>
-      <tr><td>サイト内リンクと配布物のリンク切れ</td><td><code>tools/site_check.py</code></td><td>毎回</td></tr>
-      <tr><td>外部サイト（料金ページなど）のリンク切れ</td><td><code>tools/site_check.py --external</code></td><td>毎週</td></tr>
-      <tr><td>表示：スクリプトエラー、読み込めない画像やCSS、スマホ幅の横はみ出し、画面写真</td><td><code>tools/view_check.py</code></td><td>毎回</td></tr>
-      <tr><td>改修の下書き（変更の一覧を場所別に）</td><td><code>tools/change_summary.py</code></td><td>毎回（実行画面に表示）</td></tr>
-      <tr><td>改修の記録（読める文章のまとめ）</td><td>Claude の予定タスク</td><td>毎週</td></tr>
+      <tr><td>Google ドキュメント・スプレッドシート・スライド</td><td>「ファイル → 変更履歴」に自動で残る。大事な版には名前を付けられる。</td><td>自動の履歴は細かすぎて探しにくい。AIに直させる前に「〇月〇日 動作確認済み」のように名前を付けておく。</td></tr>
+      <tr><td>Google ドライブに置いた Excel・PDF など</td><td>上書きのたびに古い版が残る。</td><td>古い版は<strong>30日たつか、新しい版が100を超えると消えることがある</strong>。残したい版は「完全に保存」を選ぶか、別名で保存する。</td></tr>
+      <tr><td>Microsoft 365（SharePoint・OneDrive）</td><td>新しく作ったライブラリでは版の管理が最初から有効で、<strong>直近500版</strong>が自動で残る。</td><td>会社の管理者が上限を変えていることがある。社内の設定を一度確かめる。</td></tr>
+      <tr><td>Git（GitHub など）</td><td>「コミット」という単位で、変更の中身と理由を一緒に残す。消さない限り期限は無い。</td><td>一度コミットした内容は、あとでファイルから消しても履歴に残る。パスワードや顧客の名前は最初から入れない。</td></tr>
     </tbody>
   </table></div>
-</section>
 
-<section class="blk">
-<h2>手順</h2>
-<div class="steps">
-
-  <div class="step">
-    <div class="sn">1</div>
-    <div class="sb">
-      <h2>手元で一度、全部通す</h2>
-      <p>リポジトリの一番上で、次を順に実行します。どれも問題が見つかると一覧を出し、終了コード 1 で終わります。</p>
-      <div class="quote">python3 build.py<br>git diff --stat            # 何も出なければ、原稿とHTMLは揃っている<br>python3 privacy_check.py<br>python3 tools/site_check.py<br>pip install playwright &amp;&amp; python3 -m playwright install chromium<br>python3 tools/view_check.py   # 画面写真は shots/ に出る（Git には入れない）<br>python3 tools/change_summary.py --since "30 days ago"</div>
-      <div class="tip"><b>表示の点検。</b>全ページをパソコン幅（1150px）とスマホ幅（390px）で開きます。手元に Chrome があれば <code>CHROME_PATH</code> にその場所を入れると、Chromium をダウンロードせずに動きます。</div>
-    </div>
-  </div>
-
-  <div class="step warn">
-    <div class="sn">2</div>
-    <div class="sb">
-      <h2>個人情報の点検が「緑」になることを確かめる</h2>
-      <p><code>privacy_check.py</code> が何か見つけたままだと、自動の点検は毎回失敗になります。手元で「見つかったもの：0 件」になってから次へ進みます。</p>
-      <ul>
-        <li>見つかったものが<strong>載せてよいもの</strong>なら、<code>privacy_check.py</code> の <code>ALLOW</code> に足す。</li>
-        <li><strong>載せたくないもの</strong>なら、原稿（<code>src/</code>）から外して <code>build.py</code> をかけ直す。</li>
-      </ul>
-      <div class="callout"><b>ここは人が決めます。</b>どちらにするかで公開範囲が変わるため、点検を通すためだけに許可リストへ足すことはしません。なお、ページから外しても Git の過去の記録には残ります。見られて困るものは、元のサービス側で共有範囲を確かめてください。</div>
-    </div>
-  </div>
-
-  <div class="step">
-    <div class="sn">3</div>
-    <div class="sb">
-      <h2>点検の設定ファイルを置く</h2>
-      <p>見本の <code>tools/workflows/site-check.yml</code> を <code>.github/workflows/site-check.yml</code> に複写して push します。<strong>置いた時点から動き出します。</strong>止めたいときは GitHub の Actions タブでこのワークフローを開き、「Disable workflow」を押します。</p>
-      <ul>
-        <li><code>push</code>（main）と <code>pull_request</code>：改修のたびに点検</li>
-        <li><code>schedule</code>：毎週月曜 9:17（日本時間）。cron は UTC で書くので <code>17 0 * * 1</code> です</li>
-        <li><code>workflow_dispatch</code>：Actions タブから手で動かすボタン</li>
-      </ul>
-    </div>
-  </div>
-
-</div>
-
-<div class="codewrap" id="ymlbox">
-  <div class="codebar">
-    <span class="fn">tools/workflows/site-check.yml</span>
-    <span class="btns"><button type="button" data-copy="yml">コピー</button><a class="dl" href="tools/workflows/site-check.yml" target="_blank" rel="noopener">ファイルで開く</a></span>
-  </div>
-  <pre class="code" id="yml" data-src="tools/workflows/site-check.yml">読み込み中…</pre>
-</div>
-
-<div class="steps" style="margin-top:2rem;">
-
-  <div class="step">
-    <div class="sn">4</div>
-    <div class="sb">
-      <h2>（任意）受講者名の一覧をシークレットに入れる</h2>
-      <p>受講者や会社の名前も点検したいときは、リポジトリの <strong>Settings → Secrets and variables → Actions → New repository secret</strong> で、名前を <code>PRIVACY_WORDS</code>、値を「1行に1語」で登録します。ワークフローが実行のたびに <code>.privacy_words.txt</code> に書き出して使います。</p>
-      <div class="callout"><b>名前を書くのはここだけ。</b>リポジトリのファイル、プルリクエスト、Claude へのプロンプトには書きません。</div>
-    </div>
-  </div>
-
-  <div class="step">
-    <div class="sn">5</div>
-    <div class="sb">
-      <h2>結果を見る</h2>
-      <p>Actions タブで実行を開くと、どの項目が失敗したか、その一覧が出ます。実行画面の Summary には<strong>改修の下書き</strong>（日付・内容・変わった場所の表）が、下の Artifacts には<strong>画面写真</strong>（shots、14日保存）が付きます。</p>
-      <p>プルリクエストでは、点検が終わるまでマージボタンの上に結果が出ます。赤のままマージしないのが基本です。</p>
-    </div>
-  </div>
-
-  <div class="step">
-    <div class="sn">6</div>
-    <div class="sb">
-      <h2>Claude の予定タスクで「改修の記録」を作る</h2>
-      <p><a href="https://claude.ai/code/routines" target="_blank" rel="noopener">claude.ai/code/routines</a> を開き、<strong>New</strong> から作ります（Claude Code で <code>/schedule</code> と打っても作れます）。</p>
-      <ol>
-        <li><strong>名前</strong>：改修の記録（毎週）</li>
-        <li><strong>プロンプト</strong>：下の文面をそのまま貼る</li>
-        <li><strong>トリガー</strong>：Schedule で毎週月曜 9:37（Actions の点検が終わった後。正時は数分遅れることがあるので外す）</li>
-        <li><strong>リポジトリ</strong>：<code>founders-ai-program</code></li>
-        <li><strong>環境</strong>：Default のままでよい（Python は入っています）</li>
-        <li><strong>コネクタ</strong>：この仕事には要らないので全部外す</li>
-      </ol>
-      <p>作ったら詳細ページの <strong>Run now</strong> で一度動かし、下書きのプルリクエストができることを確かめます。</p>
-      <div class="tip"><b>マージのたびに動かしたいとき。</b>同じタスクに GitHub トリガーを足し、プルリクエストの <code>closed</code> を選んで「マージ済み＝true」で絞ります。リポジトリに Claude の GitHub アプリが入っている必要があります。</div>
-    </div>
-  </div>
-
-</div>
-
-<div class="codewrap" id="promptbox">
-  <div class="codebar">
-    <span class="fn">tools/workflows/claude-weekly-prompt.md</span>
-    <span class="btns"><button type="button" data-copy="prompt">コピー</button><a class="dl" href="tools/workflows/claude-weekly-prompt.md" target="_blank" rel="noopener">ファイルで開く</a></span>
-  </div>
-  <pre class="code" id="prompt" data-src="tools/workflows/claude-weekly-prompt.md" style="white-space:pre-wrap;">読み込み中…</pre>
-</div>
-
-<div class="steps" style="margin-top:2rem;">
-  <div class="step">
-    <div class="sn">7</div>
-    <div class="sb">
-      <h2>マージの前に見る3点</h2>
-      <ol>
-        <li>プルリクエストの点検が<strong>緑</strong>か</li>
-        <li>「改修の記録」に<strong>名前・社名・その人だけの事情</strong>が書かれていないか</li>
-        <li>「講師が次にやること」が本当にやることになっているか（料金や制度の数字が変わったなら、出典を確かめ直す）</li>
-      </ol>
-      <p>問題なければマージします。数分で GitHub Pages に反映されます。</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="blk">
-  <h2>知っておくこと</h2>
+  <h3 class="h3">Git の言葉を、事務の言葉に置き換える</h3>
+  <p class="lead">プログラムや設定ファイルを AI に書かせるようになると、Git の言葉が出てきます。覚えるのは次の7つで足ります。</p>
   <div class="tw"><table>
-    <thead><tr><th>こと</th><th>中身</th></tr></thead>
+    <thead><tr><th>Git の言葉</th><th>事務に置き換えると</th><th>いつ使うか</th></tr></thead>
     <tbody>
-      <tr><td>費用（GitHub Actions）</td><td>公開リポジトリで GitHub が用意する標準の実行環境を使う限り無料です。</td></tr>
-      <tr><td>費用（Claude 予定タスク）</td><td>対話で使うときと同じく、契約プランの使用量を消費します。Pro・Max・Team・Enterprise などで使えます。いまはリサーチプレビューで、動きや制限が変わることがあります。</td></tr>
-      <tr><td>毎週の点検が止まる</td><td>公開リポジトリで <strong>60日間何も活動が無い</strong>と、<code>schedule</code> は自動で無効になります。講座の合間が空いたら、Actions タブで有効に戻します。</td></tr>
-      <tr><td>時刻がずれる</td><td>GitHub の <code>schedule</code> は混雑時に遅れ、正時は特に混みます。間隔は最短5分、動くのは既定のブランチ（main）だけです。Claude の予定タスクは最短1時間ごとです。</td></tr>
-      <tr><td>GitHub の接続が切れたら</td><td>Claude の予定タスクは実行を飛ばし、72時間たつとオフになります。再接続したあと、自分でオンに戻します。</td></tr>
-      <tr><td>Claude が勝手に公開しない理由</td><td>Claude は <code>claude/</code> で始まるブランチに push し、下書きのプルリクエストで止まるようにプロンプトで指示しています。main へのマージは人だけが行います。心配なら GitHub のブランチ保護で main への直接 push を禁止します。</td></tr>
-      <tr><td>外部リンクの「要目視」</td><td>自動の点検を断るサイト（401・403・429 など）は失敗にせず「要目視」と出します。週1回、一覧を見て手で開きます。</td></tr>
+      <tr><td>リポジトリ</td><td>案件ごとのファイル棚。中身と改訂の記録が一緒に入っている。</td><td>仕組みを1つ作り始めるとき</td></tr>
+      <tr><td>コミット</td><td>改訂の記録1件。「何を、なぜ」を一行で書く。</td><td>動く状態になるたび</td></tr>
+      <tr><td>差分（diff）</td><td>新旧の赤ペン比較。消えた行と増えた行が色分けで出る。</td><td>AIが直したあと、取り込む前</td></tr>
+      <tr><td>ブランチ</td><td>本番の書類を触らずに作る「下書きの写し」。</td><td>試しに直すとき</td></tr>
+      <tr><td>プルリクエスト</td><td>下書きを本番に入れてよいかの稟議。差分と点検結果が一枚にまとまる。</td><td>下書きができたとき</td></tr>
+      <tr><td>マージ</td><td>稟議が通って、下書きを本番に反映すること。</td><td>差分と点検を見て問題ないとき</td></tr>
+      <tr><td>リバート（取り消し）</td><td>反映した改訂を、記録を残したまま元に戻すこと。</td><td>反映後に不具合が見つかったとき</td></tr>
     </tbody>
   </table></div>
+
+  <h3 class="h3">AIに直させるときの5つの手順</h3>
+  <div class="steps">
+    <div class="step"><div class="sn">1</div><div class="sb"><h2>今の動いている版に名前を付ける</h2><p>Google なら版に名前を、Git ならコミットを。<strong>「戻る先」が無いまま AI に触らせない</strong>のが一番大事です。</p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sb"><h2>写し（ブランチ）の上で直させる</h2><p>本番で動いているシートやスクリプトを直接直させず、コピーした方で試します。</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sb"><h2>差分を見る</h2><p>頼んでいない場所が変わっていないかを見ます。全部の行を読めなくても、<strong>変わったファイルと行数</strong>が頼んだ大きさに見合っているかは分かります。分からない行は AI に「この行は何のために変えたか」と聞きます。</p></div></div>
+    <div class="step"><div class="sn">4</div><div class="sb"><h2>確かめる</h2><p>いつものデータで一度動かします。決まった確認は、下の「3. 自動点検」で機械に任せられます。</p></div></div>
+    <div class="step warn"><div class="sn">5</div><div class="sb"><h2>取り込むか、戻すかを人が決める</h2><p>取り込んだら、何を変えたかを一行で残します。おかしければ 1 の版に戻します。</p><div class="callout"><b>履歴は消えません。</b>Git の履歴や共有ドライブの版には、消したつもりの内容も残ります。API キー、パスワード、顧客や社員の名前は、AI に渡すファイルにも履歴にも最初から入れないでください。</div></div></div>
+  </div>
+</section>
+
+<section class="blk" id="lang">
+  <h2>2. 言語の特徴：AIが書いたものは、どこで動くのか</h2>
+  <p class="lead">AIは頼めばどの言語でも書きます。だからこそ、<strong>自社の環境で動く言語を、こちらから指定する</strong>ことが大事です。言語を選ぶ基準は性能ではなく「普段使っているサービスの中で動くか」です。</p>
+
+  <div class="langs">
+    <div class="lg">
+      <div class="lh"><span class="ln">Apps Script</span><span class="lt">Google 環境</span></div>
+      <p><b>中身</b>JavaScript の書き方で、Google のサービスを動かす。</p>
+      <p><b>動く場所</b>Google のサーバー。スプレッドシートの「拡張機能 → Apps Script」から開く。パソコンを閉じていても時間で動かせる。</p>
+      <p><b>得意</b>スプレッドシート・Gmail・フォーム・カレンダーをつなぐ定型作業。</p>
+      <p><b>気をつけること</b>1回の実行は<strong>6分まで</strong>。時間で動かす実行の合計は、無料のGoogleアカウントで1日90分、Google Workspace で1日6時間まで。大量のデータは分けて処理する。</p>
+    </div>
+    <div class="lg">
+      <div class="lh"><span class="ln">Office Scripts</span><span class="lt">Microsoft 365 環境</span></div>
+      <p><b>中身</b>JavaScript（TypeScript）の書き方で、Excel を動かす。</p>
+      <p><b>動く場所</b>Excel のWeb版・Windows版・Mac版。Power Automate から時間や出来事をきっかけに動かせる。</p>
+      <p><b>得意</b>Excel の集計・整形を、ファイルを開かずに定期実行する。</p>
+      <p><b>気をつけること</b>触れるのはそのブックの中だけ。ほかのファイルやパソコンの中は操作できない（そのぶん安全）。</p>
+    </div>
+    <div class="lg">
+      <div class="lh"><span class="ln">VBA（マクロ）</span><span class="lt">デスクトップの Office</span></div>
+      <p><b>中身</b>昔からある Office のマクロ言語。</p>
+      <p><b>動く場所</b>Windows版・Mac版の Excel など。<strong>Excel のWeb版とiPhone版では動かない</strong>。</p>
+      <p><b>得意</b>今あるマクロの手直し。社内に資産が多い。</p>
+      <p><b>気をつけること</b>パソコン全体に触れられる強い権限を持つ。社外から来たマクロ付きファイルは開かない。新しく作るなら Office Scripts を先に検討する。</p>
+    </div>
+    <div class="lg">
+      <div class="lh"><span class="ln">Python</span><span class="lt">分析・一括処理</span></div>
+      <p><b>中身</b>読みやすさを重視した汎用の言語。データ処理の道具が豊富。</p>
+      <p><b>動く場所</b>パソコンやサーバー、クラウド。ChatGPT などの分析機能の中でも動いている。</p>
+      <p><b>得意</b>大量のCSV・Excelの集計、表のつき合わせ、グラフ。</p>
+      <p><b>気をつけること</b>動かす環境を自分で用意する必要がある。定期実行には別の仕組み（GitHub Actions など）が要る。</p>
+    </div>
+    <div class="lg">
+      <div class="lh"><span class="ln">HTML・CSS・JavaScript</span><span class="lt">Webページ</span></div>
+      <p><b>中身</b>HTML が文書の骨組み、CSS が見た目、JavaScript が動き。</p>
+      <p><b>動く場所</b>見る人のブラウザ。</p>
+      <p><b>得意</b>案内ページ、社内向けの簡単な道具、この講座サイトのようなページ。</p>
+      <p><b>気をつけること</b>ページに書いたものは見る人に全部見える。キーや社外秘の数字を書かない。スマホ幅でも崩れないか確かめる。</p>
+    </div>
+    <div class="lg">
+      <div class="lh"><span class="ln">SQL</span><span class="lt">データベース</span></div>
+      <p><b>中身</b>表から条件に合う行を取り出す・集計するための言語。</p>
+      <p><b>動く場所</b>販売管理・会計などのデータベース。BigQuery や Access でも使う。</p>
+      <p><b>得意</b>「先月、〇〇を2回以上買った取引先」のような抽出。</p>
+      <p><b>気をつけること</b>取り出す（SELECT）だけなら安全。消す・書き換える文（DELETE・UPDATE）は、必ず写しで試してから。</p>
+    </div>
+  </div>
+
+  <h3 class="h3">設定と記録のための「言語」</h3>
+  <div class="tw"><table>
+    <thead><tr><th>形式</th><th>特徴</th><th>どこで出会うか</th></tr></thead>
+    <tbody>
+      <tr><td>Markdown</td><td><code>#</code> で見出し、<code>-</code> で箇条書き。そのままでも読める文書の書き方。</td><td>AIの回答、手順書、README</td></tr>
+      <tr><td>JSON</td><td><code>{"名前": "値"}</code> の形でデータを渡す。カッコと引用符が1つずれると全体が読めなくなる。</td><td>ツール同士の受け渡し、AIの出力を表にするとき</td></tr>
+      <tr><td>YAML</td><td>字下げ（空白の数）で入れ子を表す設定ファイル。<strong>空白1つのずれで意味が変わる</strong>。</td><td>GitHub Actions などの自動化の設定</td></tr>
+      <tr><td>CSV</td><td>カンマ区切りの表。Excel で開けるが、文字コードの違いで文字化けしやすい。</td><td>システムからの書き出し、AIに渡すデータ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="h3">同じことを4つの言語で書くと</h3>
+  <p class="lead">「A列（2〜100行目）の空欄を数える」を書いた例です。中身を覚える必要はありません。<strong>同じ仕事でも、動く場所ごとに書き方が違う</strong>ことだけ見てください。</p>
+  <div class="codewrap">
+    <div class="codebar"><span class="fn">Apps Script（Google スプレッドシート）</span></div>
+<pre class="code">function countBlank() {
+  const values = SpreadsheetApp.getActiveSheet().getRange('A2:A100').getValues();
+  const n = values.filter(row =&gt; row[0] === '').length;
+  Logger.log(n);
+}</pre>
+  </div>
+  <div class="codewrap">
+    <div class="codebar"><span class="fn">Office Scripts（Excel）</span></div>
+<pre class="code">function main(workbook: ExcelScript.Workbook) {
+  const values = workbook.getActiveWorksheet().getRange("A2:A100").getValues();
+  const n = values.filter(row =&gt; row[0] === "").length;
+  console.log(n);
+}</pre>
+  </div>
+  <div class="codewrap">
+    <div class="codebar"><span class="fn">VBA（デスクトップの Excel）</span></div>
+<pre class="code">Sub CountBlank()
+  MsgBox WorksheetFunction.CountBlank(Range("A2:A100"))
+End Sub</pre>
+  </div>
+  <div class="codewrap">
+    <div class="codebar"><span class="fn">Python（パソコンやクラウドで Excel ファイルを読む）</span></div>
+<pre class="code">import pandas as pd
+
+df = pd.read_excel("顧客一覧.xlsx")          # 1行目を見出しとして読む
+print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pre>
+  </div>
+</section>
+
+<section class="blk" id="check">
+  <h2>3. 自動点検：決まった確認は、機械に任せる</h2>
+  <p class="lead">直すたびに同じ確認を手でやると、いつか抜けます。合否がはっきり決まる確認は、仕組みに毎回やらせます。文章の良し悪しや、取り込むかどうかの判断は人に残します。</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>確かめること</th><th>例</th></tr></thead>
+    <tbody>
+      <tr><td>動くか</td><td>いつものデータで最後まで動き、エラーが出ないか</td></tr>
+      <tr><td>結果が合っているか</td><td>答えが分かっている見本データで、合計や件数が一致するか</td></tr>
+      <tr><td>載せてはいけない情報が無いか</td><td>メールアドレス、電話番号、顧客や社員の名前、API キー</td></tr>
+      <tr><td>リンクや参照が切れていないか</td><td>参照しているシート名・ファイル・URL が存在するか</td></tr>
+      <tr><td>見た目が崩れていないか</td><td>スマホの幅で横にはみ出していないか</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="h3">自社の環境に合わせた、自動で動かす道具</h3>
+  <div class="tw"><table>
+    <thead><tr><th>環境</th><th>道具</th><th>知っておくこと</th></tr></thead>
+    <tbody>
+      <tr><td>Google</td><td>Apps Script のトリガー（時間主導型・フォーム送信時など）</td><td>上の実行時間の上限がある。失敗するとメールで知らせが来る。</td></tr>
+      <tr><td>Microsoft 365</td><td>Power Automate のフロー（スケジュール・ファイル更新時など）</td><td>Office Scripts を呼び出せる。使える機能は契約プランで変わる。</td></tr>
+      <tr><td>Git（GitHub）</td><td>GitHub Actions</td><td>変更を送るたびに点検できる。公開リポジトリで標準の実行環境を使う限り無料。点検の結果がプルリクエストに並ぶ。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="mine">
+    <h3>この講座サイトでの実例</h3>
+    <p class="note">このサイトも同じ考え方で管理しています。原稿を直すたびに GitHub Actions が、ページの作り直し忘れ・個人を特定できる情報・リンク切れ・スマホ幅の表示を確かめ、毎週 Claude が変更内容を「改修の記録」の下書きにします。公開に反映するのは、人が差分と点検結果を見てマージしたときだけです。</p>
+    <ul>
+      <li><a href="tools/README.md" target="_blank" rel="noopener">設置の手順（tools/README.md）</a><span>道具と設定ファイルの置き方。自社で同じ仕組みを作るときの見本になります。</span></li>
+      <li><a href="tools/workflows/site-check.yml" target="_blank" rel="noopener">点検の設定ファイル（YAML）</a><span>上で紹介した YAML の実物です。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk" id="ask">
+  <h2>4. AIに頼むときの一言</h2>
+  <p class="lead">次の文面を、修正を頼む指示の最後に付けてください。言語と動く場所を固定し、変更の範囲と戻し方を AI に先に言わせることで、思わぬ書き換えを防ぎます。</p>
+  <div class="codewrap">
+    <div class="codebar">
+      <span class="fn">修正を頼むときに付ける文面</span>
+      <span class="btns"><button type="button" data-copy="askprompt">コピー</button></span>
+    </div>
+<pre class="code" id="askprompt" style="white-space:pre-wrap;">【前提】
+・使う環境：〇〇（例：Google スプレッドシートの Apps Script／Excel の Office Scripts）
+・この環境で動く言語だけで書いてください。別の言語やサービスが必要なら、書く前に理由を教えてください。
+
+【書く前に答えてほしいこと】
+1. 変更するファイル・関数・シートの名前と、変更しない部分
+2. 変更でどんな結果が変わるか
+3. うまくいかなかったときに元へ戻す方法
+
+【書いたあとに付けてほしいもの】
+・変更前と変更後の違い（差分）を短く
+・動作を確かめるための見本データと、正しい答え
+・パスワード、API キー、個人名がコードに入っていないことの確認</pre>
+  </div>
 </section>
 
 </main>
 
 <footer class="wrap">
-  <p>出典（2026年12月17日に確認）：<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs「Events that trigger workflows」</a>（schedule の UTC・最短5分・遅延・既定ブランチのみ・60日で無効）／<a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs「Billing and usage」</a>（公開リポジトリの標準ランナーは無料）／<a href="https://code.claude.com/docs/ja/routines" target="_blank" rel="noopener">Claude Code Docs「スケジュールタスクで作業を自動化する」</a>（対応プラン・最短1時間・使用量・claude/ ブランチ・72時間・GitHub トリガー）。仕様と料金は変わるため、使い始める前に確認し直してください。</p>
-  <p style="margin-top:.6rem;">関連：<a href="index.html">全体像</a>／<a href="forms.html">フォーム設置手順</a>／リポジトリの README「サイトのビルド」「公開前の点検」</p>
+  <p>出典（2026年12月19日に確認）：<a href="https://support.google.com/drive/answer/2409045" target="_blank" rel="noopener">Google ドライブ ヘルプ「アクティビティとファイルのバージョンを確認する」</a>（30日・100版）／<a href="https://support.microsoft.com/en-us/sharepoint/lists/documents-and-library/how-versioning-works-in-lists-and-libraries" target="_blank" rel="noopener">Microsoft サポート「How versioning works in lists and libraries」</a>（既定で有効・500版）／<a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Google for Developers「Quotas for Google Services」</a>（1回6分、トリガー合計 90分／6時間）／<a href="https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences" target="_blank" rel="noopener">Microsoft Learn「Differences between Office Scripts and VBA macros」</a>（動く場所・権限・Power Automate）／<a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs「Billing and usage」</a>（公開リポジトリの標準ランナーは無料）。上限や料金は変わるため、使い始める前に確認し直してください。</p>
+  <p style="margin-top:.6rem;">関連：<a href="models.html">モデルと用語</a>／<a href="agent.html">エージェント設計</a></p>
 </footer>
 
 <script>
 (function(){
-  document.querySelectorAll('pre.code[data-src]').forEach(function(pre){
-    var src = pre.getAttribute('data-src');
-    fetch(src).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function(t){ pre.textContent = t; })
-      .catch(function(){ pre.textContent = '読み込めませんでした。「ファイルで開く」から ' + src + ' を開いてください。'; });
-  });
   document.querySelectorAll('button[data-copy]').forEach(function(btn){
     var label = btn.textContent;
     btn.addEventListener('click', function(){
