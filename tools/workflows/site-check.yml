@@ -1,6 +1,6 @@
-# サイトの自動点検（見本）
-# 使うときは、このファイルを .github/workflows/site-check.yml に複写して push する。
-# 置いた時点から動き出す。止めるときは Actions タブで「Disable workflow」。
+# サイトの自動点検
+# 動いているのは .github/workflows/site-check.yml。tools/workflows/ のものはサイトから見せる写し。
+# 2つは同じ中身にしておく（違うと手順 1 で失敗する）。止めるときは Actions タブで「Disable workflow」。
 name: サイトの自動点検
 
 on:
@@ -29,6 +29,10 @@ jobs:
 
       - name: 1. 原稿とHTMLのずれ
         run: |
+          if ! cmp -s .github/workflows/site-check.yml tools/workflows/site-check.yml; then
+            echo "::error::.github/workflows/site-check.yml と tools/workflows/site-check.yml の中身が違います"
+            exit 1
+          fi
           python3 build.py
           if ! git diff --quiet -- '*.html' robots.txt; then
             git diff --stat -- '*.html' robots.txt
