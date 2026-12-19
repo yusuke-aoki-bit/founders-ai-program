@@ -176,6 +176,72 @@ footer{margin-top:clamp(3rem,7vw,4rem); padding:1.5rem 0 3rem; border-top:1px so
 footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 .lg strong{color:var(--ink);}
 .codewrap + .codewrap{margin-top:.7rem;}
+
+/* ---- 図解 ---- */
+.fig{margin:1.2rem 0 0; background:var(--card); border:1px solid var(--rule-2); padding:1.1rem 1.2rem 1rem; box-shadow:var(--shadow);}
+.fig figcaption{font-size:.78rem; color:var(--ink-3); margin-top:.8rem; line-height:1.8;}
+.fig .ft{font-family:"M PLUS 1","Noto Sans JP",sans-serif; font-weight:800; font-size:.95rem; margin-bottom:.8rem; color:var(--indigo);}
+.easy{margin:.2rem 0 1rem; padding:.7rem 1rem; background:var(--card); border:1px dashed var(--indigo-line); font-size:.92rem; line-height:1.9; color:var(--ink);}
+.easy b{color:var(--indigo); margin-right:.4em;}
+/* 全体図 */
+.ov{display:flex; align-items:stretch; gap:.4rem;}
+.ov .box{flex:1 1 0; min-width:0; background:var(--bg); border:1px solid var(--rule-2); padding:.9rem .8rem; text-align:center; display:flex; flex-direction:column; gap:.3rem; align-items:center;}
+.ov .box.me{border:2px solid var(--brick); background:var(--brick-soft);}
+.ov .ic{font-size:1.8rem; line-height:1;}
+.ov .nm{font-weight:800; font-family:"M PLUS 1","Noto Sans JP",sans-serif; font-size:1rem;}
+.ov .ds{font-size:.8rem; color:var(--ink-2); line-height:1.7;}
+.ov .ar{align-self:center; color:var(--indigo); font-size:1.3rem; font-weight:700; flex:0 0 auto;}
+@media(max-width:640px){ .ov{flex-direction:column;} .ov .ar{transform:rotate(90deg);} }
+/* 版の流れ */
+.tl{display:flex; align-items:center; gap:.35rem; flex-wrap:wrap;}
+.tl .v{flex:1 1 8rem; min-width:7.5rem; border:1px solid var(--rule-2); background:var(--bg); padding:.6rem .7rem; font-size:.82rem; line-height:1.6;}
+.tl .v b{display:block; font-size:.9rem;}
+.tl .v small{color:var(--ink-3);}
+.tl .v.ok{border-left:4px solid #3E8E5E;}
+.tl .v.ng{border-left:4px solid var(--brick); background:var(--brick-soft);}
+.tl .a{color:var(--indigo); font-weight:700;}
+.back{margin-top:.7rem; display:flex; align-items:center; gap:.5rem; font-size:.85rem; color:var(--brick); font-weight:700;}
+.back::before{content:"↩"; font-size:1.3rem;}
+/* 下書きと本番（SVG） */
+.svgw{overflow-x:auto;}
+.svgw svg{display:block; width:100%; min-width:600px; height:auto;}
+.svgw .ln-main{stroke:var(--indigo); stroke-width:4; fill:none;}
+.svgw .ln-br{stroke:#C08A2E; stroke-width:4; fill:none; stroke-dasharray:2 0;}
+.svgw .dot-main{fill:var(--indigo);}
+.svgw .dot-br{fill:#C08A2E;}
+.svgw .pr{fill:var(--indigo-soft); stroke:var(--indigo); stroke-width:1.5;}
+.svgw text{fill:var(--ink); font-family:"Noto Sans JP",sans-serif; font-size:13px;}
+.svgw text.sm{fill:var(--ink-2); font-size:11.5px;}
+.svgw text.lb{font-weight:700; font-size:13px;}
+.hint{display:none; font-size:.75rem; color:var(--ink-3); margin-top:.3rem;}
+@media(max-width:640px){ .hint{display:block;} }
+/* 差分 */
+.diff{font-family:"Source Code Pro",ui-monospace,monospace; font-size:.8rem; border:1px solid var(--rule-2); margin-top:.7rem; overflow-x:auto;}
+.diff div{padding:.25rem .7rem; white-space:pre; line-height:1.7;}
+.diff .h{background:var(--card-2); color:var(--ink-3); font-family:"Noto Sans JP",sans-serif;}
+.diff .del{background:rgba(200,60,50,.12); color:var(--ink);}
+.diff .add{background:rgba(60,150,90,.14); color:var(--ink);}
+.diff .same{color:var(--ink-2);}
+/* 言語の動く場所 */
+.where{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.7rem;}
+.where .pl{border:1px solid var(--rule-2); background:var(--bg); padding:.8rem .9rem;}
+.where .pl .pn{font-weight:800; font-size:.92rem; display:flex; gap:.45rem; align-items:center;}
+.where .pl .pn span{font-size:1.4rem;}
+.where .pl .pd{font-size:.78rem; color:var(--ink-3); margin:.15rem 0 .55rem; line-height:1.6;}
+.chip{display:inline-block; font-size:.78rem; font-weight:700; padding:.15rem .6rem; margin:0 .3rem .3rem 0; border-radius:999px; background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-line);}
+/* 点検の流れ */
+.cf{display:grid; grid-template-columns:1fr auto 1.4fr auto 1fr; gap:.5rem; align-items:center;}
+.cf .st{border:1px solid var(--rule-2); background:var(--bg); padding:.8rem; text-align:center; font-size:.85rem; line-height:1.7;}
+.cf .st b{display:block; font-size:.95rem;}
+.cf .st.mach{border-color:var(--indigo-line); background:var(--indigo-soft);}
+.cf .st.hum{border-color:var(--brick); background:var(--brick-soft);}
+.cf .chk{display:flex; flex-direction:column; gap:.2rem; text-align:left; margin-top:.4rem; font-size:.78rem;}
+.cf .ar{color:var(--indigo); font-weight:700; font-size:1.2rem;}
+.cf-out{display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:.7rem;}
+.cf-out div{padding:.6rem .8rem; font-size:.84rem; line-height:1.7; border:1px solid var(--rule-2);}
+.cf-out .y{border-left:4px solid #3E8E5E;}
+.cf-out .n{border-left:4px solid var(--brick);}
+@media(max-width:640px){ .cf{grid-template-columns:1fr;} .cf .ar{transform:rotate(90deg); justify-self:center;} .cf-out{grid-template-columns:1fr;} }
 </style>
 
 <header>
@@ -196,9 +262,39 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 
 <div class="tip" style="margin-top:0;"><b>結論。</b>AIは一度に何十行も書き換えます。だから<strong>直す前に「戻れる版」を残し</strong>、<strong>何が変わったか（差分）を見てから</strong>取り込みます。作ったものが<strong>どの言語で、どこで動くか</strong>を知っておくと、AIへの頼み方と、壊れたときの相談先が決まります。決まった確認は機械に任せ、取り込むかどうかは人が決めます。</div>
 
+
+<figure class="fig" aria-label="このページの全体図">
+  <div class="ft">ひと目でわかる全体図</div>
+  <div class="ov">
+    <div class="box"><span class="ic">📸</span><span class="nm">① 残す</span><span class="ds">AIに直させる前に、今の状態を「写真に撮る」ように保存する</span></div>
+    <span class="ar" aria-hidden="true">→</span>
+    <div class="box"><span class="ic">🗺️</span><span class="nm">② 知る</span><span class="ds">作ったものが「どこで動くか」を知り、AIに伝える</span></div>
+    <span class="ar" aria-hidden="true">→</span>
+    <div class="box"><span class="ic">✅</span><span class="nm">③ 確かめる</span><span class="ds">決まった確認は、機械が毎回やってくれる</span></div>
+    <span class="ar" aria-hidden="true">→</span>
+    <div class="box me"><span class="ic">🙋</span><span class="nm">あなたが決める</span><span class="ds">変わった所を見て「使う」か「元に戻す」かを選ぶ</span></div>
+  </div>
+  <figcaption>難しい操作は覚えなくて大丈夫です。「直す前に保存」「どこで動くか伝える」「最後は自分で決める」の3つだけ持ち帰ってください。</figcaption>
+</figure>
+
 <section class="blk" id="version">
   <h2>1. バージョン管理：直す前に、戻れる版を残す</h2>
+  <p class="easy"><b>ひとことで</b>「上書き保存する前に、今の状態に名前を付けて取っておく」ことです。失敗しても、名前を付けた所まで戻れます。</p>
   <p class="lead">バージョン管理とは「いつ、誰が、何を、なぜ変えたか」を残し、いつでも前の状態に戻せるようにすることです。紙の書類でいえば、改訂のたびに日付と改訂理由を書いて旧版を綴じておくのと同じです。特別な道具が無くても、普段使っているサービスに版の履歴が入っています。</p>
+
+
+  <figure class="fig" aria-label="版を残して戻る流れ">
+    <div class="ft">図1　版を残しておけば、壊れても戻れる</div>
+    <div class="tl">
+      <div class="v ok"><b>版1</b>4月1日<br><small>表を作った。動いた</small></div>
+      <span class="a" aria-hidden="true">→</span>
+      <div class="v ok"><b>版2</b>4月8日<br><small>集計の列を足した。動いた</small></div>
+      <span class="a" aria-hidden="true">→</span>
+      <div class="v ng"><b>版3</b>4月15日<br><small>AIに直させたら、合計が合わない</small></div>
+    </div>
+    <div class="back">版2に戻す。版2に名前を付けておいたので、すぐ見つかる</div>
+    <figcaption>版3がおかしくても、版2を残しておけば数クリックで戻れます。名前を付けていないと、細かい自動保存の山から探すことになります。</figcaption>
+  </figure>
 
   <div class="tw"><table>
     <thead><tr><th>使っているもの</th><th>版の残り方</th><th>気をつけること</th></tr></thead>
@@ -209,6 +305,33 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
       <tr><td>Git（GitHub など）</td><td>「コミット」という単位で、変更の中身と理由を一緒に残す。消さない限り期限は無い。</td><td>一度コミットした内容は、あとでファイルから消しても履歴に残る。パスワードや顧客の名前は最初から入れない。</td></tr>
     </tbody>
   </table></div>
+
+
+  <figure class="fig" aria-label="下書きと本番の流れ">
+    <div class="ft">図2　本番には触らず、写しで試してから入れる</div>
+    <div class="svgw">
+    <svg viewBox="0 0 640 210" role="img" aria-label="本番の線から下書きの線が分かれ、試したあと稟議を通って本番に戻る図">
+      <text x="8" y="44" class="lb">本番</text>
+      <text x="8" y="60" class="sm">（みんなが使う）</text>
+      <text x="8" y="154" class="lb">下書きの写し</text>
+      <text x="8" y="170" class="sm">（自分だけ）</text>
+      <path class="ln-main" d="M110 50 H620"/>
+      <path class="ln-br" d="M170 50 C200 50 200 160 235 160 H420 C455 160 455 50 490 50"/>
+      <circle class="dot-main" cx="140" cy="50" r="9"/>
+      <text x="118" y="28" class="sm">今の版</text>
+      <circle class="dot-br" cx="265" cy="160" r="8"/>
+      <text x="238" y="192" class="sm">AIが直す</text>
+      <circle class="dot-br" cx="345" cy="160" r="8"/>
+      <text x="312" y="192" class="sm">動かして確認</text>
+      <rect class="pr" x="390" y="88" width="104" height="36" rx="6"/>
+      <text x="402" y="111" class="lb">稟議（PR）</text>
+      <circle class="dot-main" cx="530" cy="50" r="11"/>
+      <text x="500" y="28" class="sm">反映（マージ）</text>
+    </svg>
+    </div>
+    <p class="hint">スマホでは図を横にずらして見られます。</p>
+    <figcaption>本番の線（青）はそのまま動き続けます。黄色の写しの上でAIに直させ、確かめてから「稟議」を出し、あなたがOKしたときだけ本番に入ります。Google や Excel でも「ファイルのコピーを作って試す」で同じことができます。</figcaption>
+  </figure>
 
   <h3 class="h3">Git の言葉を、事務の言葉に置き換える</h3>
   <p class="lead">プログラムや設定ファイルを AI に書かせるようになると、Git の言葉が出てきます。覚えるのは次の7つで足ります。</p>
@@ -229,7 +352,14 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
   <div class="steps">
     <div class="step"><div class="sn">1</div><div class="sb"><h2>今の動いている版に名前を付ける</h2><p>Google なら版に名前を、Git ならコミットを。<strong>「戻る先」が無いまま AI に触らせない</strong>のが一番大事です。</p></div></div>
     <div class="step"><div class="sn">2</div><div class="sb"><h2>写し（ブランチ）の上で直させる</h2><p>本番で動いているシートやスクリプトを直接直させず、コピーした方で試します。</p></div></div>
-    <div class="step"><div class="sn">3</div><div class="sb"><h2>差分を見る</h2><p>頼んでいない場所が変わっていないかを見ます。全部の行を読めなくても、<strong>変わったファイルと行数</strong>が頼んだ大きさに見合っているかは分かります。分からない行は AI に「この行は何のために変えたか」と聞きます。</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sb"><h2>差分を見る</h2><p>頼んでいない場所が変わっていないかを見ます。全部の行を読めなくても、<strong>変わったファイルと行数</strong>が頼んだ大きさに見合っているかは分かります。分からない行は AI に「この行は何のために変えたか」と聞きます。</p><div class="diff" aria-label="差分の見本">
+  <div class="h">見本：AIが直したあとの「差分」（赤＝消えた行、緑＝増えた行）</div>
+  <div class="same">  合計 = 売上 × 数量</div>
+  <div class="del">- 税込 = 合計 × 1.08</div>
+  <div class="add">+ 税込 = 合計 × 1.10</div>
+  <div class="same">  請求書に書き出す</div>
+</div>
+<p style="margin-top:.5rem;">税率だけを頼んだのに、ほかの行まで赤や緑になっていたら、頼んでいない書き換えです。</p></div></div>
     <div class="step"><div class="sn">4</div><div class="sb"><h2>確かめる</h2><p>いつものデータで一度動かします。決まった確認は、下の「3. 自動点検」で機械に任せられます。</p></div></div>
     <div class="step warn"><div class="sn">5</div><div class="sb"><h2>取り込むか、戻すかを人が決める</h2><p>取り込んだら、何を変えたかを一行で残します。おかしければ 1 の版に戻します。</p><div class="callout"><b>履歴は消えません。</b>Git の履歴や共有ドライブの版には、消したつもりの内容も残ります。API キー、パスワード、顧客や社員の名前は、AI に渡すファイルにも履歴にも最初から入れないでください。</div></div></div>
   </div>
@@ -237,7 +367,21 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 
 <section class="blk" id="lang">
   <h2>2. 言語の特徴：AIが書いたものは、どこで動くのか</h2>
+  <p class="easy"><b>ひとことで</b>言語は「機械への指示書の書き方」です。日本語と英語があるように何種類もあり、<strong>動かす場所ごとに通じる言語が決まっています</strong>。</p>
   <p class="lead">AIは頼めばどの言語でも書きます。だからこそ、<strong>自社の環境で動く言語を、こちらから指定する</strong>ことが大事です。言語を選ぶ基準は性能ではなく「普段使っているサービスの中で動くか」です。</p>
+
+
+  <figure class="fig" aria-label="言語が動く場所の地図">
+    <div class="ft">図3　どの言語が、どこで動くか</div>
+    <div class="where">
+      <div class="pl"><div class="pn"><span>☁️</span>Google のクラウド</div><div class="pd">スプレッドシート・Gmail・フォーム</div><span class="chip">Apps Script</span></div>
+      <div class="pl"><div class="pn"><span>☁️</span>Microsoft 365</div><div class="pd">Excel・Outlook・Teams</div><span class="chip">Office Scripts</span><span class="chip">Power Automate</span></div>
+      <div class="pl"><div class="pn"><span>💻</span>自分のパソコン</div><div class="pd">デスクトップの Excel、手元のファイル</div><span class="chip">VBA</span><span class="chip">Python</span></div>
+      <div class="pl"><div class="pn"><span>🌐</span>見る人のブラウザ</div><div class="pd">Webページ、社内向けの案内</div><span class="chip">HTML・CSS・JavaScript</span></div>
+      <div class="pl"><div class="pn"><span>🏢</span>会社のサーバー</div><div class="pd">販売・会計などの業務システム</div><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">Python</span></div>
+    </div>
+    <figcaption>迷ったら「毎日使っているのは Google か Microsoft か」で決めます。AIには「Google スプレッドシートで動く Apps Script で」のように、場所と言語をセットで伝えます。</figcaption>
+  </figure>
 
   <div class="langs">
     <div class="lg">
@@ -337,7 +481,26 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
 
 <section class="blk" id="check">
   <h2>3. 自動点検：決まった確認は、機械に任せる</h2>
+  <p class="easy"><b>ひとことで</b>毎回同じ「チェックリスト」を、人の代わりに機械が読み上げて確かめてくれる仕組みです。</p>
   <p class="lead">直すたびに同じ確認を手でやると、いつか抜けます。合否がはっきり決まる確認は、仕組みに毎回やらせます。文章の良し悪しや、取り込むかどうかの判断は人に残します。</p>
+  <figure class="fig" aria-label="自動点検の流れ">
+    <div class="ft">図4　直してから使い始めるまで</div>
+    <div class="cf">
+      <div class="st"><b>✏️ 直す</b>AIに直させて保存する</div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="st mach"><b>🤖 機械が点検</b>
+        <div class="chk"><span>✓ 最後まで動く</span><span>✓ 見本の答えと合う</span><span>✓ 名前やキーが入っていない</span><span>✓ リンクが切れていない</span><span>✓ スマホで崩れない</span></div>
+      </div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="st hum"><b>🙋 あなたが見る</b>点検の結果と差分を見て決める</div>
+    </div>
+    <div class="cf-out">
+      <div class="y"><b>全部 ✓ で、中身もOK</b><br>本番に入れて使い始める</div>
+      <div class="n"><b>✗ がある、または不安</b><br>入れずに、AIに直し直してもらう（または元の版に戻す）</div>
+    </div>
+    <figcaption>機械が見るのは「合っているか・間違っているか」がはっきり決まることだけです。使うかどうかは、いつも人が決めます。</figcaption>
+  </figure>
+
 
   <div class="tw"><table>
     <thead><tr><th>確かめること</th><th>例</th></tr></thead>
@@ -372,6 +535,7 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
 
 <section class="blk" id="ask">
   <h2>4. AIに頼むときの一言</h2>
+  <p class="easy"><b>ひとことで</b>下の文をコピーして、AIへのお願いの最後に貼るだけです。〇〇の所だけ自分の環境に書き換えます。</p>
   <p class="lead">次の文面を、修正を頼む指示の最後に付けてください。言語と動く場所を固定し、変更の範囲と戻し方を AI に先に言わせることで、思わぬ書き換えを防ぎます。</p>
   <div class="codewrap">
     <div class="codebar">
