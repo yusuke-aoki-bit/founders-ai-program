@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<title>ChatGPT操作手順書｜AI実装講座</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>📄</text></svg>">
+<style>
+:root{color-scheme:light dark;--ink:#141413;--sub:#5e5d59;--line:#e3dccb;--bg:#faf9f5;--card:#fff;--acc:#8C6111;--seal:#B04A2F;--navy:#2F4F6B;--box:#f3efe4}
+@media (prefers-color-scheme:dark){:root{--ink:#ece9e1;--sub:#a9a59b;--line:#3a3833;--bg:#1a1917;--card:#23221f;--acc:#D9A63C;--seal:#e07a5f;--navy:#9cc0e0;--box:#2a2824}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.85 "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:50rem;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2rem) 4rem}
+.top{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.82rem;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.top a{color:inherit}
+.who{display:inline-block;font-size:.78rem;font-weight:700;color:var(--seal);border:1px solid var(--seal);border-radius:3px;padding:0 .45rem;margin-top:1.2rem}
+h1{font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.4;margin:.6rem 0 .3rem}
+.kick{font-weight:700;color:var(--sub);margin:.2rem 0}
+.sub{font-weight:700;color:var(--navy);font-size:1.05rem;margin:1.2rem 0 .4rem}
+h2{font-size:1.25rem;line-height:1.5;border-bottom:2px solid var(--navy);padding-bottom:.3rem;margin:2.4rem 0 .8rem}
+h3{font-size:1.08rem;margin:1.8rem 0 .5rem;color:var(--navy)}
+h4{font-size:1rem;margin:1.2rem 0 .3rem}
+.dl{font-size:.88rem;color:var(--sub)}
+.dl a{color:var(--acc)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem;margin:1.2rem 0;font-size:.9rem}
+nav.toc summary{cursor:pointer;font-weight:700}
+nav.toc ol{margin:.4rem 0 0;padding-left:1.2rem}
+nav.toc li.h3{list-style:none;margin-left:.8rem;font-size:.86rem}
+nav.toc a{color:var(--acc)}
+.tw{overflow-x:auto;margin:.6rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td{border:1px solid var(--line);padding:.5rem .65rem;vertical-align:top;min-width:5em}
+tr:first-child td{background:rgba(140,97,17,.07)}
+table.one td{background:var(--box)!important}
+.box{background:var(--box);border-left:4px solid var(--acc);padding:.5rem .8rem;border-radius:3px}
+.small{font-size:.82rem;color:var(--sub)}
+ul{padding-left:1.3rem}
+p,li,td,h2,h3,h4{overflow-wrap:anywhere}
+@media print{.top,nav.toc,.dl{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>経営者のためのAI実装講座</span><a href="../index.html">全体像に戻る</a></div>
+<span class="who">講師用</span>
+<h1>ChatGPT操作手順書</h1>
+<p class="dl">Word で編集するとき：<a href="AI実装講座_ChatGPT操作手順書.docx">AI実装講座_ChatGPT操作手順書.docx</a></p><nav class="toc"><details open><summary>目次</summary><ol><li class="h2"><a href="#s1">読む前に</a></li><li class="h3"><a href="#s2">この3つの違いを、先に整理しておく</a></li><li class="h3"><a href="#s3">受講者のプランで、第5回の作り方が決まる</a></li></ol></details></nav>
+<p>経営者のためのAI実装講座　／　講師用</p>
+<p class="kick"><strong>ChatGPT 操作手順書</strong></p>
+<p class="sub"><strong>第2回・第4回・第5回で、画面のどこを触るか</strong></p>
+<p>2026年9月時点。画面の名称は変わります。案件の前日に、必ず自分のアカウントで一度通してください。</p>
+<p class="small">出典：OpenAI ヘルプセンター（help.openai.com）</p>
+<h2 id="s1">読む前に</h2>
+<p>この冊子は<strong>画面の操作だけ</strong>を書いたものです。何のためにやるかは、各回の資料とハンドブックにあります。</p>
+<p><strong>画面は3か月で変わります。</strong> メニューの名称、階層、ボタンの位置。ここに書いたとおりでないことは普通に起きます。だからこの冊子の使い方は「暗記する」ではなく、<strong>案件の前日に自分のアカウントで一度通し、変わっていたらその場で直す</strong>です。</p>
+<p class="box"><strong>画面共有で操作するのは受講者です　</strong>講師が代わりに操作すると、受講者は覚えません。この手順書は、講師が「次は左上の……」と口頭で誘導するための地図です。手順を読み上げるのではなく、どこに何があるかを知っている状態で、待ってください。</p>
+<h3 id="s2">この3つの違いを、先に整理しておく</h3>
+<div class="tw"><table class=""><tr><td></td><td><strong>カスタム指示</strong></td><td><strong>プロジェクト</strong></td><td><strong>GPTs（カスタムGPT）</strong></td></tr><tr><td><strong>効く範囲</strong></td><td>すべての会話</td><td>そのプロジェクトの中だけ</td><td>そのGPTを開いたとき</td></tr><tr><td><strong>資料を持てるか</strong></td><td>持てない</td><td>持てる</td><td>持てる</td></tr><tr><td><strong>他人に渡せるか</strong></td><td>渡せない（自分だけ）</td><td>法人プランなら共有可</td><td>渡せる（法人ワークスペース）</td></tr><tr><td><strong>使えるプラン</strong></td><td>全プラン</td><td>全プラン（無料含む）</td><td>法人ワークスペースのみ</td></tr><tr><td><strong>講座で使う回</strong></td><td>第2回</td><td>第2回・第5回</td><td>第11回以降（社内展開）</td></tr></table></div>
+<p class="box"><strong>重要：GPTsは個人アカウントでは新規作成できません　</strong>OpenAIのヘルプに「New GPT creation and publishing are not available on personal ChatGPT accounts, including Free, Go, Plus, and Pro.」と明記されています（2026年9月確認）。作成できるのは Business／Enterprise／Edu のワークスペースだけです。ただし「既存のGPTは使用も編集もできる」とも書かれています。止まっているのは新規作成と公開だけです。</p>
+<p>したがって、<strong>第5回の「自社専用AI」はプロジェクト機能で作るのが基本線</strong>です。無料プランでも動きます。法人ワークスペースをお持ちの受講者にはGPTsという選択肢もあるので、その手順も後半に載せてあります。</p>
+<p><strong>初回（第1回）の環境聞き取りで、受講者のプランを必ず確認してください。</strong> ここが分からないまま第5回に入ると、当日「作成」ボタンが出ずに止まります。</p>
+<p class="box"><strong>画面と表示が違うことがあります　</strong>この制限は段階的に適用されたため、時期やアカウントによって「まだ作成できる」ケースが報告されています。当日その場で確かめるのがいちばん確実です。作成できるなら作ればよく、できなければプロジェクトに切り替える——どちらでも第5回は成立するように書いてあります。</p>
+<h3 id="s3">受講者のプランで、第5回の作り方が決まる</h3>
+<div class="tw"><table class=""><tr><td><strong>受講者のプラン</strong></td><td><strong>何で作るか</strong></td><td><strong>社員に渡せるか</strong></td></tr><tr><td>Free／Go／Plus／Pro（個人）</td><td>プロジェクト機能</td><td>渡せない。第5回は「社長が使う」で止める</td></tr><tr><td>Business／Enterprise／Edu</td><td>プロジェクト（共有可）またはGPTs</td><td>渡せる</td></tr><tr><td>すでにGPTsを持っている</td><td>既存GPTを編集して使う</td><td>既存の共有設定のまま</td></tr></table></div>
+<p class="sub"><strong>01　カスタム指示</strong></p>
+<p>第2回・全会話に効く前提を1度だけ書く</p>
+<p>会社の自己紹介を毎回打つのをやめるための設定です。<strong>全プランで使えます。</strong></p>
+<h4 id="s4">■ たどり着き方</h4>
+<p class="box"><strong>STEP 1　設定を開く</strong></p>
+<p>パソコン・デスクトップアプリ：画面右上（またはサイドバー下部）のアカウント名から「設定（Settings）」。</p>
+<p class="box"><strong>STEP 2　パーソナライズを選ぶ</strong></p>
+<p>設定の中の「パーソナライズ（Personalization）」。スマートフォンの場合は、設定 →「ChatGPTをカスタマイズ（Customize ChatGPT）」。</p>
+<p class="box"><strong>STEP 3　カスタム指示の欄に書く</strong></p>
+<p>入力欄に、下の3行を入れる。保存すると、既存の会話にもすぐ反映されます（新しい会話だけではありません）。</p>
+<h4 id="s5">■ 何を書くか（この3行でよい）</h4>
+<p class="box">当社は［業種］で、［何を売っているか］。従業員［　］名。</p>
+<p class="box">主な顧客は［誰］。</p>
+<p class="box">文章は敬体で、［硬め／やわらかめ］。専門用語は［使う／避ける］。</p>
+<p><strong>長く書かないこと。</strong> 文字数の上限は無料・Goが1,500字、Plus以上が5,000字ですが、上限まで書くと逆に指示が薄まります。3行で足ります。</p>
+<h4 id="s6">■ その場で効果を見せる</h4>
+<p>設定の前と後で、<strong>同じ指示を1回ずつ投げてください。</strong> 「当社の強みを3つ挙げて」でよい。設定前は一般論、設定後は業種に沿った答えになります。この1往復が、第2回でいちばん効く実演です。</p>
+<p class="box"><strong>よくあるつまずき　</strong>設定したのに変わらない、と言われたら、①保存ボタンを押したか　②その会話を新しく開き直したか（既存会話は反映されるが、直前の文脈に引きずられることがある）　③指示が抽象的すぎないか、の順に見てください。</p>
+<p class="sub"><strong>02　プロジェクト</strong></p>
+<p>第2回で箱をつくり、第5回で専用AIにする</p>
+<p>会話と資料をまとめておく箱です。<strong>この機能が、この講座でいちばん重要</strong>です。第2回でプロンプト集の置き場になり、第5回でそのまま「自社専用AI」になります。無料プランでも使えます。</p>
+<h4 id="s7">■ つくり方</h4>
+<p class="box"><strong>STEP 1　新しいプロジェクトをつくる</strong></p>
+<p>サイドバーの「新しいプロジェクト（New project）」をクリック。</p>
+<p class="box"><strong>STEP 2　名前とアイコンを決める</strong></p>
+<p>名前は業務名にする（例：見積の根拠づくり）。アイコンと色も選べるので、業務ごとに変えておくと社内で説明しやすくなります。</p>
+<p class="box"><strong>STEP 3　資料を入れる</strong></p>
+<p>プロジェクト内の「ソースを追加（Add source）」から、PDF・表計算・文書・画像をアップロード、またはテキストを貼り付け。</p>
+<p class="box"><strong>STEP 4　プロジェクトの指示を書く</strong></p>
+<p>プロジェクト画面の右上にある三点メニュー（…）から「プロジェクト設定（Project settings）」。ここに、このプロジェクトの中だけで効く指示を書きます。</p>
+<h4 id="s8">■ 入れられるファイル数（プラン別）</h4>
+<div class="tw"><table class=""><tr><td><strong>プラン</strong></td><td><strong>ファイル数</strong></td><td><strong>講座での意味</strong></td></tr><tr><td>Free</td><td>5ファイル</td><td>第5回まではこれで足ります</td></tr><tr><td>Go／Plus</td><td>25ファイル</td><td>1業務ぶんの資料なら十分</td></tr><tr><td>Pro／Business／Enterprise</td><td>40ファイル</td><td>第8回のナレッジ検索で効いてきます</td></tr></table></div>
+<h4 id="s9">■ 第5回：これが「自社専用AI」になります</h4>
+<p>新しい機能を覚える必要はありません。<strong>プロジェクトに、資料と指示を入れたものが専用AI</strong>です。仕様書の7項目を、そのままプロジェクト設定に書きます。</p>
+<p class="box">あなたは［会社名］の［役割］です。</p>
+<p class="box">使うのは［使う人］です。</p>
+<p class="box">あなたの仕事は［できること・1つだけ］です。</p>
+<p class="box">次のことはしないでください：</p>
+<p class="box">・［やらせないこと1］</p>
+<p class="box">・［やらせないこと2］</p>
+<p class="box">回答は、このプロジェクトに添付した資料に書かれている内容だけから作ってください。</p>
+<p class="box">資料に記載がない場合は「資料に記載がありません」と答え、推測しないでください。</p>
+<p class="box">回答の根拠になった資料名を、末尾に書いてください。</p>
+<p class="box">回答の最後に、必ず次の1行を付けてください：</p>
+<p class="box">『確認してください：［人が確認する箇所］』</p>
+<p><strong>「資料に記載がありません」と答えさせる3行が、この回の技術的な核心です。</strong> ここを打たせてください。コピーさせると忘れます。</p>
+<p class="box"><strong>社員に渡すときの現実　</strong>プロジェクトは、法人プラン（Business以上）ならチームメンバーと共有できます。個人プランでは共有できません。第5回の時点では「社長が使う」で止めて構いません。 社員に渡す話は、法人契約と一緒に第11回で扱う設計になっています。ここで契約を勧めると売り込みに見えます。</p>
+<p class="sub"><strong>03　GPTs（カスタムGPT）</strong></p>
+<p>法人ワークスペースを持っている受講者だけ</p>
+<p><strong>個人プランの受講者には、この節は不要です。</strong> プロジェクトで作ってください。ここは、受講者がすでに Business／Enterprise／Edu のワークスペースを使っている場合の手順です。プロジェクトとの違いは1つだけ、<strong>社員に配れること</strong>です。</p>
+<h4 id="s10">■ つくり方</h4>
+<p class="box"><strong>STEP 1　作成画面を開く</strong></p>
+<p>サイドバーの「GPTを探す（Explore GPTs）」、または chatgpt.com/gpts を直接開く。右上の「作成する（Create）」。</p>
+<p class="box"><strong>STEP 2　対話で作るか、直接書くか</strong></p>
+<p>「Create」タブは対話しながら下書きしてくれる方式。「Configure」タブは項目を直接埋める方式。講座では Configure を使ってください。仕様書の7項目をそのまま写せます。</p>
+<p class="box"><strong>STEP 3　Configure の項目を埋める</strong></p>
+<p>Name（名前）／Description（説明）／Instructions（指示）／Knowledge（資料）／Conversation starters（会話の入口）／Capabilities（機能）。指示欄には、プロジェクトのときと同じ文面を入れます。</p>
+<p class="box"><strong>STEP 4　資料を載せる</strong></p>
+<p>Knowledge にファイルをアップロード。最大20ファイル、1ファイル512MBまで。プロジェクトより多く載せられます。</p>
+<p class="box"><strong>STEP 5　公開範囲を決める</strong></p>
+<p>右上の「共有（Share）」から範囲を選ぶ。社内だけに限定できるかを、その場で必ず確認してください。</p>
+<p class="box"><strong>プロジェクトとGPTs、どちらで作るか　</strong>迷ったらプロジェクトです。全プランで使え、第8回のナレッジ検索にそのまま育てられます。GPTsを選ぶ理由は「社員に配る」だけ。配る話は、法人契約と一緒に第11回で扱う設計になっています。第5回でGPTsを勧めると、契約の話を持ち出すことになり、売り込みに見えます。</p>
+<p class="sub"><strong>04　ファイルを読ませる</strong></p>
+<p>第4回・数字を扱うときの手順</p>
+<h4 id="s11">■ 入れ方は2つある</h4>
+<div class="tw"><table class=""><tr><td><strong>会話に添付する</strong></td><td>入力欄の左にあるクリップ（＋）から選ぶ。その会話の中だけで有効。単発の分析はこちら</td></tr><tr><td><strong>プロジェクトに入れる</strong></td><td>毎月同じ表を見るならこちら。次の月も同じプロジェクトで続けられる</td></tr></table></div>
+<h4 id="s12">■ 表を読ませる前に、必ずやること</h4>
+<p class="box"><strong>STEP 1　見出し行を1行にする</strong></p>
+<p>2段見出し・結合セルがあると読み違えます。デモ用サンプルはすべて1行見出しにしてあります。</p>
+<p class="box"><strong>STEP 2　合計行を外すか、外せないなら伝える</strong></p>
+<p>「最終行は合計です。平均を出すときは除いてください」と指示に書く。書かないと13か月目として数えます。</p>
+<p class="box"><strong>STEP 3　単位を明示する</strong></p>
+<p>「売上の単位は千円、平均単価の単位は円です」と書く。列見出しに単位があっても、明示したほうが安全です。</p>
+<h4 id="s13">■ 分析を頼むときの言い方</h4>
+<p class="box">添付の表は、当社の月次実績です。単位は［　］。最終行は合計なので、平均の計算からは除いてください。</p>
+<p class="box">この数字について、経営者が見落としていそうな点を3つ挙げてください。</p>
+<p class="box">褒めなくてよいので、反論する立場で書いてください。</p>
+<p class="box">それぞれ、根拠になった列と月を明記してください。</p>
+<p class="box">計算そのものはしないでください。数えるのはこちらでやります。</p>
+<p><strong>「計算そのものはしないでください」を入れるのが、この回の型です。</strong> 入れても計算してくることがあるので、出てきた数字は必ず表計算に戻して確かめます。合っていた日でも確かめる。合っている日と合っていない日の区別は、見た目ではつきません。</p>
+<p class="sub"><strong>05　案件の前日にやること</strong></p>
+<p>10分</p>
+<div class="tw"><table class=""><tr><td>☐</td><td>自分のアカウントで、カスタム指示の設定画面を開けたか（名称が変わっていないか）</td></tr><tr><td>☐</td><td>新しいプロジェクトを1つ作って、資料を1本入れて、プロジェクト設定に指示を書けたか</td></tr><tr><td>☐</td><td>デモ用サンプルのExcelを1つ添付して、実際に分析させてみたか</td></tr><tr><td>☐</td><td>そのとき、想定していた「間違い」が実際に出たか（出なければ、デモ素材集の『失敗しなかったときの言い方』を読み直す）</td></tr><tr><td>☐</td><td>受講者のプランを確認したか（無料／Go／Plus／Pro／法人）。ファイル数の上限と、GPTsを作れるかが変わります</td></tr><tr><td>☐</td><td>この手順書と実際の画面で、違っていた箇所をメモしたか</td></tr></table></div>
+<p><strong>違っていた箇所は、その日のうちにこの手順書を直してください。</strong> 3か月に1度まとめて直そうとすると、必ず溜まります。</p>
+<p class="box"><strong>受講者に「これは使えますか」と聞かれて、分からないとき　</strong>知ったかぶりをしないでください。「分かりません。いま調べます」と言って、その場で調べる過程を見せるのが正解です。これ自体がAI時代の仕事の実演になります。ハンドブック4-6の想定質問14に同じことが書いてあります。</p>
+<p>2026年9月時点の調査に基づきます。プラン名・機能名・上限値は変わります。受講者に数字を示す前に、必ず公式ページで再確認してください。</p>
+</div>
+</body>
+</html>

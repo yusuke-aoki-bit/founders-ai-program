@@ -29,7 +29,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     srv = serve(); base = "http://127.0.0.1:%d/" % srv.server_address[1]
     names = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for p in
-                   glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "handouts", "*.html")))
+                   glob.glob(os.path.join(ROOT, "*.html")) + [f for f in glob.glob(os.path.join(ROOT, "*", "*.html"))
+                   if os.path.basename(os.path.dirname(f)) not in ("src", "shots", "tools")])
     problems = []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME) if CHROME else p.chromium.launch()
