@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="description" content="AIの仕組み・使い方の組み立て・2026年の動向・版の管理・言語の仕様を、図で体系的に。受講者向けの図解ガイド。">
+<title>図解 AIの全体像｜AI実装講座</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>🗺️</text></svg>">
+<link rel="stylesheet" href="assets/nav.css">
+<style>:root{color-scheme:light dark}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<nav class="sitenav"><div class="sitenav-in"><span class="brand">AI実装講座 1対1版</span><span class="links"><a href="index.html">全体像</a><a href="ai-map.html" aria-current="page">図解 AIの全体像</a><a href="deliverables.html">成果物イメージ</a><a href="roadmap.html">学習ロードマップ</a><a href="forms.html">フォーム設置手順</a><a href="slides.html">登壇資料</a><a href="models.html">モデルと用語</a><a href="plan.html">受講者向け資料</a><a href="agent.html">エージェント設計</a><a href="automation.html">版と言語と点検</a></span></div></nav>
+<style>
+:root{
+  --bg:#ffffff; --alt:#f5f5f7; --card:#ffffff; --card-2:#f5f5f7;
+  --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b;
+  --line:#d2d2d7; --line-2:#e8e8ed;
+  --blue:#0071e3; --blue-soft:#e8f1fc; --blue-ink:#0058b0;
+  --green:#1a7f45; --green-soft:#e6f4ec;
+  --orange:#b64400; --orange-soft:#fdf0e7;
+  --purple:#6e3fc7; --purple-soft:#f1ebfb;
+  --shadow:0 2px 6px rgba(0,0,0,.04),0 18px 40px -24px rgba(0,0,0,.22);
+  --r:22px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000000; --alt:#101012; --card:#1c1c1e; --card-2:#2c2c2e;
+    --ink:#f5f5f7; --ink-2:#a1a1a6; --ink-3:#8e8e93;
+    --line:#424245; --line-2:#2c2c2e;
+    --blue:#2997ff; --blue-soft:#0d2540; --blue-ink:#6cb6ff;
+    --green:#4cc38a; --green-soft:#12291d;
+    --orange:#ff9f5a; --orange-soft:#33200f;
+    --purple:#b79bff; --purple-soft:#241a3a;
+    --shadow:0 2px 6px rgba(0,0,0,.5),0 18px 40px -24px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";}
+a{color:var(--blue);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.01em;text-wrap:balance;}
+p{margin:0;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--card-2);padding:.08em .38em;border-radius:6px;}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(1.1rem,4.5vw,2rem);}
+.band{padding:clamp(4rem,10vw,7rem) 0;}
+.band.alt{background:var(--alt);}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--orange);margin-bottom:.7rem;}
+.sec-h{font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.22;}
+.sec-lead{margin-top:1.1rem;font-size:clamp(1.02rem,2.2vw,1.22rem);color:var(--ink-2);max-width:42rem;line-height:1.85;}
+.num{display:inline-block;font-size:.78rem;font-weight:700;color:var(--ink-3);letter-spacing:.08em;margin-bottom:.35rem;}
+.h3{font-size:clamp(1.2rem,2.8vw,1.5rem);margin:clamp(2.6rem,6vw,3.6rem) 0 1rem;}
+.small{font-size:.86rem;color:var(--ink-2);}
+.note{font-size:.82rem;color:var(--ink-3);margin-top:.8rem;line-height:1.7;}
+
+/* hero */
+.hero{padding:clamp(4.5rem,13vw,9rem) 0 clamp(3rem,8vw,5rem);text-align:center;background:var(--bg);}
+.hero .eyebrow{color:var(--ink-2);}
+.hero h1{font-size:clamp(2.6rem,9vw,5.4rem);line-height:1.12;letter-spacing:-.01em;}
+.hero h1 span{background:linear-gradient(90deg,#0071e3,#6e3fc7 55%,#b64400);-webkit-background-clip:text;background-clip:text;color:transparent;}
+@media (prefers-color-scheme:dark){.hero h1 span{background:linear-gradient(90deg,#2997ff,#b79bff 55%,#ff9f5a);-webkit-background-clip:text;background-clip:text;}}
+.hero .sec-lead{margin:1.4rem auto 0;text-align:center;}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.8rem;margin-top:clamp(2.6rem,6vw,3.6rem);text-align:left;}
+.toc a{display:block;background:var(--alt);border-radius:18px;padding:1.05rem 1.2rem;color:var(--ink);transition:transform .2s ease,background .2s ease;}
+.toc a:hover{text-decoration:none;transform:translateY(-2px);background:var(--line-2);}
+.toc b{display:block;font-size:.74rem;color:var(--ink-3);letter-spacing:.08em;}
+.toc span{font-weight:700;font-size:1rem;}
+.toc i{display:block;font-style:normal;font-size:.8rem;color:var(--ink-2);margin-top:.15rem;line-height:1.6;}
+
+/* card + grid */
+.grid{display:grid;gap:1rem;}
+.g2{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));}
+.g2x{grid-template-columns:1fr 1fr;}
+@media(max-width:760px){.g2x{grid-template-columns:1fr;}}
+.g3{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));}
+.g4{grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));}
+.card{background:var(--card);border-radius:var(--r);padding:1.5rem 1.5rem 1.4rem;box-shadow:var(--shadow);}
+.band:not(.alt) .card{background:var(--alt);box-shadow:none;}
+.card h4{font-size:1.08rem;margin-bottom:.45rem;}
+.card p{font-size:.93rem;color:var(--ink-2);line-height:1.8;}
+.card .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.12rem .55rem;border-radius:99px;margin-bottom:.6rem;background:var(--blue-soft);color:var(--blue-ink);}
+.tag.o{background:var(--orange-soft);color:var(--orange);}
+.tag.g{background:var(--green-soft);color:var(--green);}
+.tag.p{background:var(--purple-soft);color:var(--purple);}
+.figure{margin-top:clamp(2rem,5vw,3rem);}
+.figcap{font-size:.84rem;color:var(--ink-3);margin-top:.9rem;text-align:center;}
+.oneline{margin-top:1.8rem;border-left:3px solid var(--blue);padding:.2rem 0 .2rem 1rem;font-size:1.02rem;font-weight:600;}
+.oneline small{display:block;font-weight:400;color:var(--ink-2);font-size:.88rem;margin-top:.2rem;}
+
+/* 01 stack */
+.stack{display:grid;gap:.55rem;max-width:46rem;margin:0 auto;}
+.layer{display:grid;grid-template-columns:3.2rem 1fr;align-items:center;gap:1rem;border-radius:18px;padding:1rem 1.2rem;background:var(--card);box-shadow:var(--shadow);}
+.layer .n{font-size:1.6rem;font-weight:800;color:var(--ink-3);text-align:center;line-height:1;}
+.layer h4{font-size:1.05rem;}
+.layer p{font-size:.86rem;color:var(--ink-2);line-height:1.7;}
+.layer .chips{margin-top:.35rem;display:flex;flex-wrap:wrap;gap:.3rem;}
+.chip{font-size:.74rem;padding:.1rem .55rem;border-radius:99px;background:var(--card-2);color:var(--ink-2);white-space:nowrap;}
+.layer.mine{outline:2px solid var(--blue);outline-offset:-2px;}
+.layer.mine .n{color:var(--blue);}
+.legend{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-top:1rem;font-size:.82rem;color:var(--ink-2);}
+.legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:4px;border:2px solid var(--blue);vertical-align:-.12rem;margin-right:.35rem;}
+
+/* 02 pipeline */
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:st;}
+@media(max-width:760px){.pipe{grid-template-columns:1fr;}}
+.step{position:relative;background:var(--card);border-radius:var(--r);padding:1.3rem 1.3rem 1.2rem;box-shadow:var(--shadow);}
+.step .sn{font-size:.74rem;font-weight:700;color:var(--blue);letter-spacing:.08em;}
+.step h4{font-size:1.02rem;margin:.2rem 0 .7rem;}
+.step p{font-size:.84rem;color:var(--ink-2);line-height:1.7;margin-top:.7rem;}
+.vis{min-height:5.4rem;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3rem;background:var(--card-2);border-radius:14px;padding:.8rem;}
+.sentence{font-size:1.05rem;font-weight:600;}
+.tok{font-size:.86rem;padding:.15rem .5rem;border-radius:8px;background:var(--blue-soft);color:var(--blue-ink);font-weight:600;}
+.tok:nth-child(2n){background:var(--purple-soft);color:var(--purple);}
+.vec{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;color:var(--ink-2);line-height:1.5;text-align:left;}
+.vec b{color:var(--ink);}
+.bars{width:100%;display:grid;gap:.3rem;}
+.bar{display:grid;grid-template-columns:3.6rem 1fr 2.6rem;align-items:center;gap:.4rem;font-size:.8rem;}
+.bar span:nth-child(2){height:.62rem;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--purple));}
+.bar em{font-style:normal;color:var(--ink-3);font-size:.74rem;text-align:right;}
+.loop{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1.1rem;font-size:.9rem;color:var(--ink-2);}
+.loop svg{flex:none;}
+svg text{font-family:inherit;}
+.svgbox{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:1rem;}
+.band:not(.alt) .svgbox{background:var(--alt);box-shadow:none;}
+.svgbox svg{display:block;width:100%;height:auto;}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.scroll svg{min-width:560px;}
+.s-ink{fill:var(--ink);} .s-ink2{fill:var(--ink-2);} .s-ink3{fill:var(--ink-3);}
+.s-line{stroke:var(--line);} .s-blue{fill:var(--blue);} .s-purple{fill:var(--purple);} .s-orange{fill:var(--orange);} .s-green{fill:var(--green);}
+.s-card{fill:var(--card-2);}
+
+/* 03 stages */
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);}
+@media(max-width:760px){.stages{grid-template-columns:1fr;}}
+.stage{padding:1.5rem 1.4rem;background:var(--card);border-right:1px solid var(--line-2);}
+.stage:last-child{border-right:none;}
+@media(max-width:760px){.stage{border-right:none;border-bottom:1px solid var(--line-2);}.stage:last-child{border-bottom:none;}}
+.stage .when{font-size:.74rem;font-weight:700;letter-spacing:.06em;}
+.stage h4{font-size:1.15rem;margin:.25rem 0 .5rem;}
+.stage p{font-size:.88rem;color:var(--ink-2);line-height:1.75;}
+.stage ul{margin:.7rem 0 0;padding-left:1.1rem;font-size:.84rem;color:var(--ink-2);line-height:1.7;}
+.cutoff{position:relative;margin-top:1rem;}
+.track{display:grid;grid-template-columns:2fr 1fr 1.2fr;border-radius:14px;overflow:hidden;font-size:.82rem;text-align:center;font-weight:600;}
+.track div{padding:.85rem .4rem;}
+.track .a{background:var(--blue-soft);color:var(--blue-ink);}
+.track .b{background:var(--card-2);color:var(--ink-2);}
+.track .c{background:var(--orange-soft);color:var(--orange);}
+.ticks{display:grid;grid-template-columns:2fr 1fr 1.2fr;font-size:.74rem;color:var(--ink-3);margin-top:.35rem;}
+.ticks span:nth-child(2),.ticks span:nth-child(3){border-left:1px solid var(--line);padding-left:.4rem;}
+
+/* 04 context box */
+.ctx{display:grid;grid-template-columns:1.25fr auto .9fr;gap:1rem;align-items:center;}
+@media(max-width:760px){.ctx{grid-template-columns:1fr;}.ctx .arrow{transform:rotate(90deg);justify-self:center;}}
+.window{border:2px dashed var(--line);border-radius:var(--r);padding:1rem;position:relative;}
+.window .lbl{position:absolute;top:-.8rem;left:1rem;background:var(--bg);padding:0 .5rem;font-size:.76rem;font-weight:700;color:var(--ink-2);}
+.band.alt .window .lbl{background:var(--alt);}
+.slot{border-radius:12px;padding:.6rem .9rem;margin-top:.45rem;font-size:.86rem;display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;}
+.slot:first-of-type{margin-top:.2rem;}
+.slot b{font-weight:700;}
+.slot span{font-size:.74rem;opacity:.85;text-align:right;}
+.sl1{background:var(--purple-soft);color:var(--purple);}
+.sl2{background:var(--blue-soft);color:var(--blue-ink);}
+.sl3{background:var(--green-soft);color:var(--green);}
+.sl4{background:var(--card-2);color:var(--ink-2);}
+.sl5{background:var(--orange-soft);color:var(--orange);}
+.arrow{font-size:1.8rem;color:var(--ink-3);text-align:center;line-height:1;}
+.model{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:1.4rem;text-align:center;}
+.model b{display:block;font-size:1.1rem;}
+.model span{font-size:.8rem;opacity:.75;}
+.model .out{margin-top:.9rem;background:var(--bg);color:var(--ink);border-radius:12px;padding:.6rem;font-size:.84rem;}
+
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.5rem;}
+.flow .f{flex:1 1 9rem;background:var(--card);border-radius:16px;padding:.9rem 1rem;box-shadow:var(--shadow);font-size:.86rem;}
+.band:not(.alt) .flow .f{background:var(--alt);box-shadow:none;}
+.flow .f b{display:block;font-size:.95rem;margin-bottom:.15rem;}
+.flow .f span{color:var(--ink-2);font-size:.8rem;line-height:1.6;display:block;}
+.flow .ar{flex:0 0 auto;align-self:center;color:var(--ink-3);font-size:1.2rem;}
+@media(max-width:620px){.flow{flex-direction:column;}.flow .ar{transform:rotate(90deg);}}
+
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;align-items:end;}
+@media(max-width:760px){.ladder{grid-template-columns:1fr 1fr;}}
+.rung{border-radius:18px;padding:1rem;background:var(--card);box-shadow:var(--shadow);}
+.band:not(.alt) .rung{background:var(--alt);box-shadow:none;}
+.rung:nth-child(1){min-height:8rem;} .rung:nth-child(2){min-height:9.5rem;} .rung:nth-child(3){min-height:11rem;} .rung:nth-child(4){min-height:12.5rem;}
+@media(max-width:760px){.rung{min-height:0!important;}}
+.rung .lv{font-size:.72rem;font-weight:700;color:var(--blue);letter-spacing:.06em;}
+.rung h4{font-size:1rem;margin:.2rem 0 .35rem;}
+.rung p{font-size:.8rem;color:var(--ink-2);line-height:1.65;}
+.rung .wk{display:inline-block;margin-top:.5rem;font-size:.72rem;color:var(--ink-3);}
+
+/* 05 timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative;}
+.tl:before{content:"";position:absolute;left:5.6rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line);}
+@media(max-width:560px){.tl:before{left:.35rem;}}
+.tl li{display:grid;grid-template-columns:5rem 1fr;gap:1.4rem;padding:.55rem 0;position:relative;}
+@media(max-width:560px){.tl li{grid-template-columns:1fr;gap:.1rem;padding-left:1.4rem;}}
+.tl li:before{content:"";position:absolute;left:5.33rem;top:1.05rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--bg);border:2px solid var(--blue);}
+@media(max-width:560px){.tl li:before{left:.08rem;}}
+.band.alt .tl li:before{background:var(--alt);}
+.tl li.ai:before{border-color:var(--purple);background:var(--purple);}
+.tl .d{font-size:.82rem;font-weight:700;color:var(--ink-2);text-align:right;padding-top:.15rem;}
+@media(max-width:560px){.tl .d{text-align:left;}}
+.tl .t{font-size:.95rem;}
+.tl .t b{font-weight:700;}
+.tl .t span{display:block;font-size:.82rem;color:var(--ink-2);line-height:1.65;}
+.tl .t a{font-size:.76rem;}
+
+/* 06 versions */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+@media(max-width:760px){.three{grid-template-columns:1fr;}}
+.semver{display:flex;justify-content:center;align-items:flex-start;gap:.2rem;flex-wrap:wrap;}
+.semver .p{text-align:center;min-width:6.5rem;}
+.semver .p b{display:block;font-size:clamp(3rem,10vw,4.6rem);line-height:1;font-weight:800;}
+.semver .dot{font-size:clamp(3rem,10vw,4.6rem);line-height:1;font-weight:800;color:var(--ink-3);}
+.semver .p span{display:block;font-size:.8rem;font-weight:700;margin-top:.6rem;}
+.semver .p em{display:block;font-style:normal;font-size:.76rem;color:var(--ink-2);line-height:1.55;max-width:9rem;margin:.2rem auto 0;}
+.semver .p:nth-child(1) b{color:var(--orange);} .semver .p:nth-child(3) b{color:var(--blue);} .semver .p:nth-child(5) b{color:var(--green);}
+.steps5{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;}
+@media(max-width:760px){.steps5{grid-template-columns:1fr;}}
+.steps5 div{background:var(--card);border-radius:16px;padding:.9rem;box-shadow:var(--shadow);font-size:.84rem;}
+.band:not(.alt) .steps5 div{background:var(--alt);box-shadow:none;}
+.steps5 div:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.78rem;font-weight:700;margin-bottom:.4rem;}
+.steps5 b{display:block;}
+.steps5 span{color:var(--ink-2);font-size:.78rem;line-height:1.6;display:block;}
+
+/* 07 languages */
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.7rem;align-items:stretch;}
+@media(max-width:760px){.chain{grid-template-columns:1fr;}.chain .arrow{transform:rotate(90deg);}}
+.chain .c{border-radius:var(--r);padding:1.2rem;text-align:center;}
+.chain .c small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;margin-bottom:.25rem;}
+.chain .c b{display:block;font-size:1.05rem;}
+.chain .c span{display:block;font-size:.8rem;margin-top:.35rem;line-height:1.6;}
+.c1{background:var(--purple-soft);color:var(--purple);} .c2{background:var(--blue-soft);color:var(--blue-ink);} .c3{background:var(--green-soft);color:var(--green);}
+.chain .arrow{align-self:center;}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;}
+.place{background:var(--card);border-radius:var(--r);padding:1.2rem 1.3rem;box-shadow:var(--shadow);}
+.band:not(.alt) .place{background:var(--alt);box-shadow:none;}
+.place .ico{font-size:1.5rem;line-height:1;}
+.place h4{font-size:1rem;margin:.5rem 0 .4rem;}
+.place .chips{display:flex;flex-wrap:wrap;gap:.3rem;}
+.place .chip{background:var(--bg);}
+.place p{font-size:.8rem;color:var(--ink-2);margin-top:.5rem;line-height:1.6;}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r);box-shadow:var(--shadow);background:var(--card);}
+.band:not(.alt) .tbl{box-shadow:none;background:var(--alt);}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.84rem;}
+th,td{text-align:left;vertical-align:top;padding:.85rem 1rem;border-bottom:1px solid var(--line-2);line-height:1.65;}
+th{font-size:.74rem;color:var(--ink-3);font-weight:700;letter-spacing:.04em;}
+tr:last-child td{border-bottom:none;}
+td:first-child{font-weight:700;white-space:nowrap;}
+td .v{font-weight:700;color:var(--blue-ink);}
+
+/* 08 glossary */
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;}
+.gl section{background:var(--card);border-radius:var(--r);padding:1.3rem 1.3rem 1.1rem;box-shadow:var(--shadow);}
+.gl h4{font-size:.95rem;margin-bottom:.6rem;}
+.gl dl{margin:0;}
+.gl dt{font-weight:700;font-size:.88rem;margin-top:.55rem;}
+.gl dd{margin:0;font-size:.8rem;color:var(--ink-2);line-height:1.6;}
+
+.src{font-size:.82rem;line-height:1.75;color:var(--ink-2);padding-left:1.2rem;}
+.src li{margin:.25rem 0;}
+.endnote{background:var(--alt);padding:2.6rem 0 3rem;font-size:.82rem;color:var(--ink-3);}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
+.js .rv.on{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none;}.toc a{transition:none;}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">AI実装講座 ｜ 図解ガイド　2026年12月版</p>
+    <h1>AIを、<span>図で掴む。</span></h1>
+    <p class="sec-lead">仕組み、使い方の組み立て、最近の動き、版の管理、言語の決まりごと。経営の判断に要る技術を、7枚の地図で一通り見渡します。</p>
+    <nav class="toc" aria-label="目次">
+      <a href="#c1"><b>01</b><span>全体像</span><i>AIは5つの層でできている</i></a>
+      <a href="#c2"><b>02</b><span>動く仕組み</span><i>次の一語を当て続ける</i></a>
+      <a href="#c3"><b>03</b><span>学習と推論</span><i>賢さは3段階で作られる</i></a>
+      <a href="#c4"><b>04</b><span>使い方の組み立て</span><i>資料・道具・任せ方</i></a>
+      <a href="#c5"><b>05</b><span>最近の動向</span><i>2026年に何が変わったか</i></a>
+      <a href="#c6"><b>06</b><span>版の管理</span><i>版は3か所で動いている</i></a>
+      <a href="#c7"><b>07</b><span>言語の仕様</span><i>決める所と動く所</i></a>
+      <a href="#c8"><b>08</b><span>用語の地図</span><i>層ごとに整理した29語</i></a>
+    </nav>
+  </div>
+</header>
+
+<!-- 01 -->
+<section class="band alt" id="c1">
+  <div class="wrap">
+    <p class="eyebrow">01　全体像</p>
+    <h2 class="sec-h rv">AIは、5つの層で<br>できている。</h2>
+    <p class="sec-lead rv">「ChatGPTを使う」は、上から2番目の層を触っているにすぎません。どの層の話をしているかが分かると、ニュースも提案も、自社に関係あるかどうかで仕分けられます。</p>
+    <div class="figure rv">
+      <div class="stack" role="list">
+        <div class="layer mine" role="listitem"><div class="n">5</div><div><h4>業務と人</h4><p>何を任せ、何を人が決めるか。判断と責任はここに残ります。</p><div class="chips"><span class="chip">業務手順</span><span class="chip">承認</span><span class="chip">社内ルール</span></div></div></div>
+        <div class="layer mine" role="listitem"><div class="n">4</div><div><h4>アプリ</h4><p>画面、料金プラン、管理機能。社員が毎日触るのはここです。</p><div class="chips"><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Copilot</span></div></div></div>
+        <div class="layer mine" role="listitem"><div class="n">3</div><div><h4>組み立て</h4><p>指示の書き方、社内資料の検索、外部の道具への接続、工程の任せ方。自社の工夫が最も効く層です。</p><div class="chips"><span class="chip">プロンプト</span><span class="chip">RAG（資料検索）</span><span class="chip">MCP（接続）</span><span class="chip">エージェント</span></div></div></div>
+        <div class="layer" role="listitem"><div class="n">2</div><div><h4>モデル</h4><p>大規模言語モデル（LLM）。AIの頭脳にあたり、数か月ごとに新しい版へ入れ替わります。</p><div class="chips"><span class="chip">GPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Grok</span></div></div></div>
+        <div class="layer" role="listitem"><div class="n">1</div><div><h4>計算の基盤</h4><p>GPU、データセンター、電力。料金と速さの上限を決めます。</p><div class="chips"><span class="chip">GPU</span><span class="chip">クラウド</span></div></div></div>
+      </div>
+      <div class="legend"><span><i></i>自社が手を入れられる層</span></div>
+    </div>
+    <p class="oneline rv">ひとことで：モデル（2層）は選ぶもの。組み立て（3層）は作るもの。<small>同じモデルでも、3層の作り込みで成果が大きく変わります。講座の12回は、ほぼこの3層と5層の話です。</small></p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="band" id="c2">
+  <div class="wrap">
+    <p class="eyebrow">02　動く仕組み</p>
+    <h2 class="sec-h rv">AIは、次の一語を<br>当て続けている。</h2>
+    <p class="sec-lead rv">生成AIの中身は「この文章の続きに来やすい言葉はどれか」を計算する仕組みです。考えているように見える答えも、一語ずつ足していった結果です。</p>
+    <div class="figure pipe rv">
+      <div class="step"><span class="sn">STEP 1</span><h4>文章を受け取る</h4><div class="vis"><span class="sentence">請求書の締め日は</span></div><p>質問も、貼り付けた資料も、AIにとっては一続きの文章です。</p></div>
+      <div class="step"><span class="sn">STEP 2</span><h4>トークンに切る</h4><div class="vis"><span class="tok">請求</span><span class="tok">書</span><span class="tok">の</span><span class="tok">締め</span><span class="tok">日</span><span class="tok">は</span></div><p>トークンはAIが数える単位。料金も「一度に読める量」もトークンで決まります。</p></div>
+      <div class="step"><span class="sn">STEP 3</span><h4>数の並びに変える</h4><div class="vis"><div class="vec"><b>請求</b> [0.12, −0.48, 0.91, …]<br><b>締め</b> [0.33, 0.05, −0.27, …]<br><span style="color:var(--ink-3)">数千個の数で、意味を表す</span></div></div><p>これを「埋め込み（ベクトル）」と呼びます。意味の近い言葉は、近い数になります。</p></div>
+      <div class="step"><span class="sn">STEP 4</span><h4>文脈を読む</h4><div class="vis">
+        <svg viewBox="0 0 240 70" width="240" height="70" aria-label="どの語がどの語に注目しているかを線で示した図" role="img">
+          <g font-size="12" text-anchor="middle" class="s-ink">
+            <text x="20" y="64">請求</text><text x="62" y="64">書</text><text x="100" y="64">の</text><text x="140" y="64">締め</text><text x="182" y="64">日</text><text x="222" y="64">は</text>
+          </g>
+          <g fill="none" stroke-linecap="round">
+            <path d="M222 48 Q120 -18 20 48" stroke="var(--blue)" stroke-width="3"/>
+            <path d="M222 48 Q181 10 140 48" stroke="var(--purple)" stroke-width="2.5"/>
+            <path d="M222 48 Q202 26 182 48" stroke="var(--purple)" stroke-width="1.5" opacity=".7"/>
+            <path d="M222 48 Q161 22 100 48" stroke="var(--line)" stroke-width="1"/>
+          </g>
+        </svg></div><p>「注意（アテンション）」の仕組みで、どの語が大事かを見比べます。これを何十層も重ねたのが Transformer です。</p></div>
+      <div class="step"><span class="sn">STEP 5</span><h4>次の語の確率を出す</h4><div class="vis"><div class="bars">
+        <div class="bar"><span>月末</span><span style="width:100%"></span><em>62%</em></div>
+        <div class="bar"><span>20日</span><span style="width:34%"></span><em>21%</em></div>
+        <div class="bar"><span>毎月</span><span style="width:15%"></span><em>9%</em></div>
+        <div class="bar"><span>…</span><span style="width:6%;opacity:.4"></span><em>8%</em></div>
+      </div></div><p>候補ごとに確率が付きます（数値は説明用の例）。そこから一つを選びます。</p></div>
+      <div class="step"><span class="sn">STEP 6</span><h4>一語を足して、繰り返す</h4><div class="vis"><span class="sentence">請求書の締め日は<span style="color:var(--blue)">月末</span></span></div><p>選んだ語を文末に足し、STEP 1 に戻ります。これを数百〜数千回繰り返して、答えができあがります。</p></div>
+    </div>
+
+    <h3 class="h3 rv">意味の近い言葉は、近くに置かれる</h3>
+    <div class="grid g2 rv" style="align-items:center">
+      <div class="svgbox">
+        <svg viewBox="0 0 400 280" role="img" aria-label="言葉を点として平面に置いた図。帳票の言葉どうし、動物の言葉どうしがそれぞれ近くに集まっている">
+          <rect x="0" y="0" width="400" height="280" rx="14" class="s-card"/>
+          <g stroke="var(--line)" stroke-width="1"><line x1="30" y1="250" x2="380" y2="250"/><line x1="30" y1="250" x2="30" y2="20"/></g>
+          <ellipse cx="120" cy="90" rx="88" ry="52" fill="var(--blue)" opacity=".1"/>
+          <ellipse cx="300" cy="190" rx="70" ry="44" fill="var(--orange)" opacity=".12"/>
+          <g font-size="14">
+            <circle cx="80" cy="70" r="5" class="s-blue"/><text x="90" y="75" class="s-ink">請求書</text>
+            <circle cx="140" cy="100" r="5" class="s-blue"/><text x="150" y="105" class="s-ink">見積書</text>
+            <circle cx="70" cy="118" r="5" class="s-blue"/><text x="80" y="123" class="s-ink">納品書</text>
+            <circle cx="170" cy="62" r="5" class="s-blue"/><text x="180" y="67" class="s-ink">領収書</text>
+            <circle cx="270" cy="175" r="5" class="s-orange"/><text x="280" y="180" class="s-ink">犬</text>
+            <circle cx="320" cy="205" r="5" class="s-orange"/><text x="330" y="210" class="s-ink">猫</text>
+            <circle cx="290" cy="215" r="5" class="s-orange"/><text x="248" y="236" class="s-ink">うさぎ</text>
+            <circle cx="215" cy="150" r="5" class="s-purple"/><text x="160" y="170" class="s-ink2" font-size="12">支払い</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p style="font-size:1rem;line-height:1.95">本当は数千次元の空間ですが、平面に縮めるとこう見えます。「請求書」と「見積書」は近く、「犬」とは遠い。AIは言葉の意味を、この<b>距離</b>として持っています。</p>
+        <p class="small" style="margin-top:1rem">社内資料を探させる「ナレッジ検索」（第8回）は、この距離を使って、質問に意味が近い段落を拾ってきます。キーワードが一致しなくても見つかるのはこのためです。</p>
+      </div>
+    </div>
+
+    <h3 class="h3 rv">この仕組みから分かる、3つの性質</h3>
+    <div class="grid g3 rv">
+      <div class="card"><span class="tag o">性質 1</span><h4>もっともらしい嘘をつく</h4><p>確率の高い言葉を選んでいるだけで、事実を照合する機能は持っていません。だからハルシネーションは無くなりません。<b>確かめる工程を仕組みに入れる</b>のが前提です。</p></div>
+      <div class="card"><span class="tag">性質 2</span><h4>毎回、答えが少し違う</h4><p>確率から選ぶので、同じ質問でも言い回しが変わります。業務で使うなら、<b>出力の形を指定し、採点表で確かめる</b>（第10回）ことで揺れを抑えます。</p></div>
+      <div class="card"><span class="tag p">性質 3</span><h4>長くなると取りこぼす</h4><p>一度に読める量（コンテキスト）には上限があり、長いほど注意が分散します。<b>必要な資料だけを渡す</b>ほうが正確になります。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="band alt" id="c3">
+  <div class="wrap">
+    <p class="eyebrow">03　学習と推論</p>
+    <h2 class="sec-h rv">賢さは、<br>3つの段階で作られる。</h2>
+    <p class="sec-lead rv">モデルは一度にできあがるのではありません。大量の文章で下地を作り、人の手で振る舞いを整え、使うときに考える時間をかけます。</p>
+    <div class="figure stages rv">
+      <div class="stage"><p class="when" style="color:var(--blue)">作る側 ｜ 数か月</p><h4>① 事前学習</h4><p>インターネットや書籍などの膨大な文章で「次の一語当て」を繰り返し、言葉と知識の下地を作ります。</p><ul><li>巨額の計算資源が要る</li><li>ここで知識の締切日が決まる</li></ul></div>
+      <div class="stage"><p class="when" style="color:var(--purple)">作る側 ｜ 数週間〜</p><h4>② 事後学習</h4><p>質問に答える、指示に従う、危ない依頼を断る。人の評価をもとに振る舞いを整えます（RLHF など）。</p><ul><li>「話の通じるAI」になる段階</li><li>各社の個性が出る</li></ul></div>
+      <div class="stage"><p class="when" style="color:var(--orange)">使う側 ｜ その場で</p><h4>③ 推論</h4><p>実際に質問して答えを得る段階です。最近のモデルは、答える前に<b>考える時間（推論の手順）</b>を長く取ることで、難しい問題の正答率を上げています。</p><ul><li>考える量を増やすと、遅く・高くなる</li><li>簡単な仕事は速いモデルで足りる</li></ul></div>
+    </div>
+
+    <h3 class="h3 rv">AIには「知識の締切日」がある</h3>
+    <div class="cutoff rv">
+      <div class="track"><div class="a">学習した期間</div><div class="b">公開までの準備</div><div class="c">知らない期間</div></div>
+      <div class="ticks"><span>過去</span><span>知識の締切日</span><span>公開日 → 今日</span></div>
+    </div>
+    <div class="grid g2 rv" style="margin-top:1.6rem">
+      <div class="card"><h4>だから、新しいことは知らない</h4><p>締切日のあとに出た製品、法改正、言語の新しい版は、そのままでは知りません。ウェブ検索や社内資料を渡して補います。</p></div>
+      <div class="card"><h4>「学習に使われる」とは別の話</h4><p>使っているときに入力した内容が、次のモデルの学習に使われるかどうかは、<b>契約プランと設定で決まります</b>。第1回で一緒に確認します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="band" id="c4">
+  <div class="wrap">
+    <p class="eyebrow">04　使い方の組み立て</p>
+    <h2 class="sec-h rv">成果は、AIに渡す<br>「箱の中身」で決まる。</h2>
+    <p class="sec-lead rv">AIが答えるときに見ているのは、一度に読める範囲（コンテキスト）に入っているものだけです。うまく使う工夫は、ほぼすべて「この箱に何を、どの順で入れるか」の工夫です。</p>
+    <div class="figure ctx rv">
+      <div class="window"><span class="lbl">コンテキスト（一度に読める範囲）</span>
+        <div class="slot sl1"><b>前提の指示</b><span>カスタム指示・役割・口調</span></div>
+        <div class="slot sl2"><b>資料の抜粋</b><span>検索で拾った社内資料</span></div>
+        <div class="slot sl3"><b>道具の結果</b><span>表計算・予定表・社内システム</span></div>
+        <div class="slot sl4"><b>これまでの会話</b><span>長くなると古い順に薄れる</span></div>
+        <div class="slot sl5"><b>今回の依頼</b><span>目的・条件・出力の形</span></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="model"><b>モデル</b><span>箱の中だけを読んで、次の一語を当てる</span><div class="out">回答</div></div>
+    </div>
+
+    <h3 class="h3 rv">資料を探して答えさせる（RAG・ナレッジ検索）</h3>
+    <div class="flow rv">
+      <div class="f"><b>質問</b><span>「A社との契約の支払条件は？」</span></div><div class="ar" aria-hidden="true">→</div>
+      <div class="f"><b>社内資料を検索</b><span>意味の近い段落を探す（02の「距離」）</span></div><div class="ar" aria-hidden="true">→</div>
+      <div class="f"><b>抜粋を箱へ</b><span>関係する数段落だけを入れる</span></div><div class="ar" aria-hidden="true">→</div>
+      <div class="f"><b>出典つきで回答</b><span>どの資料の何ページかを添える</span></div>
+    </div>
+    <p class="note rv">モデル自体を作り替える「ファインチューニング」は、中小企業では原則不要です。まず資料を渡す仕組みで足ります。</p>
+
+    <h3 class="h3 rv">外部の道具につなぐ（MCP）</h3>
+    <div class="grid g2 rv" style="align-items:center">
+      <div class="svgbox">
+        <svg viewBox="0 0 400 260" role="img" aria-label="中央のAIアプリから、共通の差し口MCPを通して、ドライブ・会計・チャット・社内データベースの4つの道具につながっている図">
+          <rect width="400" height="260" rx="14" class="s-card"/>
+          <g stroke="var(--blue)" stroke-width="2" fill="none" stroke-dasharray="4 4">
+            <line x1="200" y1="130" x2="80" y2="55"/><line x1="200" y1="130" x2="320" y2="55"/>
+            <line x1="200" y1="130" x2="80" y2="205"/><line x1="200" y1="130" x2="320" y2="205"/>
+          </g>
+          <circle cx="200" cy="130" r="48" fill="var(--ink)"/>
+          <text x="200" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="var(--bg)">AIアプリ</text>
+          <text x="200" y="146" text-anchor="middle" font-size="11" fill="var(--bg)" opacity=".75">MCPの差し口</text>
+          <g font-size="13" text-anchor="middle">
+            <rect x="22" y="33" width="116" height="42" rx="12" fill="var(--bg)"/><text x="80" y="59" class="s-ink">ドライブ・文書</text>
+            <rect x="262" y="33" width="116" height="42" rx="12" fill="var(--bg)"/><text x="320" y="59" class="s-ink">会計・販売</text>
+            <rect x="22" y="185" width="116" height="42" rx="12" fill="var(--bg)"/><text x="80" y="211" class="s-ink">チャット・メール</text>
+            <rect x="262" y="185" width="116" height="42" rx="12" fill="var(--bg)"/><text x="320" y="211" class="s-ink">社内データベース</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p style="font-size:1rem;line-height:1.95">MCP（Model Context Protocol）は、AIと外部の道具をつなぐ<b>共通の差し口</b>です。USB-C のように形がそろっているので、道具の側が一度対応すれば、どのAIアプリからでも使えます。</p>
+        <p class="small" style="margin-top:1rem">2025年12月に Linux Foundation 傘下の Agentic AI Foundation へ移管され、特定の会社のものではない共通規格になりました（05で詳しく）。</p>
+      </div>
+    </div>
+
+    <h3 class="h3 rv">工程ごと任せる（エージェント）</h3>
+    <div class="rv">
+      <div class="svgbox scroll" style="max-width:760px;margin:0 auto">
+        <svg viewBox="0 0 560 260" role="img" aria-label="目標から始まり、計画、道具を使う、結果を見る、の3つを輪のように繰り返し、終わったら人が承認する図。周りをガードレールが囲む">
+          <rect x="4" y="4" width="552" height="252" rx="18" fill="none" stroke="var(--orange)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="22" y="28" font-size="12" font-weight="700" class="s-orange">ガードレール：権限・予算・止める条件</text>
+          <g font-size="14" text-anchor="middle" font-weight="700">
+            <rect x="24" y="108" width="92" height="44" rx="12" fill="var(--ink)"/><text x="70" y="135" fill="var(--bg)">目標</text>
+            <rect x="182" y="52" width="112" height="44" rx="12" fill="var(--blue-soft)"/><text x="238" y="79" fill="var(--blue-ink)">① 計画する</text>
+            <rect x="300" y="160" width="124" height="44" rx="12" fill="var(--purple-soft)"/><text x="362" y="187" fill="var(--purple)">② 道具を使う</text>
+            <rect x="150" y="160" width="124" height="44" rx="12" fill="var(--green-soft)"/><text x="212" y="187" fill="var(--green)">③ 結果を見る</text>
+            <rect x="444" y="108" width="96" height="44" rx="12" fill="var(--ink)"/><text x="492" y="135" fill="var(--bg)">人が承認</text>
+          </g>
+          <g fill="none" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#ah)">
+            <path d="M116 126 Q150 90 180 78"/>
+            <path d="M294 78 Q350 100 360 156"/>
+            <path d="M300 186 L278 186"/>
+            <path d="M190 158 Q180 120 210 98"/>
+            <path d="M294 70 Q420 60 470 104"/>
+          </g>
+          <text x="140" y="232" font-size="12" class="s-ink2">足りなければ ①に戻って繰り返す</text>
+          <text x="392" y="56" font-size="12" class="s-ink2">終わったら</text>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink-3)"/></marker></defs>
+        </svg>
+      </div>
+      <div class="grid g2" style="margin-top:1.4rem">
+        <p style="font-size:1rem;line-height:1.95">エージェントは、目標だけを渡すと、<b>計画→道具を使う→結果を見る</b>を自分で繰り返して仕上げる使い方です。</p>
+        <p class="small">任せる範囲が広いほど、外側の決まりごと（ガードレール）が要ります。どこまで触ってよいか、いくらまで使ってよいか、どこで止まって人に聞くか。第9回と「エージェント設計」のページで、図の上で決めます。</p>
+      </div>
+    </div>
+
+    <h3 class="h3 rv">使い方の4段階と、講座の回</h3>
+    <div class="ladder rv">
+      <div class="rung"><span class="lv">段階 1</span><h4>聞いて答えさせる</h4><p>文書作り、要約、壁打ち。</p><span class="wk">第2〜4回</span></div>
+      <div class="rung"><span class="lv">段階 2</span><h4>自社の資料を読ませる</h4><p>専用AI、ナレッジ検索。</p><span class="wk">第5回・第8回</span></div>
+      <div class="rung"><span class="lv">段階 3</span><h4>道具とつなぐ</h4><p>表計算やメールとの手作業をなくす。</p><span class="wk">第7回</span></div>
+      <div class="rung"><span class="lv">段階 4</span><h4>工程を任せる</h4><p>複数の工程をまとめて実行させ、品質を測る。</p><span class="wk">第9回・第10回</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="band alt" id="c5">
+  <div class="wrap">
+    <p class="eyebrow">05　最近の動向（2026年12月20日時点）</p>
+    <h2 class="sec-h rv">2026年、<br>何が変わったか。</h2>
+    <p class="sec-lead rv">細かな性能差より、流れの向きを押さえるほうが判断に効きます。今年の動きは、次の4つにまとめられます。</p>
+    <div class="figure grid g2x rv">
+      <div class="card"><span class="tag">流れ 1</span><h4>モデルの入れ替わりが、さらに速くなった</h4><p>9月に Anthropic が Claude Opus 5.5、10〜12月に OpenAI が GPT-6.1・6.2・6.3 系、11月に Google が Gemini 4 系を出しました。<b>手順書にモデル名を書き込みすぎない</b>のが実務の答えです。</p></div>
+      <div class="card"><span class="tag p">流れ 2</span><h4>「答える」から「任せる」へ</h4><p>新しいモデルの発表は、長時間の自律作業、ほかのAIへの仕事の割り振り、エージェント的な作業の流れを前面に出しています。<b>任せる範囲と止める条件を決める力</b>が、使う側の差になります。</p></div>
+      <div class="card"><span class="tag g">流れ 3</span><h4>つなぎ方が、共通規格になった</h4><p>MCP は 2025年12月に Agentic AI Foundation（Linux Foundation 傘下）へ移り、2026年7月の大きな更新で、企業での運用（負荷分散しやすい作り、社内の認証基盤での一括管理、廃止まで最低12か月の猶予）に対応しました。</p></div>
+      <div class="card"><span class="tag o">流れ 4</span><h4>「速い・安い」と「深く考える」の使い分け</h4><p>各社とも、深く考える上位版と、速さ重視の版を並べて出しています。Opus 5.5 は前の版より約2割安くなりました。<b>全部を最上位で回さず、仕事ごとに段を選ぶ</b>のが費用の効く使い方です。</p></div>
+    </div>
+
+    <h3 class="h3 rv">2026年後半の年表</h3>
+    <ol class="tl rv">
+      <li><span class="d">6月30日</span><span class="t"><b>JavaScript の新版 ECMAScript 2026 が承認</b><span>Ecma International の総会で第17版として承認。新しい構文は無く、標準の道具が増えた。</span></span></li>
+      <li><span class="d">7月8日</span><span class="t"><b>TypeScript 7.0 公開</b><span>変換の道具（コンパイラ）を Go で作り直し、通常の作り直しが8〜12倍速く。</span></span></li>
+      <li class="ai"><span class="d">7月28日</span><span class="t"><b>MCP の大型更新</b><span>状態を持たない作りへ。企業向けの認可、MCP Apps（道具側の画面）、長い処理を後から受け取る Tasks が正式に。</span></span></li>
+      <li><span class="d">9月15日</span><span class="t"><b>Java 27 公開</b><span>半年ごとの定期版。</span></span></li>
+      <li class="ai"><span class="d">9月22日</span><span class="t"><b>Anthropic「Claude Opus 5.5」</b><span>API 単価は100万トークンあたり入力4ドル・出力20ドル。長時間の自律作業を強調。</span></span></li>
+      <li><span class="d">10月9日</span><span class="t"><b>Python 3.15 公開</b><span>必要になるまで読み込まない import、文字コード UTF-8 が既定に、実行の高速化（JIT）の改善。</span></span></li>
+      <li class="ai"><span class="d">10月26日</span><span class="t"><b>OpenAI「GPT-6.1 Terra」</b><span>ChatGPT の業務向け（Work）と Codex で提供。</span></span></li>
+      <li class="ai"><span class="d">11月</span><span class="t"><b>Google「Gemini 4」系（Carbon・Neon・Hydrogen）</b><span>最上位・汎用（100万トークンの文脈）・速さ重視の3種。</span></span></li>
+      <li class="ai"><span class="d">11月17日</span><span class="t"><b>OpenAI「GPT-6.2 Astra／Sol」</b><span>API で提供。</span></span></li>
+      <li class="ai"><span class="d">12月11日</span><span class="t"><b>OpenAI「GPT-6.3 Astra」</b><span>API で提供。</span></span></li>
+    </ol>
+    <p class="note rv">紫の点はAIモデルと接続規格、青の点は言語と道具。出典はページ末尾にまとめています。モデルの点数・料金の比較は「モデルと用語」ページ（2026年9月版）にあり、数字はそれ以降に変わっています。使う前に、各社の公式ページで確かめてください。</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="band" id="c6">
+  <div class="wrap">
+    <p class="eyebrow">06　版の管理</p>
+    <h2 class="sec-h rv">版は、3か所で<br>動いている。</h2>
+    <p class="sec-lead rv">AIを業務に載せると、変わるものが3つに増えます。自社が作ったもの、提供元のモデル、そして言語や道具。どれが変わったのかを切り分けられると、「昨日まで動いていたのに」に落ち着いて対処できます。</p>
+    <div class="figure three rv">
+      <div class="card"><span class="tag">自社が変える</span><h4>① 自社の成果物</h4><p>プロンプト、専用AIの指示書、Apps Script、設定ファイル。<b>Git で版を残し</b>、いつでも前の版に戻せるようにします。</p></div>
+      <div class="card"><span class="tag p">提供元が変える</span><h4>② モデル</h4><p>名前や日付つきの版で入れ替わり、古い版はやがて廃止されます。<b>入れ替わったら採点表で確かめ直す</b>（第10回）のが基本です。</p></div>
+      <div class="card"><span class="tag o">世界が変える</span><h4>③ 言語と道具</h4><p>Python 3.15、TypeScript 7.0 のように半年〜1年ごとに版が上がります。<b>AIに頼むときは版を書き添えます</b>。</p></div>
+    </div>
+
+    <h3 class="h3 rv">Git の版の流れ（①）</h3>
+    <div class="svgbox scroll rv">
+      <svg viewBox="0 0 720 210" role="img" aria-label="本番の線の上に版1と版2の点があり、版2から写しの線が分かれて2回直したあと、本番に取り込まれて版3になる図">
+        <g font-size="13">
+          <text x="18" y="70" font-weight="700" class="s-ink">本番（main）</text>
+          <text x="18" y="160" font-weight="700" class="s-purple">写し（branch）</text>
+        </g>
+        <line x1="130" y1="65" x2="700" y2="65" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M300 65 C340 65 340 155 380 155 L520 155 C560 155 560 65 600 65" fill="none" stroke="var(--purple)" stroke-width="3"/>
+        <g>
+          <circle cx="160" cy="65" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+          <circle cx="300" cy="65" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+          <circle cx="420" cy="155" r="11" fill="var(--bg)" stroke="var(--purple)" stroke-width="3"/>
+          <circle cx="500" cy="155" r="11" fill="var(--bg)" stroke="var(--purple)" stroke-width="3"/>
+          <circle cx="600" cy="65" r="13" fill="var(--blue)"/>
+        </g>
+        <g font-size="12" text-anchor="middle" class="s-ink2">
+          <text x="160" y="40">版1：最初に動いた</text>
+          <text x="300" y="40">版2：項目を追加</text>
+          <text x="420" y="190">直し1</text>
+          <text x="500" y="190">直し2</text>
+          <text x="600" y="40" font-weight="700" fill="var(--blue)">版3：取り込み（merge）</text>
+          <text x="460" y="128">差分を見て、試して、人が決める</text>
+        </g>
+        <g font-size="11" text-anchor="middle">
+          <rect x="620" y="80" width="84" height="24" rx="12" fill="var(--blue-soft)"/><text x="662" y="96" fill="var(--blue-ink)">名札 v1.1</text>
+        </g>
+      </svg>
+    </div>
+    <div class="steps5 rv" style="margin-top:1.2rem">
+      <div><b>名前を付ける</b><span>今動いている版に名札（タグ）</span></div>
+      <div><b>写しで直す</b><span>本番には触らず、写し（ブランチ）で</span></div>
+      <div><b>差分を見る</b><span>変わった行だけを確かめる</span></div>
+      <div><b>確かめる</b><span>自動点検と、実際に動かしての確認</span></div>
+      <div><b>人が取り込む</b><span>取り込むか戻すかは人が決める</span></div>
+    </div>
+    <p class="note rv">手順の詳しい説明と実例は「<a href="automation.html">版と言語と点検</a>」のページにあります。</p>
+
+    <h3 class="h3 rv">版番号の読み方（③）</h3>
+    <div class="card rv" style="padding:2rem 1.2rem">
+      <div class="semver">
+        <div class="p"><b>2</b><span>大きな版</span><em>上がると、前の書き方が動かなくなることがある</em></div>
+        <span class="dot">.</span>
+        <div class="p"><b>4</b><span>小さな版</span><em>機能が増える。前の書き方はそのまま動く</em></div>
+        <span class="dot">.</span>
+        <div class="p"><b>1</b><span>修正</span><em>不具合や弱点の手当てだけ</em></div>
+      </div>
+      <p class="small" style="text-align:center;margin-top:1.4rem">多くの道具が使う「意味のある版番号」（セマンティック バージョニング）の考え方です。<b>大きな版が上がるときだけ、身構えれば足ります。</b></p>
+    </div>
+
+    <h3 class="h3 rv">Git 自体も、次の大きな版を準備中</h3>
+    <div class="grid g3 rv">
+      <div class="card"><h4>最初の枝の名前が main に</h4><p>新しく作る保管場所の既定の枝名が <code>master</code> から <code>main</code> へ。</p></div>
+      <div class="card"><h4>版の目印が SHA-256 に</h4><p>各版を見分ける目印（ハッシュ）が、より安全な方式に切り替わる予定です。</p></div>
+      <div class="card"><h4>公開時期は未定</h4><p>Git 3.0 として予告されていますが、2026年12月時点で公開日は決まっていません。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="band alt" id="c7">
+  <div class="wrap">
+    <p class="eyebrow">07　言語の仕様</p>
+    <h2 class="sec-h rv">言語には、決める所と<br>動く所がある。</h2>
+    <p class="sec-lead rv">プログラミング言語は「書き方の決まりごと（仕様）」と「それを実際に動かす道具（処理系）」に分かれています。AIが書いたものがどこで、どの版で動くのかを押さえれば、頼み方も直し方も具体的になります。</p>
+    <div class="figure chain rv">
+      <div class="c c1"><small>仕様</small><b>決まりごと</b><span>例：ECMA-262（JavaScript の仕様書）</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="c c2"><small>処理系</small><b>動かす道具</b><span>例：V8（Chrome・Node.js・Apps Script の中身）</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="c c3"><small>動く場所</small><b>実行環境</b><span>例：ブラウザ、サーバ、Google の表計算</span></div>
+    </div>
+
+    <h3 class="h3 rv">どの言語が、どこで動くか</h3>
+    <div class="where rv">
+      <div class="place"><div class="ico" aria-hidden="true">🌐</div><h4>ブラウザ</h4><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div><p>画面に出るものすべて。このページもこの3つでできています。</p></div>
+      <div class="place"><div class="ico" aria-hidden="true">📊</div><h4>表計算・事務の道具</h4><div class="chips"><span class="chip">Apps Script</span><span class="chip">Office Scripts</span><span class="chip">VBA</span></div><p>Apps Script は JavaScript、Office Scripts は TypeScript で書きます。第7回の主役です。</p></div>
+      <div class="place"><div class="ico" aria-hidden="true">🖥️</div><h4>サーバ</h4><div class="chips"><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">Java</span></div><p>決まった時間に動く処理、社内システム、AIを呼び出す仕組み。</p></div>
+      <div class="place"><div class="ico" aria-hidden="true">🗄️</div><h4>データベース</h4><div class="chips"><span class="chip">SQL</span></div><p>売上や顧客の表から、必要な行を集計して取り出す言葉。</p></div>
+      <div class="place"><div class="ico" aria-hidden="true">📝</div><h4>設定と記録</h4><div class="chips"><span class="chip">JSON</span><span class="chip">YAML</span><span class="chip">Markdown</span></div><p>動かすための言語ではなく、設定や文書を書く形式。AIとのやり取りでも頻繁に使います。</p></div>
+    </div>
+
+    <h3 class="h3 rv">主な言語の「決める所」と最新の版（2026年12月時点）</h3>
+    <div class="tbl rv">
+      <table>
+        <thead><tr><th>言語</th><th>仕様を決める所</th><th>最新の版</th><th>2026年の要点</th><th>講座での出番</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td>Python Software Foundation（PEP という提案書で決める）</td><td><span class="v">3.15</span><br>2026年10月9日（以後 3.15.3 まで修正版）</td><td>必要時に読み込む import、frozendict、UTF-8 が既定に、JIT の改善</td><td>データの整理、AIを呼ぶ処理</td></tr>
+          <tr><td>JavaScript</td><td>Ecma International の TC39（仕様書 ECMA-262）</td><td><span class="v">ECMAScript 2026</span><br>2026年6月30日承認</td><td>構文は増えず、標準の道具が追加（Math.sumPrecise、Array.fromAsync、Error.isError、Uint8Array の base64 変換 など）</td><td>ブラウザ、Apps Script</td></tr>
+          <tr><td>TypeScript</td><td>Microsoft（公開の場で開発）</td><td><span class="v">7.0</span><br>2026年7月8日</td><td>コンパイラを Go で作り直して8〜12倍速く。型の厳しい点検（strict）が既定に</td><td>大きめの仕組み、Office Scripts</td></tr>
+          <tr><td>Java</td><td>OpenJDK（JEP という提案書で決める）</td><td><span class="v">Java 27</span><br>2026年9月15日</td><td>半年ごとの定期版</td><td>既存の基幹システム</td></tr>
+          <tr><td>SQL</td><td>ISO/IEC 9075</td><td><span class="v">SQL:2023</span></td><td>製品ごとの方言が大きい。AIには使っている製品名を伝える</td><td>売上や顧客データの集計</td></tr>
+          <tr><td>Apps Script</td><td>Google</td><td><span class="v">V8 ランタイム</span></td><td>中身は JavaScript。Google の各サービスを動かす道具が付く</td><td>第7回</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h3 rv">AIに書かせるときの、ひとこと</h3>
+    <div class="grid g2 rv">
+      <div class="card"><span class="tag o">よくある失敗</span><h4>「スクリプトを書いて」</h4><p>どこで動くのか、どの版か分からないため、AIは自分が詳しい古い書き方で書きがちです。知識の締切日（03）より新しい版の機能は知らないこともあります。</p></div>
+      <div class="card"><span class="tag g">伝わる頼み方</span><h4>「Googleスプレッドシートの Apps Script（V8）で」</h4><p><b>動く場所・言語・版</b>の3つを最初に書きます。新しい版の機能を使わせたいときは、公式の説明ページを一緒に渡します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="band" id="c8">
+  <div class="wrap">
+    <p class="eyebrow">08　用語の地図</p>
+    <h2 class="sec-h rv">言葉を、層で覚える。</h2>
+    <p class="sec-lead rv">覚える必要はありません。出てきたときに、どの層の言葉かだけ分かれば十分です。</p>
+    <div class="figure gl rv">
+      <section><h4 style="color:var(--blue)">仕組み（02）</h4><dl>
+        <dt>トークン</dt><dd>AIが文章を数える単位。料金と読める量の基準</dd>
+        <dt>埋め込み（ベクトル）</dt><dd>言葉の意味を数の並びで表したもの</dd>
+        <dt>アテンション</dt><dd>文中のどの語が大事かを見比べる仕組み</dd>
+        <dt>Transformer</dt><dd>アテンションを積み重ねた、今の生成AIの基本構造</dd>
+        <dt>パラメータ</dt><dd>学習で調整される数。モデルの大きさの目安</dd>
+        <dt>ハルシネーション</dt><dd>もっともらしい誤り。無くならない前提で設計する</dd>
+      </dl></section>
+      <section><h4 style="color:var(--purple)">学習と推論（03）</h4><dl>
+        <dt>事前学習</dt><dd>大量の文章で下地を作る段階</dd>
+        <dt>事後学習・RLHF</dt><dd>人の評価で振る舞いを整える段階</dd>
+        <dt>推論モデル</dt><dd>答える前に長く考えて精度を上げるモデル</dd>
+        <dt>知識の締切日</dt><dd>学習データの最後の日付。以降のことは知らない</dd>
+        <dt>ファインチューニング</dt><dd>モデル自体を追加で学習させること。原則不要</dd>
+      </dl></section>
+      <section><h4 style="color:var(--green)">組み立て（04）</h4><dl>
+        <dt>コンテキスト</dt><dd>AIが一度に読める範囲</dd>
+        <dt>プロンプト</dt><dd>AIへの指示文。前提と条件が効く</dd>
+        <dt>RAG（ナレッジ検索）</dt><dd>資料を検索してから答えさせる方式</dd>
+        <dt>MCP</dt><dd>AIと外部の道具をつなぐ共通規格</dd>
+        <dt>エージェント</dt><dd>計画と実行を繰り返して工程を仕上げる使い方</dd>
+        <dt>ガードレール</dt><dd>任せる範囲・予算・止める条件の決まり</dd>
+        <dt>評価（eval）</dt><dd>答えを採点して品質を測ること</dd>
+      </dl></section>
+      <section><h4 style="color:var(--orange)">版の管理（06）</h4><dl>
+        <dt>コミット</dt><dd>変更を1つの版として記録すること</dd>
+        <dt>ブランチ</dt><dd>本番に触らずに直すための写し</dd>
+        <dt>差分（diff）</dt><dd>版と版の間で変わった行</dd>
+        <dt>マージ</dt><dd>写しの変更を本番に取り込むこと</dd>
+        <dt>タグ</dt><dd>特定の版に付ける名札</dd>
+        <dt>セマンティック バージョニング</dt><dd>大・小・修正の3つの数で版を表す決まり</dd>
+      </dl></section>
+      <section><h4>言語（07）</h4><dl>
+        <dt>仕様</dt><dd>言語の書き方の決まりごと</dd>
+        <dt>処理系・ランタイム</dt><dd>仕様に沿って実際に動かす道具</dd>
+        <dt>型</dt><dd>値の種類（数・文字など）。型を点検すると誤りが早く見つかる</dd>
+        <dt>コンパイラ</dt><dd>書いたものを動く形に変換する道具</dd>
+        <dt>API</dt><dd>外からAIやシステムを呼び出す窓口</dd>
+      </dl></section>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sources" style="padding-top:3.5rem;padding-bottom:3.5rem">
+  <div class="wrap">
+    <p class="eyebrow">出典（すべて2026年12月20日に確認）</p>
+    <ol class="src">
+      <li>Anthropic「Claude Opus 5.5」2026年9月22日 — <a href="https://www.anthropic.com/news/claude-opus-5-5" rel="noopener" target="_blank">anthropic.com/news/claude-opus-5-5</a></li>
+      <li>OpenAI「Model Release Notes」 — <a href="https://help.openai.com/en/articles/9624314-model-release-notes" rel="noopener" target="_blank">help.openai.com</a></li>
+      <li>Google「The latest AI news we announced in November 2026」2026年12月3日 — <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/" rel="noopener" target="_blank">blog.google</a></li>
+      <li>Anthropic「Donating the Model Context Protocol and establishing the Agentic AI Foundation」 — <a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" rel="noopener" target="_blank">anthropic.com</a>／MCP Blog 2025年12月9日 — <a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/" rel="noopener" target="_blank">blog.modelcontextprotocol.io</a></li>
+      <li>Agentic AI Foundation「MCP graduates to enterprise infrastructure」2026年7月28日 — <a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security" rel="noopener" target="_blank">aaif.io</a></li>
+      <li>Python Software Foundation「Python 3.15.0」2026年10月9日 — <a href="https://www.python.org/downloads/release/python-3150/" rel="noopener" target="_blank">python.org</a>／「What’s new in Python 3.15」 — <a href="https://docs.python.org/3/whatsnew/3.15.html" rel="noopener" target="_blank">docs.python.org</a></li>
+      <li>Ecma International「ECMAScript 2026 承認（第131回総会）」2026年7月1日 — <a href="https://ecma-international.org/?p=19624" rel="noopener" target="_blank">ecma-international.org</a>／機能の一覧：InfoWorld — <a href="https://www.infoworld.com/article/4193461/ecmascript-2026-specification-approved.html" rel="noopener" target="_blank">infoworld.com</a></li>
+      <li>Microsoft「Announcing TypeScript 7.0」2026年7月8日 — <a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/" rel="noopener" target="_blank">devblogs.microsoft.com</a></li>
+      <li>Oracle「Oracle Releases Java 27」2026年9月15日 — <a href="https://www.oracle.com/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/" rel="noopener" target="_blank">oracle.com</a></li>
+      <li>ISO「ISO/IEC 9075-1:2023」 — <a href="https://www.iso.org/contents/data/standard/07/65/76583.html" rel="noopener" target="_blank">iso.org</a></li>
+      <li>Git「Upcoming breaking changes（Git 3.0）」 — <a href="https://git-scm.com/docs/BreakingChanges" rel="noopener" target="_blank">git-scm.com</a></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="endnote">
+  <div class="wrap">
+    <p>2026年12月20日時点の内容です。製品名・版・料金は数か月で変わります。業務の判断に使う前に、出典の公式ページで最新の情報を確かめてください。数値の例（02の確率など）は説明用で、実際の値ではありません。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
