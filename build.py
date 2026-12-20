@@ -26,6 +26,9 @@ PAGES = [
      "AIに作らせたものを壊さずに育てるために。バージョン管理の基本、言語ごとの特徴と動く場所、自動点検、AIへの頼み方。"),
 ]
 
+# 新しいデザイン（assets/site.css）で書いたページ。ほかは assets/theme.css で色と文字を揃える
+NEW_DESIGN = {"index.html", "ai-map.html"}
+
 # 受講者向けページには講師用ナビを出さない
 NO_NAV = {"student.html", "ai-map.html"}
 # 講師用ナビには載せるが、ページ自体にはナビを出さない受講者向けページ
@@ -54,10 +57,12 @@ TPL = """<!doctype html>
 <meta name="description" content="{desc}">
 <title>{title}</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>{emoji}</text></svg>">
+<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/nav.css">
+{theme}
 <style>:root{{color-scheme:light dark}}body{{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 </head>
-<body>
+<body class="{bodycls}">
 {nav}
 {body}
 </body>
@@ -72,7 +77,9 @@ for out, label, src, desc in PAGES:
     title = m.group(1).strip() if m else label
     body = raw[:m.start()] + raw[m.end():] if m else raw
     html = TPL.format(title=title + "｜AI実装講座", desc=desc, nav=nav(out),
-                      body=body.strip(), emoji=EMOJI[out])
+                      body=body.strip(), emoji=EMOJI[out],
+                      bodycls=("x" if out in NEW_DESIGN else "lg"),
+                      theme=("" if out in NEW_DESIGN else '<link rel="stylesheet" href="assets/theme.css">\n<script src="assets/theme.js" defer></script>'))
     io.open(out, "w", encoding="utf-8").write(html)
     print(out, len(html))
 

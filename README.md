@@ -52,6 +52,8 @@ python3 tools/build_docs.py       # Word の配布物（ハンドブック・設
 
 配布物はPDFをやめ、Webページだけにしました（2026年12月20日）。読む資料（`handouts/`）は PowerPoint、そのほかの配布物は Word（docx）が正本で、Word は編集用に残しています。PowerPoint の本文が正本で、ノート欄（台本）は載せません。PowerPoint を直したら `tools/build_handouts.py` も流します。
 
+**デザイン（2026年12月20日から）**：共通の色・文字・部品は `assets/site.css`。`index.html` と `ai-map.html` はこれで書いています（`build.py` の `NEW_DESIGN`）。ほかのページは本文のスタイルを残したまま、`assets/theme.css`（色と文字の上書き）と `assets/theme.js`（箱の角丸）で見た目を揃えています。読む資料と Word 由来のページは `tools/build_handouts.py`・`tools/build_docs.py` の中の CSS で同じ色にしています。
+
 `build.py` の `PAGES` にページを足すと、**全ページのナビが変わります。**1ページだけ push すると他のページのナビが古いままになるので、必ず全ページを再生成して push してください。
 
 ## 公開前の点検（個人や会社を特定できる情報）
