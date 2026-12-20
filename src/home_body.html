@@ -1,4 +1,4 @@
-<title>図解 AIの全体像</title>
+<title>経営者のためのAI実装講座</title>
 <style>
 :root{
   --bg:#ffffff; --alt:#f5f5f7; --card:#ffffff; --card-2:#f5f5f7;
@@ -264,29 +264,272 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
 .js .rv.on{opacity:1;transform:none;}
 @media print{.js .rv{opacity:1!important;transform:none!important;}}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none;}.toc a{transition:none;}}
+/* ---- 1ページ化：ページ内メニュー ---- */
+html{scroll-behavior:smooth;}
+[id]{scroll-margin-top:3.6rem;}
+.pnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line-2);}
+@media (prefers-color-scheme:dark){.pnav{background:rgba(22,22,23,.78);}}
+.pnav-in{max-width:980px;margin:0 auto;padding:0 clamp(1.1rem,4.5vw,2rem);display:flex;align-items:center;gap:1.2rem;height:3rem;}
+.pnav .brand{font-weight:700;font-size:.92rem;color:var(--ink);white-space:nowrap;}
+.pnav .pl{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:auto;}
+.pnav .pl::-webkit-scrollbar{display:none;}
+.pnav .pl a{font-size:.8rem;color:var(--ink-2);padding:.3rem .65rem;border-radius:99px;white-space:nowrap;}
+.pnav .pl a:hover{text-decoration:none;color:var(--ink);}
+.pnav .pl a.cur{background:var(--ink);color:var(--bg);}
+@media(max-width:620px){.pnav .brand{display:none;}.pnav .pl{margin-left:0;}}
+@media print{.pnav{display:none;}}
+/* ---- ヒーロー ---- */
+.x .hero h1,body .hero h1{font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.28;}
+.sec-h.m{font-size:clamp(1.6rem,4.2vw,2.5rem);line-height:1.3;}
+.grad{background:linear-gradient(90deg,#0071e3,#6e3fc7 55%,#b64400);-webkit-background-clip:text;background-clip:text;color:transparent;}
+@media (prefers-color-scheme:dark){.grad{background:linear-gradient(90deg,#2997ff,#b79bff 55%,#ff9f5a);-webkit-background-clip:text;background-clip:text;}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.6rem;margin:clamp(2.2rem,5vw,3rem) auto 0;max-width:52rem;}
+.facts span{white-space:nowrap;}
+@media(max-width:560px){.facts{grid-template-columns:1fr 1fr;}.facts div:first-child{grid-column:1/-1;}}
+.facts div{background:var(--alt);border-radius:18px;padding:.9rem .8rem;text-align:center;}
+.facts b{display:block;font-size:.72rem;color:var(--ink-3);font-weight:600;letter-spacing:.06em;}
+.facts span{font-size:1.05rem;font-weight:700;}
+/* ---- ご案内の部品 ---- */
+.prep{margin-top:2rem;display:grid;gap:.9rem;}
+.pi{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:1rem;background:var(--card);border-radius:var(--r);padding:1.3rem 1.4rem;box-shadow:var(--shadow);align-items:start;}
+.band:not(.alt) .pi{background:var(--alt);box-shadow:none;}
+.pi .n{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700;font-size:.9rem;}
+.pi h3{font-size:1.05rem;line-height:1.6;margin-bottom:.3rem;}
+.pi p{font-size:.92rem;color:var(--ink-2);line-height:1.85;}
+.callout,.soft,.blue{margin-top:1.6rem;padding:1.1rem 1.3rem;border-radius:18px;font-size:.93rem;line-height:1.9;color:var(--ink-2);}
+.callout{background:var(--orange-soft);} .callout b{color:var(--orange);}
+.soft{background:var(--green-soft);} .soft b{color:var(--green);}
+.blue{background:var(--blue-soft);} .blue b{color:var(--blue-ink);}
+ul.plain{margin:1.4rem 0 0;padding-left:1.2rem;display:grid;gap:.55rem;}
+ul.plain li{font-size:.95rem;color:var(--ink-2);line-height:1.85;}
+ul.plain li b{color:var(--ink);}
+.note-p{margin-top:1rem;font-size:.95rem;color:var(--ink-2);}
+.clock{margin-top:2rem;border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow);}
+.band:not(.alt) .clock{background:var(--alt);box-shadow:none;}
+.clock .r{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:.85rem 1.3rem;border-bottom:1px solid var(--line-2);font-size:.92rem;line-height:1.8;color:var(--ink-2);}
+.clock .r:last-child{border-bottom:none;}
+.clock .t{font-weight:700;color:var(--blue);font-size:.84rem;white-space:nowrap;}
+.clock .r b{color:var(--ink);}
+@media(max-width:560px){.clock .r{grid-template-columns:1fr;gap:.1rem;}}
+.tbl.narrow{margin-top:1.8rem;}
+.tbl.narrow table{min-width:32rem;}
+td.k{white-space:nowrap;color:var(--ink-3);}
+tr.sep td{border-top:2px solid var(--blue);}
+.faq{margin-top:2rem;display:grid;gap:.8rem;}
+.faq .q{background:var(--card);border-radius:18px;padding:1.1rem 1.3rem;box-shadow:var(--shadow);}
+.band:not(.alt) .faq .q{background:var(--alt);box-shadow:none;}
+.faq h3{font-size:1rem;line-height:1.65;margin-bottom:.3rem;}
+.faq p{font-size:.9rem;color:var(--ink-2);line-height:1.85;}
+.terms{margin:2rem 0 0;border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow);}
+.band:not(.alt) .terms{background:var(--alt);box-shadow:none;}
+.terms .t{display:grid;grid-template-columns:10rem 1fr;gap:1rem;padding:.7rem 1.3rem;border-bottom:1px solid var(--line-2);font-size:.9rem;line-height:1.8;}
+.terms .t:last-child{border-bottom:none;}
+.terms .t dt{font-weight:700;margin:0;}
+.terms .t dd{margin:0;color:var(--ink-2);}
+@media(max-width:560px){.terms .t{grid-template-columns:1fr;gap:.1rem;}}
+/* ---- 各回の資料 ---- */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem;margin-top:2rem;}
+.ho{display:block;background:var(--card);border-radius:18px;padding:1rem 1.15rem;box-shadow:var(--shadow);color:var(--ink);transition:transform .2s ease;}
+.band:not(.alt) .ho{background:var(--alt);box-shadow:none;}
+.ho:hover{text-decoration:none;transform:translateY(-2px);}
+.ho b{display:block;font-size:.74rem;color:var(--blue);letter-spacing:.06em;}
+.ho span{color:var(--ink);display:block;font-weight:700;font-size:.98rem;line-height:1.5;margin-top:.1rem;}
+.ho i{display:block;font-style:normal;font-size:.8rem;color:var(--ink-2);line-height:1.6;margin-top:.3rem;}
+.tlink{margin-top:1.2rem;font-size:.76rem;}
+.tlink a{color:var(--ink-3);}
+.band.alt .toc a{background:var(--card);}
+.band.alt .toc a:hover{background:var(--card-2);}
 </style>
+<nav class="pnav" aria-label="ページ内メニュー">
+  <div class="pnav-in">
+    <a class="brand" href="#top">AI実装講座</a>
+    <span class="pl">
+      <a href="#guide" data-g="guide">ご案内</a>
+      <a href="#course" data-g="course">12回の内容</a>
+      <a href="#handouts" data-g="handouts">各回の資料</a>
+      <a href="#ai" data-g="ai">AIを知る</a>
+      <a href="#terms" data-g="terms">用語</a>
+      <a href="#faq" data-g="faq">ご質問</a>
+    </span>
+  </div>
+</nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow"><a href="student.html">受講のご案内</a>　｜　図解ガイド　2026年12月版</p>
-    <h1>AIを、<span>図で掴む。</span></h1>
-    <p class="sec-lead">仕組み、使い方の組み立て、最近の動き、版の管理、言語の決まりごと、AIと作る開発の作法。経営の判断に要る技術を、8枚の地図で一通り見渡します。</p>
-    <nav class="toc" aria-label="目次">
-      <a href="#c1"><b>01</b><span>全体像</span><i>AIは5つの層でできている</i></a>
+    <p class="eyebrow">経営者のための AI実装講座　｜　1対1・全12回</p>
+    <h1>12回で、ChatGPTを<br><span>「会社の仕組み」</span>に変えます。</h1>
+    <p class="sec-lead">この講座は、AIの知識を聞く講座ではありません。毎回、御社の実際の書類・数字・業務を題材にして、その場で動くものを1つずつ作ります。修了時にお手元に残るのは、資料ではなく「使えるもの」です。</p>
+    <div class="facts">
+    <div><b>形式</b><span>1対1・オンライン</span></div>
+    <div><b>回数</b><span>全12回</span></div>
+    <div><b>1回</b><span>120分</span></div>
+    <div><b>間隔</b><span>隔週</span></div>
+    <div><b>通し</b><span>24時間</span></div>
+  </div>
+  </div>
+</header>
+
+<section class="band alt" id="guide">
+  <div class="wrap">
+  <p class="eyebrow">ご案内 01</p>
+  <h2 class="sec-h m">受講が決まったら、3つだけ。</h2>
+  <p class="sec-lead">初回までにお願いすることは多くありません。準備に時間をかけていただく必要はないので、気負わずにお願いします。</p>
+  <div class="prep">
+    <div class="pi">
+      <div class="n">1</div>
+      <div>
+        <h3>AIスキル診断にご回答ください（所要10分・パソコン推奨）</h3>
+        <p>URLは講師からお送りします。正解を答える必要はありません。素直な現状をご記入ください。点数が低いことは全く問題なく、むしろ伸びしろの大きさを示します。<b>特に「時間がかかっている業務」の欄が、そのまま初回の題材になります。</b>ここだけは具体的にお書きいただけると助かります。</p>
+      </div>
+    </div>
+    <div class="pi">
+      <div class="n">2</div>
+      <div>
+        <h3>初回の日程と、第6回・第12回の日程を決めます</h3>
+        <p>第6回と第12回は<b>社員の方に同席していただく回</b>です。当日になって「予定が合わない」となりがちなので、初回の時点で12回分の日程と、この2回に出ていただく方の予定を先に押さえます。</p>
+      </div>
+    </div>
+    <div class="pi">
+      <div class="n">3</div>
+      <div>
+        <h3>初回の3営業日前に、15分だけ接続テストをします</h3>
+        <p>画面共有・音声・録画の3点だけ、別枠で確認させてください。初回の120分を接続トラブルで潰さないためです。<b>ChatGPTのアカウントがまだの場合も、この15分で一緒に作ります。</b>当日はやり直しません。</p>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="band" id="g2">
+  <div class="wrap">
+  <p class="eyebrow">ご案内 02</p>
+  <h2 class="sec-h m">初回にご用意いただくもの。</h2>
+  <p class="sec-lead">すべて普段お使いのもので構いません。きれいに整えていただく必要はありません。むしろ、普段のままのものを拝見したいのです。</p>
+  <ul class="plain">
+    <li><b>いつも使っているパソコン</b>（ChatGPTにログインした状態で）</li>
+    <li><b>直近1か月で書いた社外向けの文書 1つ</b>　見積書・提案書・案内メールなど</li>
+    <li><b>直近の月次の数字が入った表 1つ</b>　売上・原価・勤怠など。Excelでも紙でも構いません</li>
+    <li><b>「これに時間を取られている」と感じる業務 3つ</b>　メモ書きで十分です</li>
+  </ul>
+  <div class="callout"><b>機密に触れるものは、社名・個人名を伏せていただいて構いません。</b>伏せ方も初回でお伝えします。ただ、1対1ですので他社の目はありません。実物をそのままお使いいただいたほうが、実演がそのまま実務になります。どこまで出すかは、初回に一緒に線を引きましょう。</div>
+  <div class="blue"><b>初回は、教える回ではなく「拝見する回」です。</b>まず20分ほど、普段どうChatGPTをお使いかを伺います（画面を見せていただけると、なお助かります）。うまくやろうとしなくて大丈夫です。むしろ、いつも通りのほうが役に立ちます。その上で、御社のどこにAIを当てるかを一緒に決めます。</div>
+  </div>
+</section>
+
+<section class="band alt" id="g3">
+  <div class="wrap">
+  <p class="eyebrow">ご案内 03</p>
+  <h2 class="sec-h m">毎回の120分は、こう進みます。</h2>
+  <p class="sec-lead">毎回、講師が短く説明とデモをしたあと、ご自身の画面で操作しながら進めます。題材は御社の実際の業務です。</p>
+  <div class="clock">
+    <div class="r"><span class="t">0〜15分</span><span><b>前回の宿題の結果を伺います</b>　作ったものを1回使ってみて、どうだったかをお聞きします。使えていなくても責めません。その場で使い方を確かめます</span></div>
+    <div class="r"><span class="t">15〜35分</span><span><b>今日のテーマと、講師のデモ</b>　必ず失敗例からお見せします。うまくいく例だけ見ても、実務では再現できないからです</span></div>
+    <div class="r"><span class="t">35〜90分</span><span><b>御社の実データで、ご自身で手を動かします</b>　講師が一手ずつ声でお伝えし、その場で御社の形に仕上げます。ここが講座の本体です</span></div>
+    <div class="r"><span class="t">90〜105分</span><span><b>業務への組み込みを決めます</b>　作ったものを「いつ・誰が・どの場面で」使うかを、その場で言葉にして書き留めます</span></div>
+    <div class="r"><span class="t">105〜115分</span><span><b>宿題を1つだけ決めます</b>　複数は出しません。いつ使うかを、その場で決めます</span></div>
+    <div class="r"><span class="t">115〜120分</span><span>予備・ご質問</span></div>
+  </div>
+  <div class="soft"><b>宿題は必ず1つだけ、15分で終わる大きさにします。</b>やれなかった回があっても大丈夫です。2回続いたら、それは宿題の出し方が悪いということなので、こちらで削り直します。遠慮なくおっしゃってください。</div>
+  <div class="callout"><b>回によって、実演の時間が長くなります。</b>第5回・第8回・第10回は65分、第11回は75分です。その分、前後の説明を短くします。<b>そして初回だけは進み方が違います</b>——教える回ではなく、いまの使い方を拝見して12回の設計を決める回なので、上の表とは別の進行になります。当日ご案内します。</div>
+  </div>
+</section>
+
+<section class="band" id="course">
+  <div class="wrap">
+  <p class="eyebrow">12回 01</p>
+  <h2 class="sec-h m">12回で、何を持ち帰るか。</h2>
+  <p class="sec-lead">前の回に作ったものが、次の回の材料になります。積み上げ式なので、順番に進みます。基礎編（1〜6回）だけでも、社内で回る形にはなります。</p>
+  <div class="tbl narrow">
+    <table>
+      <thead><tr><th>回</th><th>テーマ</th><th>この回で手元に残るもの</th></tr></thead>
+      <tbody>
+        <tr><td class="k">第1回</td><td>現状把握と地図づくり</td><td>業務棚卸しシート（AI化する業務 上位3つ）</td></tr>
+        <tr><td class="k">第2回</td><td>今のChatGPTの使い方を作り直す</td><td>頼み方の型と、保存した頼み方／毎回説明し直さなくて済む設定／毎朝のまとめ（自動）</td></tr>
+        <tr><td class="k">第3回</td><td>文書とコミュニケーションのAI化</td><td>指示文 10本／社員が使える文書テンプレート3種</td></tr>
+        <tr><td class="k">第4回</td><td>数字と判断のAI化</td><td>分析用の指示文／月次レポートの雛形</td></tr>
+        <tr><td class="k">第5回</td><td>自社専用AIをつくる</td><td>自社の資料を読んで答えるAI 1つ／AI利用ルール（A4一枚）</td></tr>
+        <tr><td class="k">第6回</td><td>社内へのお披露目と12か月計画　<b>【社員同席】</b></td><td>12か月のロードマップ／社内説明の完了</td></tr>
+        <tr class="sep"><td class="k">第7回</td><td>手作業のつなぎ目をなくす</td><td>自動で流れる業務フロー 1本</td></tr>
+        <tr><td class="k">第8回</td><td>社内の知識を検索できるようにする</td><td>社内資料を検索できるAI／足りない資料の一覧</td></tr>
+        <tr><td class="k">第9回</td><td>複数の工程をまとめて任せる</td><td>工程図と「人が確認する場所」を書いた設計書</td></tr>
+        <tr><td class="k">第10回</td><td>品質を測る・壊れたら気づく</td><td>正解セット10件／毎月20分のチェック手順</td></tr>
+        <tr><td class="k">第11回</td><td>組織に載せる</td><td>推進体制図／権限・費用の管理表／効果測定シート</td></tr>
+        <tr><td class="k">第12回</td><td>AIを前提に事業を組み直す　<b>【社員同席】</b></td><td>3年構想／書き直した12か月ロードマップ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="blue"><b>第6回と第12回は、社員の方に同席していただきます。</b>社長がご自身の言葉で「うちはAIをこう使う」と説明する回です。1対1のままだと、せっかく作ったものが社長の中に閉じてしまいます。ここで社内に開くために置いている回なので、日程の確保にご協力ください。人数より、実際に使うことになる方が来てくださることが大事です。</div>
+  </div>
+</section>
+
+<section class="band alt" id="prep">
+  <div class="wrap">
+  <p class="eyebrow">12回 02</p>
+  <h2 class="sec-h m">各回の前に、ご用意いただくもの。</h2>
+  <p class="sec-lead">各回の3日前に、この行の内容をメッセージでお送りします。前もって全部そろえていただく必要はありません。</p>
+  <p class="note-p">各回の中身は、下の<a href="#handouts">各回の資料</a>で前日に読めます。画面の手順も載っているので、終わったあとの復習にも使えます。スマホでもパソコンでも開けます。</p>
+  <div class="tbl narrow">
+    <table>
+      <thead><tr><th>回</th><th>お手元にご用意いただくもの</th></tr></thead>
+      <tbody>
+        <tr><td class="k">第2回</td><td>週に3回以上やっている文書業務を1つ決めておく／会社概要の文章</td></tr>
+        <tr><td class="k">第3回</td><td>社内で量の多い文書3種の実物／最初に渡す社員の方を1名決めておく</td></tr>
+        <tr><td class="k">第4回</td><td>直近12か月の月次数値（Excel等）／前月の会議資料</td></tr>
+        <tr><td class="k">第5回</td><td>専用AIに載せる自社資料 3〜5本（就業規則・価格表・FAQ など）</td></tr>
+        <tr><td class="k">第6回</td><td>発表資料（5枚以内・一緒に作ります）／社員の方の出席確保／<b>1週間前に30分の打ち合わせ（別枠）</b></td></tr>
+        <tr><td class="k">第7回</td><td>社内のメール・ファイル共有の管理担当がどなたかを確認しておく</td></tr>
+        <tr><td class="k">第8回</td><td>対象にする領域の資料一式／過去に社内で出た質問 10件</td></tr>
+        <tr><td class="k">第9回</td><td>3工程以上ある業務を1つ選んでおく</td></tr>
+        <tr><td class="k">第10回</td><td>社内で実際に出た質問・依頼 10件</td></tr>
+        <tr><td class="k">第11回</td><td>契約中のサービスの月額一覧／契約の名義がわかるもの</td></tr>
+        <tr><td class="k">第12回</td><td>今期の事業計画／社員の方の出席確保</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+</section>
+
+<section class="band" id="handouts">
+  <div class="wrap">
+  <p class="eyebrow">12回 03</p>
+  <h2 class="sec-h m">各回の資料は、ここから。</h2>
+  <p class="sec-lead">各回の中身を、読むだけで分かる形にしたページです。前日の予習にも、終わったあとの復習にも使えます。</p>
+  <div class="hgrid">
+    <a class="ho" href="handouts/01.html"><b>第1回</b><span>現状把握と地図づくり</span><i>どこにAIを当てるかを決める</i></a>
+    <a class="ho" href="handouts/02.html"><b>第2回</b><span>今のChatGPTの使い方を作り直す</span><i>毎回ゼロから打つのを、やめます</i></a>
+    <a class="ho" href="handouts/03.html"><b>第3回</b><span>文書とコミュニケーションのAI化</span><i>はじめて、社員に渡せるものを作ります</i></a>
+    <a class="ho" href="handouts/04.html"><b>第4回</b><span>数字と判断のAI化</span><i>文章の道具から、判断を助ける道具へ</i></a>
+    <a class="ho" href="handouts/05.html"><b>第5回</b><span>自社専用AIをつくる</span><i>社長の技を、会社の資産に変えます</i></a>
+    <a class="ho" href="handouts/06.html"><b>第6回</b><span>社内へのお披露目と12か月計画</span><i>社員のみなさんと一緒に見る回です</i></a>
+    <a class="ho" href="handouts/07.html"><b>第7回</b><span>手作業のつなぎ目をなくす</span><i>点で使う、から、流れで使うへ</i></a>
+    <a class="ho" href="handouts/08.html"><b>第8回</b><span>社内の知識を検索できるようにする</span><i>「あの資料どこ」を、社内から減らします</i></a>
+    <a class="ho" href="handouts/09.html"><b>第9回</b><span>複数の工程をまとめて任せる</span><i>人に仕事を任せるのと、同じ設計です</i></a>
+    <a class="ho" href="handouts/10.html"><b>第10回</b><span>品質を測る・壊れたら気づく</span><i>「なんとなく良くなった」を終わらせます</i></a>
+    <a class="ho" href="handouts/11.html"><b>第11回</b><span>組織に載せる</span><i>講師がいなくなっても、回る形に</i></a>
+    <a class="ho" href="handouts/12.html"><b>第12回</b><span>AIを前提に事業を組み直す</span><i>道具の話を終えて、事業の話に戻ります</i></a>
+  </div>
+  </div>
+</section>
+
+<section class="band alt" id="ai">
+  <div class="wrap">
+  <p class="eyebrow">AIを知る</p>
+  <h2 class="sec-h">AIを、<span class="grad">図で掴む。</span></h2>
+  <p class="sec-lead">仕組み、使い方の組み立て、最近の動向、バージョン管理、言語の仕様、AIと作る開発の作法。経営の判断に要る技術を、8枚の図で一通り見渡します。</p>
+  <nav class="toc" aria-label="AIを知る の目次">
+<a href="#c1"><b>01</b><span>全体像</span><i>AIは5つの層でできている</i></a>
       <a href="#c2"><b>02</b><span>動く仕組み</span><i>次の一語を当て続ける</i></a>
       <a href="#c3"><b>03</b><span>学習と推論</span><i>賢さは3段階で作られる</i></a>
       <a href="#c4"><b>04</b><span>使い方の組み立て</span><i>資料・道具・任せ方</i></a>
       <a href="#c5"><b>05</b><span>最近の動向</span><i>2026年に何が変わったか</i></a>
-      <a href="#c6"><b>06</b><span>版の管理</span><i>版は3か所で動いている</i></a>
-      <a href="#c7"><b>07</b><span>言語の仕様</span><i>決める所と動く所</i></a>
+      <a href="#c6"><b>06</b><span>バージョン管理</span><i>バージョンは3か所で変わる</i></a>
+      <a href="#c7"><b>07</b><span>言語の仕様</span><i>仕様と実行環境</i></a>
       <a href="#c8"><b>08</b><span>AI駆動開発</span><i>書き方と管理の作法</i></a>
-      <a href="#c9"><b>09</b><span>用語の地図</span><i>層ごとに整理した34語</i></a>
-    </nav>
+  </nav>
   </div>
-</header>
+</section>
 
-<!-- 01 -->
-<section class="band alt" id="c1">
+<section class="band" id="c1">
   <div class="wrap">
     <p class="eyebrow">01　全体像</p>
     <h2 class="sec-h rv">AIは、5つの層で<br>できている。</h2>
@@ -296,7 +539,7 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
         <div class="layer mine" role="listitem"><div class="n">5</div><div><h4>業務と人</h4><p>何を任せ、何を人が決めるか。判断と責任はここに残ります。</p><div class="chips"><span class="chip">業務手順</span><span class="chip">承認</span><span class="chip">社内ルール</span></div></div></div>
         <div class="layer mine" role="listitem"><div class="n">4</div><div><h4>アプリ</h4><p>画面、料金プラン、管理機能。社員が毎日触るのはここです。</p><div class="chips"><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Copilot</span></div></div></div>
         <div class="layer mine" role="listitem"><div class="n">3</div><div><h4>組み立て</h4><p>指示の書き方、社内資料の検索、外部の道具への接続、工程の任せ方。自社の工夫が最も効く層です。</p><div class="chips"><span class="chip">プロンプト</span><span class="chip">RAG（資料検索）</span><span class="chip">MCP（接続）</span><span class="chip">エージェント</span></div></div></div>
-        <div class="layer" role="listitem"><div class="n">2</div><div><h4>モデル</h4><p>大規模言語モデル（LLM）。AIの頭脳にあたり、数か月ごとに新しい版へ入れ替わります。</p><div class="chips"><span class="chip">GPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Grok</span></div></div></div>
+        <div class="layer" role="listitem"><div class="n">2</div><div><h4>モデル</h4><p>大規模言語モデル（LLM）。AIの頭脳にあたり、数か月ごとに新しいバージョンへ入れ替わります。</p><div class="chips"><span class="chip">GPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Grok</span></div></div></div>
         <div class="layer" role="listitem"><div class="n">1</div><div><h4>計算の基盤</h4><p>GPU、データセンター、電力。料金と速さの上限を決めます。</p><div class="chips"><span class="chip">GPU</span><span class="chip">クラウド</span></div></div></div>
       </div>
       <div class="legend"><span><i></i>自社が手を入れられる層</span></div>
@@ -305,8 +548,7 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
   </div>
 </section>
 
-<!-- 02 -->
-<section class="band" id="c2">
+<section class="band alt" id="c2">
   <div class="wrap">
     <p class="eyebrow">02　動く仕組み</p>
     <h2 class="sec-h rv">AIは、次の一語を<br>当て続けている。</h2>
@@ -371,8 +613,7 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
   </div>
 </section>
 
-<!-- 03 -->
-<section class="band alt" id="c3">
+<section class="band" id="c3">
   <div class="wrap">
     <p class="eyebrow">03　学習と推論</p>
     <h2 class="sec-h rv">賢さは、<br>3つの段階で作られる。</h2>
@@ -389,14 +630,13 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
       <div class="ticks"><span>過去</span><span>知識の締切日</span><span>公開日 → 今日</span></div>
     </div>
     <div class="grid g2 rv" style="margin-top:1.6rem">
-      <div class="card"><h4>だから、新しいことは知らない</h4><p>締切日のあとに出た製品、法改正、言語の新しい版は、そのままでは知りません。ウェブ検索や社内資料を渡して補います。</p></div>
+      <div class="card"><h4>だから、新しいことは知らない</h4><p>締切日のあとに出た製品、法改正、言語の新しいバージョンは、そのままでは知りません。ウェブ検索や社内資料を渡して補います。</p></div>
       <div class="card"><h4>「学習に使われる」とは別の話</h4><p>使っているときに入力した内容が、次のモデルの学習に使われるかどうかは、<b>契約プランと設定で決まります</b>。第1回で一緒に確認します。</p></div>
     </div>
   </div>
 </section>
 
-<!-- 04 -->
-<section class="band" id="c4">
+<section class="band alt" id="c4">
   <div class="wrap">
     <p class="eyebrow">04　使い方の組み立て</p>
     <h2 class="sec-h rv">成果は、AIに渡す<br>「箱の中身」で決まる。</h2>
@@ -489,8 +729,7 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
   </div>
 </section>
 
-<!-- 05 -->
-<section class="band alt" id="c5">
+<section class="band" id="c5">
   <div class="wrap">
     <p class="eyebrow">05　最近の動向（2026年12月20日時点）</p>
     <h2 class="sec-h rv">2026年、<br>何が変わったか。</h2>
@@ -499,15 +738,15 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
       <div class="card"><span class="tag">流れ 1</span><h4>モデルの入れ替わりが、さらに速くなった</h4><p>9月に Anthropic が Claude Opus 5.5、10〜12月に OpenAI が GPT-6.1・6.2・6.3 系、11月に Google が Gemini 4 系を出しました。<b>手順書にモデル名を書き込みすぎない</b>のが実務の答えです。</p></div>
       <div class="card"><span class="tag p">流れ 2</span><h4>「答える」から「任せる」へ</h4><p>新しいモデルの発表は、長時間の自律作業、ほかのAIへの仕事の割り振り、エージェント的な作業の流れを前面に出しています。<b>任せる範囲と止める条件を決める力</b>が、使う側の差になります。</p></div>
       <div class="card"><span class="tag g">流れ 3</span><h4>つなぎ方が、共通規格になった</h4><p>MCP は 2025年12月に Agentic AI Foundation（Linux Foundation 傘下）へ移り、2026年7月の大きな更新で、企業での運用（負荷分散しやすい作り、社内の認証基盤での一括管理、廃止まで最低12か月の猶予）に対応しました。</p></div>
-      <div class="card"><span class="tag o">流れ 4</span><h4>「速い・安い」と「深く考える」の使い分け</h4><p>各社とも、深く考える上位版と、速さ重視の版を並べて出しています。Opus 5.5 は前の版より約2割安くなりました。<b>全部を最上位で回さず、仕事ごとに段を選ぶ</b>のが費用の効く使い方です。</p></div>
+      <div class="card"><span class="tag o">流れ 4</span><h4>「速い・安い」と「深く考える」の使い分け</h4><p>各社とも、深く考える上位モデルと、速さ重視のモデルを並べて出しています。Opus 5.5 は前のモデルより約2割安くなりました。<b>全部を最上位で回さず、仕事ごとに段を選ぶ</b>のが費用の効く使い方です。</p></div>
     </div>
 
     <h3 class="h3 rv">2026年後半の年表</h3>
     <ol class="tl rv">
-      <li><span class="d">6月30日</span><span class="t"><b>JavaScript の新版 ECMAScript 2026 が承認</b><span>Ecma International の総会で第17版として承認。新しい構文は無く、標準の道具が増えた。</span></span></li>
+      <li><span class="d">6月30日</span><span class="t"><b>JavaScript の新バージョン ECMAScript 2026 が承認</b><span>Ecma International の総会で第17版として承認。新しい構文は無く、標準の道具が増えた。</span></span></li>
       <li><span class="d">7月8日</span><span class="t"><b>TypeScript 7.0 公開</b><span>変換の道具（コンパイラ）を Go で作り直し、通常の作り直しが8〜12倍速く。</span></span></li>
       <li class="ai"><span class="d">7月28日</span><span class="t"><b>MCP の大型更新</b><span>状態を持たない作りへ。企業向けの認可、MCP Apps（道具側の画面）、長い処理を後から受け取る Tasks が正式に。</span></span></li>
-      <li><span class="d">9月15日</span><span class="t"><b>Java 27 公開</b><span>半年ごとの定期版。</span></span></li>
+      <li><span class="d">9月15日</span><span class="t"><b>Java 27 公開</b><span>半年ごとの定期リリース。</span></span></li>
       <li class="ai"><span class="d">9月22日</span><span class="t"><b>Anthropic「Claude Opus 5.5」</b><span>API 単価は100万トークンあたり入力4ドル・出力20ドル。長時間の自律作業を強調。</span></span></li>
       <li><span class="d">10月9日</span><span class="t"><b>Python 3.15 公開</b><span>必要になるまで読み込まない import、文字コード UTF-8 が既定に、実行の高速化（JIT）の改善。</span></span></li>
       <li class="ai"><span class="d">10月26日</span><span class="t"><b>OpenAI「GPT-6.1 Terra」</b><span>ChatGPT の業務向け（Work）と Codex で提供。</span></span></li>
@@ -519,24 +758,23 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
   </div>
 </section>
 
-<!-- 06 -->
-<section class="band" id="c6">
+<section class="band alt" id="c6">
   <div class="wrap">
-    <p class="eyebrow">06　版の管理</p>
-    <h2 class="sec-h rv">版は、3か所で<br>動いている。</h2>
+    <p class="eyebrow">06　バージョン管理</p>
+    <h2 class="sec-h rv">バージョンは、<br>3か所で変わる。</h2>
     <p class="sec-lead rv">AIを業務に載せると、変わるものが3つに増えます。自社が作ったもの、提供元のモデル、そして言語や道具。どれが変わったのかを切り分けられると、「昨日まで動いていたのに」に落ち着いて対処できます。</p>
     <div class="figure three rv">
-      <div class="card"><span class="tag">自社が変える</span><h4>① 自社の成果物</h4><p>プロンプト、専用AIの指示書、Apps Script、設定ファイル。<b>Git で版を残し</b>、いつでも前の版に戻せるようにします。</p></div>
-      <div class="card"><span class="tag p">提供元が変える</span><h4>② モデル</h4><p>名前や日付つきの版で入れ替わり、古い版はやがて廃止されます。<b>入れ替わったら採点表で確かめ直す</b>（第10回）のが基本です。</p></div>
-      <div class="card"><span class="tag o">世界が変える</span><h4>③ 言語と道具</h4><p>Python 3.15、TypeScript 7.0 のように半年〜1年ごとに版が上がります。<b>AIに頼むときは版を書き添えます</b>。</p></div>
+      <div class="card"><span class="tag">自社が変える</span><h4>① 自社の成果物</h4><p>プロンプト、専用AIの指示書、Apps Script、設定ファイル。<b>Git でバージョンを残し</b>、いつでも前のバージョンに戻せるようにします。</p></div>
+      <div class="card"><span class="tag p">提供元が変える</span><h4>② モデル</h4><p>名前や日付つきのバージョンで入れ替わり、古いバージョンはやがて廃止されます。<b>入れ替わったら採点表で確かめ直す</b>（第10回）のが基本です。</p></div>
+      <div class="card"><span class="tag o">世界が変える</span><h4>③ 言語と道具</h4><p>Python 3.15、TypeScript 7.0 のように半年〜1年ごとにバージョンが上がります。<b>AIに頼むときはバージョンを書き添えます</b>。</p></div>
     </div>
 
-    <h3 class="h3 rv">Git の版の流れ（①）</h3>
+    <h3 class="h3 rv">Git でのバージョン管理の流れ（①）</h3>
     <div class="svgbox scroll rv">
-      <svg viewBox="0 0 720 210" role="img" aria-label="本番の線の上に版1と版2の点があり、版2から写しの線が分かれて2回直したあと、本番に取り込まれて版3になる図">
+      <svg viewBox="0 0 720 210" role="img" aria-label="main の線の上にバージョン1と2があり、2からブランチが分かれて2回修正したあと、main にマージされてバージョン3になる図">
         <g font-size="13">
           <text x="18" y="70" font-weight="700" class="s-ink">本番（main）</text>
-          <text x="18" y="160" font-weight="700" class="s-purple">写し（branch）</text>
+          <text x="18" y="160" font-weight="700" class="s-purple">ブランチ（branch）</text>
         </g>
         <line x1="130" y1="65" x2="700" y2="65" stroke="var(--ink)" stroke-width="3"/>
         <path d="M300 65 C340 65 340 155 380 155 L520 155 C560 155 560 65 600 65" fill="none" stroke="var(--purple)" stroke-width="3"/>
@@ -548,59 +786,58 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
           <circle cx="600" cy="65" r="13" fill="var(--blue)"/>
         </g>
         <g font-size="12" text-anchor="middle" class="s-ink2">
-          <text x="160" y="40">版1：最初に動いた</text>
-          <text x="300" y="40">版2：項目を追加</text>
-          <text x="420" y="190">直し1</text>
-          <text x="500" y="190">直し2</text>
-          <text x="600" y="40" font-weight="700" fill="var(--blue)">版3：取り込み（merge）</text>
-          <text x="460" y="128">差分を見て、試して、人が決める</text>
+          <text x="160" y="40">v1：最初に動いた</text>
+          <text x="300" y="40">v2：項目を追加</text>
+          <text x="420" y="190">修正1</text>
+          <text x="500" y="190">修正2</text>
+          <text x="600" y="40" font-weight="700" fill="var(--blue)">v3：マージ（merge）</text>
+          <text x="460" y="128">差分を見て、テストして、人が判断する</text>
         </g>
         <g font-size="11" text-anchor="middle">
-          <rect x="620" y="80" width="84" height="24" rx="12" fill="var(--blue-soft)"/><text x="662" y="96" fill="var(--blue-ink)">名札 v1.1</text>
+          <rect x="620" y="80" width="84" height="24" rx="12" fill="var(--blue-soft)"/><text x="662" y="96" fill="var(--blue-ink)">タグ v1.1</text>
         </g>
       </svg>
     </div>
     <div class="steps5 rv" style="margin-top:1.2rem">
-      <div><b>名前を付ける</b><span>今動いている版に名札（タグ）</span></div>
-      <div><b>写しで直す</b><span>本番には触らず、写し（ブランチ）で</span></div>
+      <div><b>タグを付ける</b><span>今動いているバージョンに印を付ける</span></div>
+      <div><b>ブランチで直す</b><span>本番（main）には触らない</span></div>
       <div><b>差分を見る</b><span>変わった行だけを確かめる</span></div>
-      <div><b>確かめる</b><span>自動点検と、実際に動かしての確認</span></div>
-      <div><b>人が取り込む</b><span>取り込むか戻すかは人が決める</span></div>
+      <div><b>テストする</b><span>自動チェックと、実際に動かしての確認</span></div>
+      <div><b>人がマージする</b><span>マージするか戻すかは人が判断</span></div>
     </div>
 
-    <h3 class="h3 rv">版番号の読み方（③）</h3>
+    <h3 class="h3 rv">バージョン番号の読み方（③）</h3>
     <div class="card rv" style="padding:2rem 1.2rem">
       <div class="semver">
-        <div class="p"><b>2</b><span>大きな版</span><em>上がると、前の書き方が動かなくなることがある</em></div>
+        <div class="p"><b>2</b><span>メジャー</span><em>上がると、前の書き方が動かなくなることがある</em></div>
         <span class="dot">.</span>
-        <div class="p"><b>4</b><span>小さな版</span><em>機能が増える。前の書き方はそのまま動く</em></div>
+        <div class="p"><b>4</b><span>マイナー</span><em>機能が増える。前の書き方はそのまま動く</em></div>
         <span class="dot">.</span>
-        <div class="p"><b>1</b><span>修正</span><em>不具合や弱点の手当てだけ</em></div>
+        <div class="p"><b>1</b><span>パッチ</span><em>不具合や弱点の手当てだけ</em></div>
       </div>
-      <p class="small" style="text-align:center;margin-top:1.4rem">多くの道具が使う「意味のある版番号」（セマンティック バージョニング）の考え方です。<b>大きな版が上がるときだけ、身構えれば足ります。</b></p>
+      <p class="small" style="text-align:center;margin-top:1.4rem">多くのツールが使う「セマンティック バージョニング」の考え方です。<b>メジャーバージョンが上がるときだけ、身構えれば足ります。</b></p>
     </div>
 
-    <h3 class="h3 rv">Git 自体も、次の大きな版を準備中</h3>
+    <h3 class="h3 rv">Git 自体も、次のメジャーバージョンを準備中</h3>
     <div class="grid g3 rv">
       <div class="card"><h4>最初の枝の名前が main に</h4><p>新しく作る保管場所の既定の枝名が <code>master</code> から <code>main</code> へ。</p></div>
-      <div class="card"><h4>版の目印が SHA-256 に</h4><p>各版を見分ける目印（ハッシュ）が、より安全な方式に切り替わる予定です。</p></div>
+      <div class="card"><h4>コミットIDの方式が SHA-256 に</h4><p>各コミットを見分けるID（ハッシュ）が、より安全な方式に切り替わる予定です。</p></div>
       <div class="card"><h4>公開時期は未定</h4><p>Git 3.0 として予告されていますが、2026年12月時点で公開日は決まっていません。</p></div>
     </div>
   </div>
 </section>
 
-<!-- 07 -->
-<section class="band alt" id="c7">
+<section class="band" id="c7">
   <div class="wrap">
     <p class="eyebrow">07　言語の仕様</p>
-    <h2 class="sec-h rv">言語には、決める所と<br>動く所がある。</h2>
-    <p class="sec-lead rv">プログラミング言語は「書き方の決まりごと（仕様）」と「それを実際に動かす道具（処理系）」に分かれています。AIが書いたものがどこで、どの版で動くのかを押さえれば、頼み方も直し方も具体的になります。</p>
+    <h2 class="sec-h rv">言語には、仕様と<br>実行環境がある。</h2>
+    <p class="sec-lead rv">プログラミング言語は「仕様（書き方の決まり）」と「実行環境（実際に動かすソフト）」に分かれています。AIが書いたものがどこで、どのバージョンで動くのかを押さえれば、頼み方も直し方も具体的になります。</p>
     <div class="figure chain rv">
       <div class="c c1"><small>仕様</small><b>決まりごと</b><span>例：ECMA-262（JavaScript の仕様書）</span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="c c2"><small>処理系</small><b>動かす道具</b><span>例：V8（Chrome・Node.js・Apps Script の中身）</span></div>
+      <div class="c c2"><small>実行環境</small><b>ランタイム</b><span>例：V8（Chrome・Node.js・Apps Script の中身）</span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="c c3"><small>動く場所</small><b>実行環境</b><span>例：ブラウザ、サーバ、Google の表計算</span></div>
+      <div class="c c3"><small>動く場所</small><b>プラットフォーム</b><span>例：ブラウザ、サーバ、Google の表計算</span></div>
     </div>
 
     <h3 class="h3 rv">どの言語が、どこで動くか</h3>
@@ -612,15 +849,15 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
       <div class="place"><div class="ico" aria-hidden="true">📝</div><h4>設定と記録</h4><div class="chips"><span class="chip">JSON</span><span class="chip">YAML</span><span class="chip">Markdown</span></div><p>動かすための言語ではなく、設定や文書を書く形式。AIとのやり取りでも頻繁に使います。</p></div>
     </div>
 
-    <h3 class="h3 rv">主な言語の「決める所」と最新の版（2026年12月時点）</h3>
+    <h3 class="h3 rv">主な言語の策定元と最新バージョン（2026年12月時点）</h3>
     <div class="tbl rv">
       <table>
-        <thead><tr><th>言語</th><th>仕様を決める所</th><th>最新の版</th><th>2026年の要点</th><th>講座での出番</th></tr></thead>
+        <thead><tr><th>言語</th><th>仕様の策定元</th><th>最新バージョン</th><th>2026年の要点</th><th>講座での出番</th></tr></thead>
         <tbody>
-          <tr><td>Python</td><td>Python Software Foundation（PEP という提案書で決める）</td><td><span class="v">3.15</span><br>2026年10月9日（以後 3.15.3 まで修正版）</td><td>必要時に読み込む import、frozendict、UTF-8 が既定に、JIT の改善</td><td>データの整理、AIを呼ぶ処理</td></tr>
+          <tr><td>Python</td><td>Python Software Foundation（PEP という提案書で決める）</td><td><span class="v">3.15</span><br>2026年10月9日（以後 3.15.3 までパッチリリース）</td><td>必要時に読み込む import、frozendict、UTF-8 が既定に、JIT の改善</td><td>データの整理、AIを呼ぶ処理</td></tr>
           <tr><td>JavaScript</td><td>Ecma International の TC39（仕様書 ECMA-262）</td><td><span class="v">ECMAScript 2026</span><br>2026年6月30日承認</td><td>構文は増えず、標準の道具が追加（Math.sumPrecise、Array.fromAsync、Error.isError、Uint8Array の base64 変換 など）</td><td>ブラウザ、Apps Script</td></tr>
-          <tr><td>TypeScript</td><td>Microsoft（公開の場で開発）</td><td><span class="v">7.0</span><br>2026年7月8日</td><td>コンパイラを Go で作り直して8〜12倍速く。型の厳しい点検（strict）が既定に</td><td>大きめの仕組み、Office Scripts</td></tr>
-          <tr><td>Java</td><td>OpenJDK（JEP という提案書で決める）</td><td><span class="v">Java 27</span><br>2026年9月15日</td><td>半年ごとの定期版</td><td>既存の基幹システム</td></tr>
+          <tr><td>TypeScript</td><td>Microsoft（公開の場で開発）</td><td><span class="v">7.0</span><br>2026年7月8日</td><td>コンパイラを Go で作り直して8〜12倍速く。厳密な型チェック（strict）が既定に</td><td>大きめの仕組み、Office Scripts</td></tr>
+          <tr><td>Java</td><td>OpenJDK（JEP という提案書で決める）</td><td><span class="v">Java 27</span><br>2026年9月15日</td><td>半年ごとの定期リリース</td><td>既存の基幹システム</td></tr>
           <tr><td>SQL</td><td>ISO/IEC 9075</td><td><span class="v">SQL:2023</span></td><td>製品ごとの方言が大きい。AIには使っている製品名を伝える</td><td>売上や顧客データの集計</td></tr>
           <tr><td>Apps Script</td><td>Google</td><td><span class="v">V8 ランタイム</span></td><td>中身は JavaScript。Google の各サービスを動かす道具が付く</td><td>第7回</td></tr>
         </tbody>
@@ -629,14 +866,15 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
 
     <h3 class="h3 rv">AIに書かせるときの、ひとこと</h3>
     <div class="grid g2 rv">
-      <div class="card"><span class="tag o">よくある失敗</span><h4>「スクリプトを書いて」</h4><p>どこで動くのか、どの版か分からないため、AIは自分が詳しい古い書き方で書きがちです。知識の締切日（03）より新しい版の機能は知らないこともあります。</p></div>
-      <div class="card"><span class="tag g">伝わる頼み方</span><h4>「Googleスプレッドシートの Apps Script（V8）で」</h4><p><b>動く場所・言語・版</b>の3つを最初に書きます。新しい版の機能を使わせたいときは、公式の説明ページを一緒に渡します。</p></div>
+      <div class="card"><span class="tag o">よくある失敗</span><h4>「スクリプトを書いて」</h4><p>どこで動くのか、どのバージョンか分からないため、AIは自分が詳しい古い書き方で書きがちです。知識の締切日（03）より新しいバージョンの機能は知らないこともあります。</p></div>
+      <div class="card"><span class="tag g">伝わる頼み方</span><h4>「Googleスプレッドシートの Apps Script（V8）で」</h4><p><b>動く場所・言語・バージョン</b>の3つを最初に書きます。新しいバージョンの機能を使わせたいときは、公式の説明ページを一緒に渡します。</p></div>
     </div>
   </div>
 </section>
 
 <!-- 08 AI駆動開発 -->
-<section class="band" id="c8">
+
+<section class="band alt" id="c8">
   <div class="wrap">
     <p class="eyebrow">08　AI駆動開発</p>
     <h2 class="sec-h rv">AIと書くなら、<br>小さく、はっきり、記録して。</h2>
@@ -647,11 +885,11 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
       <div class="f"><b style="color:var(--orange)">人</b><b>目的と完了条件を書く</b><span>何ができたら終わりか。触ってよい範囲</span></div>
       <div class="f"><b style="color:var(--blue)">AI</b><b>計画を出す</b><span>どのファイルをどう変えるか</span></div>
       <div class="f"><b style="color:var(--orange)">人</b><b>計画を承認</b><span>ずれていたらここで直す</span></div>
-      <div class="f"><b style="color:var(--blue)">AI</b><b>小さく書いて試す</b><span>写し（ブランチ）の上で</span></div>
-      <div class="f"><b style="color:var(--green)">機械</b><b>自動点検</b><span>テスト・型・書式・個人情報</span></div>
-      <div class="f"><b style="color:var(--orange)">人</b><b>差分を読んで取り込む</b><span>最後に決めるのは人</span></div>
+      <div class="f"><b style="color:var(--blue)">AI</b><b>小さく書いて試す</b><span>ブランチの上で</span></div>
+      <div class="f"><b style="color:var(--green)">機械</b><b>自動チェック</b><span>テスト・型・書式・個人情報</span></div>
+      <div class="f"><b style="color:var(--orange)">人</b><b>差分を読んでマージ</b><span>最後に決めるのは人</span></div>
     </div>
-    <p class="note rv">人が決めるのは「何を」と「取り込むか」。AIは「どう書くか」。機械は「決まった確認」。この線を引いておくと、任せる量を増やしても品質が崩れません。</p>
+    <p class="note rv">人が決めるのは「何を」と「マージするか」。AIは「どう書くか」。機械は「決まった確認」。この線を引いておくと、任せる量を増やしても品質が崩れません。</p>
 
     <h3 class="h3 rv">AIに向いた書き方、7つの原則</h3>
     <div class="grid g3 rv">
@@ -660,7 +898,7 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
       <div class="card"><span class="tag">原則 3</span><h4>型を書く</h4><p>TypeScript の型や Python の型ヒントで「ここには日付が入る」と書いておくと、AIの書き間違いを機械が先に捕まえます。</p></div>
       <div class="card"><span class="tag g">原則 4</span><h4>テストで完了を決める</h4><p>「この入力ならこの結果」をテストとして先に書きます。完了条件が機械で確かめられるので、AIに「テストが通るまで直して」と任せられます。</p></div>
       <div class="card"><span class="tag o">原則 5</span><h4>秘密はコードに書かない</h4><p>APIキーやパスワードは環境変数やシークレットに置き、コードとAIへの貼り付けから外します。<code>.env</code> は Git の除外対象に入れます。</p></div>
-      <div class="card"><span class="tag">原則 6</span><h4>書式は機械に揃えさせる</h4><p>整形の道具（フォーマッタ）と点検の道具（リンター）を決めて自動でかけます。見た目の差分が消え、中身の変更だけが読めます。</p></div>
+      <div class="card"><span class="tag">原則 6</span><h4>書式は機械に揃えさせる</h4><p>フォーマッタ（整形）とリンター（書き方のチェック）を決めて自動でかけます。見た目の差分が消え、中身の変更だけが読めます。</p></div>
       <div class="card"><span class="tag p">原則 7</span><h4>ありふれた道具を選ぶ</h4><p>広く使われている標準機能やライブラリを選びます。AIが学習でよく知っているので正確です。新しすぎる道具は、知識の締切日（03）より後で知らないことがあります。</p></div>
     </div>
 
@@ -671,9 +909,9 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
         <tbody>
           <tr><td>ファイル</td><td>1本に2,000行、何でも入っている</td><td>役割ごとに分け、1本は数百行まで</td></tr>
           <tr><td>設定値</td><td>税率や締め日がコードの途中に直書き</td><td>設定ファイルにまとめ、名前を付ける</td></tr>
-          <tr><td>変更の単位</td><td>「ついでに」の修正が混ざった大きな変更</td><td>1つの頼みごと＝1つのブランチ＝1つの取り込み</td></tr>
+          <tr><td>変更の単位</td><td>「ついでに」の修正が混ざった大きな変更</td><td>1つの依頼＝1つのブランチ＝1つのプルリクエスト</td></tr>
           <tr><td>説明</td><td>口頭で伝えて、どこにも残っていない</td><td>リポジトリの説明書（AGENTS.md など）に書く</td></tr>
-          <tr><td>確認</td><td>「動いたっぽい」で取り込む</td><td>テストと自動点検が緑になってから取り込む</td></tr>
+          <tr><td>確認</td><td>「動いたっぽい」でマージする</td><td>テストと自動チェックが通ってからマージする</td></tr>
         </tbody>
       </table>
     </div>
@@ -681,7 +919,7 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
     <h3 class="h3 rv">管理の仕方：AIへの説明書をリポジトリに置く</h3>
     <div class="grid g2 rv" style="align-items:start">
       <div class="svgbox">
-        <svg viewBox="0 0 400 300" role="img" aria-label="リポジトリのファイル構成の図。AGENTS.md、README.md、src、tests、自動点検の設定、除外設定が並び、それぞれに役割の説明が付いている">
+        <svg viewBox="0 0 400 300" role="img" aria-label="リポジトリのファイル構成の図。AGENTS.md、README.md、src、tests、CI の設定、除外設定が並び、それぞれに役割の説明が付いている">
           <rect width="400" height="300" rx="14" class="s-card"/>
           <g font-family="ui-monospace,Menlo,monospace" font-size="14">
             <text x="24" y="40" class="s-ink" font-weight="700">my-tool/</text>
@@ -694,18 +932,18 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
           </g>
           <g stroke="var(--line)"><line x1="30" y1="50" x2="30" y2="254"/></g>
           <g font-size="12" class="s-ink2">
-            <text x="210" y="78" class="s-blue">AIへの説明書（作法・点検）</text>
+            <text x="210" y="78" class="s-blue">AIへの説明書（ルール・チェック方法）</text>
             <text x="210" y="114">人への説明書</text>
             <text x="210" y="150">本体（役割ごとに分ける）</text>
             <text x="210" y="186">完了条件（テスト）</text>
-            <text x="210" y="222">自動点検の門（CI）</text>
+            <text x="210" y="222">CI（自動チェック）</text>
             <text x="210" y="258">.env など秘密を外す</text>
           </g>
         </svg>
       </div>
       <div>
         <p style="font-size:1rem;line-height:1.95"><b>AGENTS.md</b> は、AIのコーディング担当に向けた説明書を置くための共通の決まりです。2025年12月、MCP と並んで Agentic AI Foundation の最初の事業になりました。Claude Code では <code>CLAUDE.md</code> が同じ役割を持ちます。</p>
-        <p class="small" style="margin-top:1rem">毎回口頭で伝えていた前提（作り方、点検のコマンド、触ってはいけない所）をここに書いておけば、どのAIに頼んでも同じ作法で動きます。</p>
+        <p class="small" style="margin-top:1rem">毎回口頭で伝えていた前提（作り方、チェックのコマンド、触ってはいけない所）をここに書いておけば、どのAIに頼んでも同じ作法で動きます。</p>
       </div>
     </div>
     <div class="rv" style="margin-top:1.2rem">
@@ -713,9 +951,9 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
 <b>## このリポジトリ</b>
 請求書の締め日を計算して、Googleスプレッドシートに書き込む道具。
 
-<b>## 作り方と点検</b>
+<b>## ビルドとテスト</b>
 - 言語：TypeScript 7.0、実行は Node.js
-- 点検：npm test と npm run lint が通ってから取り込む
+- テスト：npm test と npm run lint が通ってからマージする
 
 <b>## 守ること</b>
 - APIキーは .env に置く。コードと会話に貼らない
@@ -725,13 +963,13 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
 
     <h3 class="h3 rv">管理の5つの決まり</h3>
     <div class="steps5 rv">
-      <div><b>説明書を置く</b><span>AGENTS.md に前提・点検・禁止事項</span></div>
-      <div><b>1件1ブランチ</b><span>頼みごとごとに写しを分ける（06）</span></div>
-      <div><b>点検を門にする</b><span>テスト・型・書式・個人情報が緑で通過</span></div>
+      <div><b>説明書を置く</b><span>AGENTS.md に前提・チェック方法・禁止事項</span></div>
+      <div><b>1依頼1ブランチ</b><span>依頼ごとにブランチを分ける（06）</span></div>
+      <div><b>CIを必須にする</b><span>テスト・型・書式・個人情報が緑で通過</span></div>
       <div><b>権限は最小に</b><span>本番・削除・課金は人が承認</span></div>
       <div><b>「なぜ」を残す</b><span>記録（コミット）に理由を書かせる</span></div>
     </div>
-    <p class="note rv">この講座サイトも同じ形で運用しています。AIに直させた変更は、個人情報・リンク切れ・表示崩れの自動点検を通ってから取り込んでいます。</p>
+    <p class="note rv">この講座サイトも同じ形で運用しています。AIに直させた変更は、個人情報・リンク切れ・表示崩れの自動チェックを通ってからマージしています。</p>
 
     <h3 class="h3 rv">頼むときの型</h3>
     <div class="grid g2 rv">
@@ -741,7 +979,31 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
   </div>
 </section>
 
-<!-- 09 -->
+<section class="band" id="terms">
+  <div class="wrap">
+  <p class="eyebrow">用語 01</p>
+  <h2 class="sec-h m">この講座で使う言葉。</h2>
+  <p class="sec-lead">講座中に説明する時間がもったいないので、先にお渡ししておきます。覚える必要はありません。出てきたときに戻ってきてください。AIの仕組みに関わる言葉は、この下の「用語の地図」に層ごとにまとめています。</p>
+  <div class="terms">
+    <div class="t"><dt>プロンプト</dt><dd>AIへの指示文。長さより、前提と条件が入っているかが効きます</dd></div>
+    <div class="t"><dt>カスタム指示</dt><dd>全部の会話に自動で効く前提設定。会社の自己紹介を毎回書かずに済みます</dd></div>
+    <div class="t"><dt>プロジェクト</dt><dd>会話と資料をまとめておく箱。業務ごとに分けて使います</dd></div>
+    <div class="t"><dt>専用AI</dt><dd>自社の資料と指示をあらかじめ仕込んだAI。本講座では<b>プロジェクトの形で作ります</b>。無料プランでも作れて、社員の方と共有もできます（無料は5人、Go・Plusは10人、Proは100人まで）</dd></div>
+    <div class="t"><dt>ハルシネーション</dt><dd>AIがもっともらしい嘘を言うこと。<b>無くなりません。</b>前提として仕組みを作ります</dd></div>
+    <div class="t"><dt>コンテキスト</dt><dd>AIが一度に読める情報量。長くなるほど前の話を取りこぼします</dd></div>
+    <div class="t"><dt>モデル</dt><dd>AIの本体。定期的に入れ替わり、入れ替わると出力の傾向も変わります</dd></div>
+    <div class="t"><dt>トークン</dt><dd>AIが文章を数える単位。日本語はおおむね1文字1〜2トークンです。料金や「一度に読める量」の基準になります</dd></div>
+    <div class="t"><dt>API</dt><dd>自社のシステムからAIを呼び出す仕組み。<b>社長が触る必要はありません</b></dd></div>
+    <div class="t"><dt>ナレッジ検索</dt><dd>自社資料を検索させてから答えさせるやり方。第8回で扱います</dd></div>
+    <div class="t"><dt>エージェント</dt><dd>複数の工程を続けて実行させる使い方。第9回で扱います</dd></div>
+    <div class="t"><dt>MCP</dt><dd>自社のシステムとAIをつなぐための共通の作法。今は名前を知っていれば十分です</dd></div>
+    <div class="t"><dt>学習に使われる</dt><dd>入力内容がAIの改善に使われるかどうか。<b>契約プランと設定で決まります。</b>第1回で一緒に確認します</dd></div>
+    <div class="t"><dt>ファインチューニング</dt><dd>AI自体を自社向けに作り替えること。<b>中小企業では原則不要です。</b>本講座では扱いません</dd></div>
+    <div class="t"><dt>評価（eval）</dt><dd>AIの答えを採点して品質を測ること。第10回で扱います</dd></div>
+  </div>
+  </div>
+</section>
+
 <section class="band alt" id="c9">
   <div class="wrap">
     <p class="eyebrow">09　用語の地図</p>
@@ -772,33 +1034,120 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
         <dt>ガードレール</dt><dd>任せる範囲・予算・止める条件の決まり</dd>
         <dt>評価（eval）</dt><dd>答えを採点して品質を測ること</dd>
       </dl></section>
-      <section><h4 style="color:var(--orange)">版の管理（06）</h4><dl>
-        <dt>コミット</dt><dd>変更を1つの版として記録すること</dd>
-        <dt>ブランチ</dt><dd>本番に触らずに直すための写し</dd>
-        <dt>差分（diff）</dt><dd>版と版の間で変わった行</dd>
-        <dt>マージ</dt><dd>写しの変更を本番に取り込むこと</dd>
-        <dt>タグ</dt><dd>特定の版に付ける名札</dd>
-        <dt>セマンティック バージョニング</dt><dd>大・小・修正の3つの数で版を表す決まり</dd>
+      <section><h4 style="color:var(--orange)">バージョン管理（06）</h4><dl>
+        <dt>コミット</dt><dd>変更を1つのまとまりとして記録すること</dd>
+        <dt>ブランチ</dt><dd>本番に触らずに作業するための分岐</dd>
+        <dt>差分（diff）</dt><dd>バージョン間で変わった行</dd>
+        <dt>マージ</dt><dd>ブランチの変更を本番に統合すること</dd>
+        <dt>タグ</dt><dd>特定のバージョンに付ける目印</dd>
+        <dt>セマンティック バージョニング</dt><dd>メジャー・マイナー・パッチの3つの数でバージョンを表す決まり</dd>
       </dl></section>
       <section><h4>言語（07）</h4><dl>
         <dt>仕様</dt><dd>言語の書き方の決まりごと</dd>
-        <dt>処理系・ランタイム</dt><dd>仕様に沿って実際に動かす道具</dd>
-        <dt>型</dt><dd>値の種類（数・文字など）。型を点検すると誤りが早く見つかる</dd>
+        <dt>ランタイム（実行環境）</dt><dd>仕様に沿ってプログラムを実際に動かすソフト</dd>
+        <dt>型</dt><dd>値の種類（数・文字など）。型をチェックすると誤りが早く見つかる</dd>
         <dt>コンパイラ</dt><dd>書いたものを動く形に変換する道具</dd>
         <dt>API</dt><dd>外からAIやシステムを呼び出す窓口</dd>
       </dl></section>
       <section><h4 style="color:var(--blue)">AI駆動開発（08）</h4><dl>
         <dt>AGENTS.md</dt><dd>AIのコーディング担当に向けた説明書の共通形式</dd>
         <dt>テスト</dt><dd>期待する動きを確かめるコード。完了条件になる</dd>
-        <dt>リンター・フォーマッタ</dt><dd>書き方の点検と整形を自動でする道具</dd>
-        <dt>CI</dt><dd>変更のたびに自動点検を走らせる仕組み</dd>
+        <dt>リンター・フォーマッタ</dt><dd>書き方のチェックと整形を自動でするツール</dd>
+        <dt>CI</dt><dd>変更のたびに自動チェックを走らせる仕組み</dd>
         <dt>環境変数・シークレット</dt><dd>鍵や設定をコードの外に置く場所</dd>
       </dl></section>
     </div>
   </div>
 </section>
 
-<section class="band" id="sources" style="padding-top:3.5rem;padding-bottom:3.5rem">
+<section class="band" id="faq">
+  <div class="wrap">
+  <p class="eyebrow">よくあるご質問</p>
+  <h2 class="sec-h m">よくいただくご質問。</h2>
+  <div class="faq">
+    <div class="q">
+      <h3>入力した情報は、AIの学習に使われますか。</h3>
+      <p>ご契約のプランと設定で決まります。曖昧にお答えできる話ではないので、<b>第1回で実際に設定画面を開いて一緒に確認します。</b>そのうえで、何を入れてよくて何を入れないかを決めます。</p>
+    </div>
+    <div class="q">
+      <h3>有料プランにする必要はありますか。</h3>
+      <p>使う機能から逆算してご判断ください。無料プランはファイルの追加が1日3件まで、メールをきっかけにした自動実行はPlus以上です。資料を読ませる第3回以降や自動化の第7回では、有料プランのほうが幅が出ます。ただし<b>こちらから契約をお勧めすることはしません。</b>必要な機能と金額をお示しして、判断はお任せします。</p>
+    </div>
+    <div class="q">
+      <h3>AIを入れると、人を減らすことになりますか。</h3>
+      <p>この講座では、人を減らす話はしません。<b>空いた時間を何に移すか</b>を考えます。減員を目的にした導入は、社内で必ず止まります。第6回で社員の方に説明していただく際も、ここが一番効く論点になります。</p>
+    </div>
+    <div class="q">
+      <h3>AIが間違えたら、誰の責任になりますか。</h3>
+      <p>出力を使った人と会社にあります。だからこそ、<b>どこで人が確認するか</b>を設計します。第5回でルールを作り、第9回で確認ポイントの置き方を扱います。「全部AIに任せる」設計にはしません。</p>
+    </div>
+    <div class="q">
+      <h3>うちの業界は特殊なので、使えないのでは。</h3>
+      <p>特殊なのは<b>判断の部分</b>で、その周りの定型業務はどの業界も驚くほど似ています。第1回の業務棚卸しで、実際にどこが共通していてどこが特殊かを分けます。</p>
+    </div>
+    <div class="q">
+      <h3>社員が勝手に使っているようなのですが。</h3>
+      <p>よくあります。禁止するより、<b>使ってよい範囲を明示するほうが安全</b>です。第5回でA4一枚の利用ルールを作ります。項目は5つまでに絞ります。増やすと読まれないからです。</p>
+    </div>
+    <div class="q">
+      <h3>今から始めて、遅くないですか。</h3>
+      <p>遅くありません。中小企業のAI導入率はまだ2割前後です。むしろ障壁の第1位は「活用事例の情報が足りない」ことで、つまり<b>まだ誰も自社の形を持っていない</b>段階です。</p>
+    </div>
+    <div class="q">
+      <h3>パソコンが得意ではないのですが。</h3>
+      <p>問題ありません。プログラミングは一切扱いません。講師もコードは書きません。操作はご自身の画面でしていただきますが、次にどこを押すかを講師が一手ずつお伝えしますので、ご安心ください。</p>
+    </div>
+    <div class="q">
+      <h3>助成金は使えますか。</h3>
+      <p>人材開発支援助成金（事業展開等リスキリング支援コース）の要件に該当する可能性があります。全12回＝24時間なので、実訓練時間の要件は満たします。ただし<b>支給されるかどうかを決めるのは労働局であって、私ではありません。</b>可否を保証することも、申請を代行することもいたしません。ご希望があれば、社会保険労務士や認定経営革新等支援機関をご紹介します。<b>計画届は訓練開始日の6か月前から1か月前までの間に出す必要がある</b>ので、お考えでしたら日程を決める前にご相談ください。</p>
+    </div>
+    <div class="q">
+      <h3>途中で1回休んだら、どうなりますか。</h3>
+      <p>前の回の成果物が次の回の材料になる作りなので、飛ばさずに<b>個別の補講を入れます。</b>日程の変更は、<b>できるだけ早め（数営業日前まで）</b>にご連絡いただければ、代替日を一緒に決めます。<b>補講の回数、直前のご連絡になった場合の扱い、途中でおやめになる場合の精算は、ご契約の内容によります。</b>初回にあらためてご確認ください。</p>
+    </div>
+    <div class="q">
+      <h3>社員も一緒に受けられますか。</h3>
+      <p>後継者やキーパーソンの方1名までは、毎回ご同席いただけます。<b>むしろ同席者がいるほうが、社内への展開が明らかに速くなります。</b>第6回と第12回は、社員の方にご参加いただく設計です（実際に使うことになる方を優先してください）。ただし第5回までは「社長ご自身が使う」ことを崩しません。社員に任せる前提で始めると、必ず途中で止まります。</p>
+    </div>
+    <div class="q">
+      <h3>ChatGPT以外（ClaudeやGemini）を使っているのですが。</h3>
+      <p>問題ありません。<b>考え方は共通です。</b>指示の型、資料の読ませ方、確認の置き方は、どのサービスでも変わりません。画面の操作だけが違います。講座ではChatGPTで進めますが、身につけた考え方はほかのサービスでもそのまま使えます。</p>
+    </div>
+</div>
+  </div>
+</section>
+
+<section class="band alt" id="rules">
+  <div class="wrap">
+  <p class="eyebrow">録画と資料</p>
+  <h2 class="sec-h m">録画・資料・ご質問の扱い。</h2>
+  <ul class="plain">
+    <li><b>毎回録画し、当日中にお渡しします。</b>復習用であると同時に、社員教育の教材としてもお使いいただけます。社内でどこまで共有してよいかは、初回に決めます</li>
+    <li><b>機密に触れる場面は、録画を止めます。</b>「この区間は止めてください」といつでもおっしゃってください</li>
+    <li><b>録画をこちらで保管する期間は、修了後6か月です。</b>その後は削除します。お手元で保存していただく分は、期間の制限はありません</li>
+    <li><b>お預かりした資料は、修了後1か月以内に削除し、削除した旨をメールでご連絡します。</b>期間中でも「もう消してください」とおっしゃっていただければ、すぐに削除します</li>
+    <li><b>お預かりした情報の守秘義務は、修了後3年間です。</b>初回に覚書を取り交わします</li>
+    <li><b>他社への事例紹介は、修了時に改めて許諾をいただいてから</b>です。社名は出さず「従業員◯名の◯◯業」という形にします。数値をどこまで出すかも書面で確認します。<b>許諾をいただけない場合は、業種も出しません</b></li>
+    <li><b>回と回の間も、メールでご質問を受け付けます。返信の目安は平日24時間以内</b>（土日祝を挟む場合は翌営業日）です。詰まったまま2週間放置されるのが一番もったいないので、遠慮なくどうぞ。ただし、講座で扱った範囲を超えるご相談（新しいツールの選定や、業務そのものの代行）は対象外とさせてください</li>
+  </ul>
+  </div>
+</section>
+
+<section class="band" id="finish">
+  <div class="wrap">
+  <p class="eyebrow">修了時</p>
+  <h2 class="sec-h m">修了時にすること。</h2>
+  <ul class="plain">
+    <li><b>受講前と同じAIスキル診断に、もう一度ご回答いただきます。</b>設問が同じなので、点数の伸びがそのまま効果測定になります</li>
+    <li><b>成果報告シートにご記入いただきます。</b>削減できた時間と、社員の方の反応を数字にします。うまくいかなかったことも、そのままお書きください</li>
+    <li><b>作ったもの一式をお渡しします。</b>指示文、テンプレート、専用AI、ルール、設計書、体制図、測定シート、ロードマップ。全部です。<b>講座で作ったものの権利は、すべて御社に帰属します</b></li>
+    <li>ご希望があれば、修了3か月後のフォローや、月1回の伴走に切り替えるご相談も承ります</li>
+  </ul>
+  <div class="soft"><b>最後に、ひとつだけお願いがあります。</b>この12回で最も効くのは、講座の中で作ったものを<b>翌日に一度使ってみること</b>です。使わなかったものは、どれだけよくできていても2週間で忘れます。逆に、一度でも実務で使えば、それは御社の仕組みになります。</div>
+  </div>
+</section>
+
+<section class="band alt" id="sources" style="padding-top:3.5rem;padding-bottom:3.5rem">
   <div class="wrap">
     <p class="eyebrow">出典（すべて2026年12月20日に確認）</p>
     <ol class="src">
@@ -820,12 +1169,33 @@ pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
 
 <footer class="endnote">
   <div class="wrap">
-    <p>2026年12月20日時点の内容です。製品名・版・料金は数か月で変わります。業務の判断に使う前に、出典の公式ページで最新の情報を確かめてください。数値の例（02の確率など）は説明用で、実際の値ではありません。</p>
+    <p>経営者のためのAI実装講座（1対1版・全12回×120分・計24時間）受講案内。記載の進め方・日程・扱いは、初回にご相談のうえ調整します。</p>
+    <p style="margin-top:.6rem">AIサービスの料金・機能に関する記載は2026年9月時点のものです。この分野は数週間で変わるため、実際の金額は受講時点で改めてご確認ください。</p>
+    <p style="margin-top:.6rem">2026年12月20日時点の内容です。製品名・バージョン・料金は数か月で変わります。業務の判断に使う前に、出典の公式ページで最新の情報を確かめてください。数値の例（02の確率など）は説明用で、実際の値ではありません。</p>
+    <p class="tlink"><a href="teacher.html">講師用</a></p>
   </div>
 </footer>
 
 <script>
 (function(){
+  var links=[].slice.call(document.querySelectorAll('.pnav .pl a'));
+  var order=['guide','course','handouts','ai','terms','faq'];
+  var marks=order.map(function(id){return document.getElementById(id);});
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    var y=window.innerHeight*0.3, cur=null;
+    marks.forEach(function(el,i){ if(el && el.getBoundingClientRect().top<=y) cur=order[i]; });
+    links.forEach(function(a){
+      var on=a.getAttribute('data-g')===cur;
+      a.classList.toggle('cur',on);
+      if(on){a.setAttribute('aria-current','true');
+        var pl=a.parentNode; if(a.offsetLeft<pl.scrollLeft||a.offsetLeft+a.offsetWidth>pl.scrollLeft+pl.clientWidth){pl.scrollLeft=a.offsetLeft-16;}
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  upd();
   if(!('IntersectionObserver' in window))return;
   document.documentElement.classList.add('js');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});

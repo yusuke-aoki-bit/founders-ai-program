@@ -346,7 +346,7 @@ def page(S, allS):
 def index(allS):
     out = [HEAD.format(desc="全12回の各回の資料。前日に読んで中身を入れ、終わったあとの復習にも使います。",
                        title="各回の資料｜経営者のためのAI実装講座", css=CSS)]
-    out.append('<div class="top"><span>%s</span></div>' % BRAND)
+    out.append('<div class="top"><span>%s</span><a href="../index.html#course">講座のページへ</a></div>' % BRAND)
     out.append('<header class="hd"><h1>各回の資料　全12回</h1><p class="sub">'
                '各回の前日に読んでおくと、当日の120分を手を動かす時間に使えます。終わったあとの復習にも使えます。'
                'スマホでもパソコンでも読めます。印刷するときは、ブラウザの印刷から。</p></header>')

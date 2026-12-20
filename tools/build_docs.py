@@ -229,7 +229,7 @@ TPL = """<!doctype html>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><span>経営者のためのAI実装講座</span><a href="{home}">全体像に戻る</a></div>
+<div class="top"><span>経営者のためのAI実装講座</span><a href="{home}">講師用トップに戻る</a></div>
 <span class="who">{who}</span>
 {body}
 </div>
@@ -250,7 +250,7 @@ def main():
                           "".join('<li class="%s"><a href="#%s">%s</a></li>' % (lv, i, E(t)) for lv, i, t in toc)))
         # 題（h1）のあとに目次とWordのリンクを置く
         body = "<h1>%s</h1>\n%s%s\n%s" % (E(title), dl, tochtml, body)
-        home = os.path.relpath(os.path.join(ROOT, "index.html"), os.path.dirname(os.path.join(ROOT, dst)))
+        home = os.path.relpath(os.path.join(ROOT, "teacher.html"), os.path.dirname(os.path.join(ROOT, dst)))
         with open(os.path.join(ROOT, dst), "w", encoding="utf-8") as fh:
             fh.write(TPL.format(title=E(title), css=CSS, who=E(who), body=body, home=home))
         print(dst, len(body), "見出し", len(toc))

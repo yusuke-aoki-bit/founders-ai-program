@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="description" content="AIに作らせたものを壊さずに育てるために。バージョン管理の基本、言語ごとの特徴と動く場所、自動点検、AIへの頼み方。">
-<title>版の管理・言語の特徴・自動点検｜AI実装講座</title>
+<title>バージョン管理・言語の特徴・自動チェック｜AI実装講座</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>🔁</text></svg>">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/nav.css">
@@ -15,7 +15,7 @@
 <style>:root{color-scheme:light dark}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body class="lg">
-<nav class="sitenav"><div class="sitenav-in"><span class="brand">AI実装講座 1対1版</span><span class="links"><a href="index.html">全体像</a><a href="ai-map.html">図解 AIの全体像</a><a href="deliverables.html">成果物イメージ</a><a href="roadmap.html">学習ロードマップ</a><a href="forms.html">フォーム設置手順</a><a href="slides.html">登壇資料</a><a href="models.html">モデルと用語</a><a href="plan.html">受講者向け資料</a><a href="agent.html">エージェント設計</a><a href="automation.html" aria-current="page">版と言語と点検</a></span></div></nav>
+<nav class="sitenav"><div class="sitenav-in"><a class="brand" href="teacher.html">AI実装講座 講師用</a><span class="links"><a href="teacher.html">講師用トップ</a><a href="index.html">受講者向けトップ</a><a href="deliverables.html">成果物イメージ</a><a href="roadmap.html">学習ロードマップ</a><a href="forms.html">フォーム設置手順</a><a href="slides.html">登壇資料</a><a href="models.html">モデルと用語</a><a href="plan.html">受講者資料の見本</a><a href="agent.html">エージェント設計</a><a href="automation.html" aria-current="page">バージョン管理と言語</a></span></div></nav>
 <style>
 :root{
   --bg:#F5F6F9; --card:#FFFFFF; --card-2:#EDEFF4;
@@ -191,7 +191,7 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 .ov .ds{font-size:.8rem; color:var(--ink-2); line-height:1.7;}
 .ov .ar{align-self:center; color:var(--indigo); font-size:1.3rem; font-weight:700; flex:0 0 auto;}
 @media(max-width:640px){ .ov{flex-direction:column;} .ov .ar{transform:rotate(90deg);} }
-/* 版の流れ */
+/* バージョンの流れ */
 .tl{display:flex; align-items:center; gap:.35rem; flex-wrap:wrap;}
 .tl .v{flex:1 1 8rem; min-width:7.5rem; border:1px solid var(--rule-2); background:var(--bg); padding:.6rem .7rem; font-size:.82rem; line-height:1.6;}
 .tl .v b{display:block; font-size:.9rem;}
@@ -228,7 +228,7 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 .where .pl .pn span{font-size:1.4rem;}
 .where .pl .pd{font-size:.78rem; color:var(--ink-3); margin:.15rem 0 .55rem; line-height:1.6;}
 .chip{display:inline-block; font-size:.78rem; font-weight:700; padding:.15rem .6rem; margin:0 .3rem .3rem 0; border-radius:999px; background:var(--indigo-soft); color:var(--indigo); border:1px solid var(--indigo-line);}
-/* 点検の流れ */
+/* チェックの流れ */
 .cf{display:grid; grid-template-columns:1fr auto 1.4fr auto 1fr; gap:.5rem; align-items:center;}
 .cf .st{border:1px solid var(--rule-2); background:var(--bg); padding:.8rem; text-align:center; font-size:.85rem; line-height:1.7;}
 .cf .st b{display:block; font-size:.95rem;}
@@ -249,9 +249,9 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
   <h1>AIに作らせたものを、<br>壊さずに育てる。</h1>
   <p class="sub">AIに仕組みや文書を作らせると、次は「直してほしい」が必ず来ます。そのときに困らないための3つの土台をまとめました。変更の記録を残すこと（バージョン管理）、作ったものがどの言語で、どこで動くかを知ること、そして確かめる作業を自動にすることです。</p>
   <div class="made">
-    <div><b>01 残す</b><span>直す前に版を残す</span></div>
+    <div><b>01 残す</b><span>直す前にバージョンを残す</span></div>
     <div><b>02 知る</b><span>言語と動く場所</span></div>
-    <div><b>03 確かめる</b><span>点検は自動で</span></div>
+    <div><b>03 確かめる</b><span>チェックは自動で</span></div>
     <div><b>人の出番</b><span>差分を見て決める</span></div>
   </div>
 </div>
@@ -259,7 +259,7 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 
 <main class="wrap">
 
-<div class="tip" style="margin-top:0;"><b>結論。</b>AIは一度に何十行も書き換えます。だから<strong>直す前に「戻れる版」を残し</strong>、<strong>何が変わったか（差分）を見てから</strong>取り込みます。作ったものが<strong>どの言語で、どこで動くか</strong>を知っておくと、AIへの頼み方と、壊れたときの相談先が決まります。決まった確認は機械に任せ、取り込むかどうかは人が決めます。</div>
+<div class="tip" style="margin-top:0;"><b>結論。</b>AIは一度に何十行も書き換えます。だから<strong>直す前に「戻れるバージョン」を残し</strong>、<strong>何が変わったか（差分）を見てから</strong>マージます。作ったものが<strong>どの言語で、どこで動くか</strong>を知っておくと、AIへの頼み方と、壊れたときの相談先が決まります。決まった確認は機械に任せ、マージするかどうかは人が決めます。</div>
 
 
 <figure class="fig" aria-label="このページの全体図">
@@ -277,47 +277,47 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 </figure>
 
 <section class="blk" id="version">
-  <h2>1. バージョン管理：直す前に、戻れる版を残す</h2>
+  <h2>1. バージョン管理：直す前に、戻れるバージョンを残す</h2>
   <p class="easy"><b>ひとことで</b>「上書き保存する前に、今の状態に名前を付けて取っておく」ことです。失敗しても、名前を付けた所まで戻れます。</p>
-  <p class="lead">バージョン管理とは「いつ、誰が、何を、なぜ変えたか」を残し、いつでも前の状態に戻せるようにすることです。紙の書類でいえば、改訂のたびに日付と改訂理由を書いて旧版を綴じておくのと同じです。特別な道具が無くても、普段使っているサービスに版の履歴が入っています。</p>
+  <p class="lead">バージョン管理とは「いつ、誰が、何を、なぜ変えたか」を残し、いつでも前の状態に戻せるようにすることです。紙の書類でいえば、改訂のたびに日付と改訂理由を書いて旧バージョンを綴じておくのと同じです。特別な道具が無くても、普段使っているサービスにバージョンの履歴が入っています。</p>
 
 
-  <figure class="fig" aria-label="版を残して戻る流れ">
-    <div class="ft">図1　版を残しておけば、壊れても戻れる</div>
+  <figure class="fig" aria-label="バージョンを残して戻る流れ">
+    <div class="ft">図1　バージョンを残しておけば、壊れても戻れる</div>
     <div class="tl">
-      <div class="v ok"><b>版1</b>4月1日<br><small>表を作った。動いた</small></div>
+      <div class="v ok"><b>v1</b>4月1日<br><small>表を作った。動いた</small></div>
       <span class="a" aria-hidden="true">→</span>
-      <div class="v ok"><b>版2</b>4月8日<br><small>集計の列を足した。動いた</small></div>
+      <div class="v ok"><b>v2</b>4月8日<br><small>集計の列を足した。動いた</small></div>
       <span class="a" aria-hidden="true">→</span>
-      <div class="v ng"><b>版3</b>4月15日<br><small>AIに直させたら、合計が合わない</small></div>
+      <div class="v ng"><b>v3</b>4月15日<br><small>AIに直させたら、合計が合わない</small></div>
     </div>
-    <div class="back">版2に戻す。版2に名前を付けておいたので、すぐ見つかる</div>
-    <figcaption>版3がおかしくても、版2を残しておけば数クリックで戻れます。名前を付けていないと、細かい自動保存の山から探すことになります。</figcaption>
+    <div class="back">v2に戻す。v2に名前を付けておいたので、すぐ見つかる</div>
+    <figcaption>v3がおかしくても、v2を残しておけば数クリックで戻れます。名前を付けていないと、細かい自動保存の山から探すことになります。</figcaption>
   </figure>
 
   <div class="tw"><table>
-    <thead><tr><th>使っているもの</th><th>版の残り方</th><th>気をつけること</th></tr></thead>
+    <thead><tr><th>使っているもの</th><th>履歴の残り方</th><th>気をつけること</th></tr></thead>
     <tbody>
-      <tr><td>Google ドキュメント・スプレッドシート・スライド</td><td>「ファイル → 変更履歴」に自動で残る。大事な版には名前を付けられる。</td><td>自動の履歴は細かすぎて探しにくい。AIに直させる前に「〇月〇日 動作確認済み」のように名前を付けておく。</td></tr>
-      <tr><td>Google ドライブに置いた Excel・PDF など</td><td>上書きのたびに古い版が残る。</td><td>古い版は<strong>30日たつか、新しい版が100を超えると消えることがある</strong>。残したい版は「完全に保存」を選ぶか、別名で保存する。</td></tr>
-      <tr><td>Microsoft 365（SharePoint・OneDrive）</td><td>新しく作ったライブラリでは版の管理が最初から有効で、<strong>直近500版</strong>が自動で残る。</td><td>会社の管理者が上限を変えていることがある。社内の設定を一度確かめる。</td></tr>
+      <tr><td>Google ドキュメント・スプレッドシート・スライド</td><td>「ファイル → 変更履歴」に自動で残る。大事なバージョンには名前を付けられる。</td><td>自動の履歴は細かすぎて探しにくい。AIに直させる前に「〇月〇日 動作確認済み」のように名前を付けておく。</td></tr>
+      <tr><td>Google ドライブに置いた Excel・PDF など</td><td>上書きのたびに古いバージョンが残る。</td><td>古いバージョンは<strong>30日たつか、新しいバージョンが100を超えると消えることがある</strong>。残したいバージョンは「完全に保存」を選ぶか、別名で保存する。</td></tr>
+      <tr><td>Microsoft 365（SharePoint・OneDrive）</td><td>新しく作ったライブラリではバージョン管理が最初から有効で、<strong>直近500バージョン</strong>が自動で残る。</td><td>会社の管理者が上限を変えていることがある。社内の設定を一度確かめる。</td></tr>
       <tr><td>Git（GitHub など）</td><td>「コミット」という単位で、変更の中身と理由を一緒に残す。消さない限り期限は無い。</td><td>一度コミットした内容は、あとでファイルから消しても履歴に残る。パスワードや顧客の名前は最初から入れない。</td></tr>
     </tbody>
   </table></div>
 
 
   <figure class="fig" aria-label="下書きと本番の流れ">
-    <div class="ft">図2　本番には触らず、写しで試してから入れる</div>
+    <div class="ft">図2　本番には触らず、ブランチで試してからマージする</div>
     <div class="svgw">
     <svg viewBox="0 0 640 210" role="img" aria-label="本番の線から下書きの線が分かれ、試したあと稟議を通って本番に戻る図">
       <text x="8" y="44" class="lb">本番</text>
       <text x="8" y="60" class="sm">（みんなが使う）</text>
-      <text x="8" y="154" class="lb">下書きの写し</text>
+      <text x="8" y="154" class="lb">下書きのコピー</text>
       <text x="8" y="170" class="sm">（自分だけ）</text>
       <path class="ln-main" d="M110 50 H620"/>
       <path class="ln-br" d="M170 50 C200 50 200 160 235 160 H420 C455 160 455 50 490 50"/>
       <circle class="dot-main" cx="140" cy="50" r="9"/>
-      <text x="118" y="28" class="sm">今の版</text>
+      <text x="118" y="28" class="sm">今のバージョン</text>
       <circle class="dot-br" cx="265" cy="160" r="8"/>
       <text x="238" y="192" class="sm">AIが直す</text>
       <circle class="dot-br" cx="345" cy="160" r="8"/>
@@ -329,7 +329,7 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
     </svg>
     </div>
     <p class="hint">スマホでは図を横にずらして見られます。</p>
-    <figcaption>本番の線（青）はそのまま動き続けます。黄色の写しの上でAIに直させ、確かめてから「稟議」を出し、あなたがOKしたときだけ本番に入ります。Google や Excel でも「ファイルのコピーを作って試す」で同じことができます。</figcaption>
+    <figcaption>本番の線（青）はそのまま動き続けます。黄色のブランチの上でAIに直させ、確かめてから「稟議」を出し、あなたがOKしたときだけ本番に入ります。Google や Excel でも「ファイルのコピーを作って試す」で同じことができます。</figcaption>
   </figure>
 
   <h3 class="h3">Git の言葉を、事務の言葉に置き換える</h3>
@@ -339,18 +339,18 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
     <tbody>
       <tr><td>リポジトリ</td><td>案件ごとのファイル棚。中身と改訂の記録が一緒に入っている。</td><td>仕組みを1つ作り始めるとき</td></tr>
       <tr><td>コミット</td><td>改訂の記録1件。「何を、なぜ」を一行で書く。</td><td>動く状態になるたび</td></tr>
-      <tr><td>差分（diff）</td><td>新旧の赤ペン比較。消えた行と増えた行が色分けで出る。</td><td>AIが直したあと、取り込む前</td></tr>
-      <tr><td>ブランチ</td><td>本番の書類を触らずに作る「下書きの写し」。</td><td>試しに直すとき</td></tr>
-      <tr><td>プルリクエスト</td><td>下書きを本番に入れてよいかの稟議。差分と点検結果が一枚にまとまる。</td><td>下書きができたとき</td></tr>
-      <tr><td>マージ</td><td>稟議が通って、下書きを本番に反映すること。</td><td>差分と点検を見て問題ないとき</td></tr>
+      <tr><td>差分（diff）</td><td>新旧の赤ペン比較。消えた行と増えた行が色分けで出る。</td><td>AIが直したあと、マージする前</td></tr>
+      <tr><td>ブランチ</td><td>本番の書類を触らずに作る「下書きのコピー」。</td><td>試しに直すとき</td></tr>
+      <tr><td>プルリクエスト</td><td>下書きを本番に入れてよいかの稟議。差分とチェック結果が一枚にまとまる。</td><td>下書きができたとき</td></tr>
+      <tr><td>マージ</td><td>稟議が通って、下書きを本番に反映すること。</td><td>差分とチェックを見て問題ないとき</td></tr>
       <tr><td>リバート（取り消し）</td><td>反映した改訂を、記録を残したまま元に戻すこと。</td><td>反映後に不具合が見つかったとき</td></tr>
     </tbody>
   </table></div>
 
   <h3 class="h3">AIに直させるときの5つの手順</h3>
   <div class="steps">
-    <div class="step"><div class="sn">1</div><div class="sb"><h2>今の動いている版に名前を付ける</h2><p>Google なら版に名前を、Git ならコミットを。<strong>「戻る先」が無いまま AI に触らせない</strong>のが一番大事です。</p></div></div>
-    <div class="step"><div class="sn">2</div><div class="sb"><h2>写し（ブランチ）の上で直させる</h2><p>本番で動いているシートやスクリプトを直接直させず、コピーした方で試します。</p></div></div>
+    <div class="step"><div class="sn">1</div><div class="sb"><h2>今の動いているバージョンに名前を付ける</h2><p>Google ならバージョンに名前を、Git ならコミットを。<strong>「戻る先」が無いまま AI に触らせない</strong>のが一番大事です。</p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sb"><h2>ブランチの上で直させる</h2><p>本番で動いているシートやスクリプトを直接直させず、コピーした方で試します。</p></div></div>
     <div class="step"><div class="sn">3</div><div class="sb"><h2>差分を見る</h2><p>頼んでいない場所が変わっていないかを見ます。全部の行を読めなくても、<strong>変わったファイルと行数</strong>が頼んだ大きさに見合っているかは分かります。分からない行は AI に「この行は何のために変えたか」と聞きます。</p><div class="diff" aria-label="差分の見本">
   <div class="h">見本：AIが直したあとの「差分」（赤＝消えた行、緑＝増えた行）</div>
   <div class="same">  合計 = 売上 × 数量</div>
@@ -359,8 +359,8 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
   <div class="same">  請求書に書き出す</div>
 </div>
 <p style="margin-top:.5rem;">税率だけを頼んだのに、ほかの行まで赤や緑になっていたら、頼んでいない書き換えです。</p></div></div>
-    <div class="step"><div class="sn">4</div><div class="sb"><h2>確かめる</h2><p>いつものデータで一度動かします。決まった確認は、下の「3. 自動点検」で機械に任せられます。</p></div></div>
-    <div class="step warn"><div class="sn">5</div><div class="sb"><h2>取り込むか、戻すかを人が決める</h2><p>取り込んだら、何を変えたかを一行で残します。おかしければ 1 の版に戻します。</p><div class="callout"><b>履歴は消えません。</b>Git の履歴や共有ドライブの版には、消したつもりの内容も残ります。API キー、パスワード、顧客や社員の名前は、AI に渡すファイルにも履歴にも最初から入れないでください。</div></div></div>
+    <div class="step"><div class="sn">4</div><div class="sb"><h2>確かめる</h2><p>いつものデータで一度動かします。決まった確認は、下の「3. 自動チェック」で機械に任せられます。</p></div></div>
+    <div class="step warn"><div class="sn">5</div><div class="sb"><h2>マージするか、戻すかを人が決める</h2><p>マージしたら、何を変えたかを一行で残します。おかしければ 1 のバージョンに戻します。</p><div class="callout"><b>履歴は消えません。</b>Git の履歴や共有ドライブのバージョンには、消したつもりの内容も残ります。API キー、パスワード、顧客や社員の名前は、AI に渡すファイルにも履歴にも最初から入れないでください。</div></div></div>
   </div>
 </section>
 
@@ -430,7 +430,7 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
       <p><b>中身</b>表から条件に合う行を取り出す・集計するための言語。</p>
       <p><b>動く場所</b>販売管理・会計などのデータベース。BigQuery や Access でも使う。</p>
       <p><b>得意</b>「先月、〇〇を2回以上買った取引先」のような抽出。</p>
-      <p><b>気をつけること</b>取り出す（SELECT）だけなら安全。消す・書き換える文（DELETE・UPDATE）は、必ず写しで試してから。</p>
+      <p><b>気をつけること</b>取り出す（SELECT）だけなら安全。消す・書き換える文（DELETE・UPDATE）は、必ずコピーで試してから。</p>
     </div>
   </div>
 
@@ -479,23 +479,23 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
 </section>
 
 <section class="blk" id="check">
-  <h2>3. 自動点検：決まった確認は、機械に任せる</h2>
+  <h2>3. 自動チェック：決まった確認は、機械に任せる</h2>
   <p class="easy"><b>ひとことで</b>毎回同じ「チェックリスト」を、人の代わりに機械が読み上げて確かめてくれる仕組みです。</p>
-  <p class="lead">直すたびに同じ確認を手でやると、いつか抜けます。合否がはっきり決まる確認は、仕組みに毎回やらせます。文章の良し悪しや、取り込むかどうかの判断は人に残します。</p>
-  <figure class="fig" aria-label="自動点検の流れ">
+  <p class="lead">直すたびに同じ確認を手でやると、いつか抜けます。合否がはっきり決まる確認は、仕組みに毎回やらせます。文章の良し悪しや、マージするかどうかの判断は人に残します。</p>
+  <figure class="fig" aria-label="自動チェックの流れ">
     <div class="ft">図4　直してから使い始めるまで</div>
     <div class="cf">
       <div class="st"><b>✏️ 直す</b>AIに直させて保存する</div>
       <span class="ar" aria-hidden="true">→</span>
-      <div class="st mach"><b>🤖 機械が点検</b>
+      <div class="st mach"><b>🤖 機械がチェック</b>
         <div class="chk"><span>✓ 最後まで動く</span><span>✓ 見本の答えと合う</span><span>✓ 名前やキーが入っていない</span><span>✓ リンクが切れていない</span><span>✓ スマホで崩れない</span></div>
       </div>
       <span class="ar" aria-hidden="true">→</span>
-      <div class="st hum"><b>🙋 あなたが見る</b>点検の結果と差分を見て決める</div>
+      <div class="st hum"><b>🙋 あなたが見る</b>チェックの結果と差分を見て決める</div>
     </div>
     <div class="cf-out">
       <div class="y"><b>全部 ✓ で、中身もOK</b><br>本番に入れて使い始める</div>
-      <div class="n"><b>✗ がある、または不安</b><br>入れずに、AIに直し直してもらう（または元の版に戻す）</div>
+      <div class="n"><b>✗ がある、または不安</b><br>入れずに、AIに直し直してもらう（または元のバージョンに戻す）</div>
     </div>
     <figcaption>機械が見るのは「合っているか・間違っているか」がはっきり決まることだけです。使うかどうかは、いつも人が決めます。</figcaption>
   </figure>
@@ -518,16 +518,16 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
     <tbody>
       <tr><td>Google</td><td>Apps Script のトリガー（時間主導型・フォーム送信時など）</td><td>上の実行時間の上限がある。失敗するとメールで知らせが来る。</td></tr>
       <tr><td>Microsoft 365</td><td>Power Automate のフロー（スケジュール・ファイル更新時など）</td><td>Office Scripts を呼び出せる。使える機能は契約プランで変わる。</td></tr>
-      <tr><td>Git（GitHub）</td><td>GitHub Actions</td><td>変更を送るたびに点検できる。公開リポジトリで標準の実行環境を使う限り無料。点検の結果がプルリクエストに並ぶ。</td></tr>
+      <tr><td>Git（GitHub）</td><td>GitHub Actions</td><td>変更を送るたびにチェックできる。公開リポジトリで標準の実行環境を使う限り無料。チェックの結果がプルリクエストに並ぶ。</td></tr>
     </tbody>
   </table></div>
 
   <div class="mine">
     <h3>この講座サイトでの実例</h3>
-    <p class="note">このサイトも同じ考え方で管理しています。原稿を直すたびに GitHub Actions が、ページの作り直し忘れ・個人を特定できる情報・リンク切れ・スマホ幅の表示を確かめ、毎週 Claude が変更内容を「改修の記録」の下書きにします。公開に反映するのは、人が差分と点検結果を見てマージしたときだけです。</p>
+    <p class="note">このサイトも同じ考え方で管理しています。原稿を直すたびに GitHub Actions が、ページの作り直し忘れ・個人を特定できる情報・リンク切れ・スマホ幅の表示を確かめ、毎週 Claude が変更内容を「改修の記録」の下書きにします。公開に反映するのは、人が差分とチェック結果を見てマージしたときだけです。</p>
     <ul>
       <li><a href="tools/README.md" target="_blank" rel="noopener">設置の手順（tools/README.md）</a><span>道具と設定ファイルの置き方。自社で同じ仕組みを作るときの見本になります。</span></li>
-      <li><a href="tools/workflows/site-check.yml" target="_blank" rel="noopener">点検の設定ファイル（YAML）</a><span>上で紹介した YAML の実物です。</span></li>
+      <li><a href="tools/workflows/site-check.yml" target="_blank" rel="noopener">チェックの設定ファイル（YAML）</a><span>上で紹介した YAML の実物です。</span></li>
     </ul>
   </div>
 </section>
@@ -560,7 +560,7 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
 </main>
 
 <footer class="wrap">
-  <p>出典（2026年12月19日に確認）：<a href="https://support.google.com/drive/answer/2409045" target="_blank" rel="noopener">Google ドライブ ヘルプ「アクティビティとファイルのバージョンを確認する」</a>（30日・100版）／<a href="https://support.microsoft.com/en-us/sharepoint/lists/documents-and-library/how-versioning-works-in-lists-and-libraries" target="_blank" rel="noopener">Microsoft サポート「How versioning works in lists and libraries」</a>（既定で有効・500版）／<a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Google for Developers「Quotas for Google Services」</a>（1回6分、トリガー合計 90分／6時間）／<a href="https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences" target="_blank" rel="noopener">Microsoft Learn「Differences between Office Scripts and VBA macros」</a>（動く場所・権限・Power Automate）／<a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs「Billing and usage」</a>（公開リポジトリの標準ランナーは無料）。上限や料金は変わるため、使い始める前に確認し直してください。</p>
+  <p>出典（2026年12月19日に確認）：<a href="https://support.google.com/drive/answer/2409045" target="_blank" rel="noopener">Google ドライブ ヘルプ「アクティビティとファイルのバージョンを確認する」</a>（30日・100バージョン）／<a href="https://support.microsoft.com/en-us/sharepoint/lists/documents-and-library/how-versioning-works-in-lists-and-libraries" target="_blank" rel="noopener">Microsoft サポート「How versioning works in lists and libraries」</a>（既定で有効・500バージョン）／<a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Google for Developers「Quotas for Google Services」</a>（1回6分、トリガー合計 90分／6時間）／<a href="https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences" target="_blank" rel="noopener">Microsoft Learn「Differences between Office Scripts and VBA macros」</a>（動く場所・権限・Power Automate）／<a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs「Billing and usage」</a>（公開リポジトリの標準ランナーは無料）。上限や料金は変わるため、使い始める前に確認し直してください。</p>
   <p style="margin-top:.6rem;">関連：<a href="models.html">モデルと用語</a>／<a href="agent.html">エージェント設計</a></p>
 </footer>
 
