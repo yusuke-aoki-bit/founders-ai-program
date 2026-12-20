@@ -11,6 +11,9 @@
 import glob, html, os, re, sys
 from pptx import Presentation
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ai_equiv  # Claude・Gemini での手順（ChatGPT以外のAI）
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "slides", "pptx")
 OUT = os.path.join(ROOT, "handouts")
@@ -195,6 +198,9 @@ table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem;font-size:.95rem}
 th,td{border:1px solid var(--line);padding:.55rem .7rem;vertical-align:top;text-align:left}
 th{background:rgba(0,113,227,.06);font-weight:700}
 table.kv th[scope=row]{width:32%}
+.tw{overflow-x:auto}
+table.eq{min-width:34rem;font-size:.9rem}
+table.eq th[scope=row]{width:22%}
 .summary th{width:8.5rem}
 section{margin-top:2.2rem}
 h2{font-size:1.2rem;line-height:1.5;border-bottom:2px solid var(--navy);padding-bottom:.3rem;margin:0 0 .8rem}
@@ -300,6 +306,8 @@ def page(S, allS):
     if S["steps"]:
         total = len(S["steps"])
         h = ['<p>ご自身の画面で、上から順に進めます。1つ終えるごとに「こう出たらOK」を確かめてから次へ進みます。</p>']
+        if n in ai_equiv.ROWS:
+            h.append('<p class="note">画面の名前は ChatGPT の例です。Claude・Gemini をお使いの方は、<a href="#others">Claude・Geminiでは</a>の表を見ながら進めてください。</p>')
         for i, st in enumerate(S["steps"], 1):
             h.append('<div class="step" id="step%d"><h3><span class="sn">STEP %d / %d</span>%s</h3>' % (i, i, total, E(st["head"])))
             h.append('<p class="lb">どこを開く・どこを押す</p><ol>%s</ol>' % "".join("<li>%s</li>" % E(x) for x in st["do"]))
@@ -311,6 +319,17 @@ def page(S, allS):
                 h.append('<p class="lb">止まったら・気をつける所</p>%s' % ul(st["stuck"]))
             h.append("</div>")
         add("画面手順", "画面の手順", "".join(h), "steps")
+
+    if n in ai_equiv.ROWS:
+        rows = "".join("<tr><th scope=\"row\">%s</th><td>%s</td><td>%s</td></tr>" % (E(a), E(b), E(c))
+                       for a, b, c in ai_equiv.ROWS[n])
+        inner = ('<p>この講座は ChatGPT・Claude・Gemini のどれでも進められます。考え方と手順の順番は同じで、ボタンの名前と置き場所だけが違います。</p>'
+                 '<div class="tw"><table class="kv eq"><thead><tr><th>やること</th><th>Claude</th><th>Gemini</th></tr></thead>'
+                 '<tbody>%s</tbody></table></div>'
+                 '<p class="note">%s時点の公式ヘルプで確認。画面の名前は数か月で変わります。見つからないときは、各社のヘルプで機能名を検索してください。'
+                 '出典：%s</p>') % (rows, ai_equiv.CHECKED, "、".join(
+                     '<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, E(t)) for t, u in ai_equiv.SOURCES))
+        add("ほかのAI", "Claude・Geminiでは", inner, "others")
 
     add("記入例", S["ex_head"], '<p class="lb"><b>%s</b></p>%s<p>%s</p>'
         % (E(S["ex_label"]), kv_table(S["ex_rows"]), E(S["ex_caption"])), "example")
@@ -367,6 +386,8 @@ def main():
     allS = {}
     for f in files:
         S = parse(f)
+        if S["n"] in ai_equiv.TITLE_FIX:
+            S["title"] = ai_equiv.TITLE_FIX[S["n"]]
         allS[S["n"]] = S
     os.makedirs(OUT, exist_ok=True)
     for n, S in sorted(allS.items()):

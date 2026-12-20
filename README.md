@@ -28,7 +28,7 @@ GitHub Pages で公開していますが、検索エンジンには登録して�
 |---|---|
 | `docs/` | 講師用ハンドブック（62ページ）／カリキュラム設計書（26ページ）／AIスキル診断_事前アンケート.xlsx |
 | `slides/pptx/` | 登壇資料 12本（各12〜20枚・画面手順つき） |
-| `handouts/` | 読む資料 12回分のWebページ＋一覧 `index.html`（台本なし・PDFは廃止）。`python3 tools/build_handouts.py` で PowerPoint から作る |
+| `handouts/` | 読む資料 12回分のWebページ＋一覧 `index.html`（台本なし・PDFは廃止）。`python3 tools/build_handouts.py` で PowerPoint から作る。各回の「Claude・Geminiでは」の表は `tools/ai_equiv.py`（3か月ごとに公式ヘルプで見直す） |
 | `templates/` | 成果物テンプレート.xlsx（14シート）／成果物テンプレート集_文書編 |
 | `samples/` | 成果物サンプル（記入済み・9ページ） |
 | `demo/` | ChatGPT操作手順書／デモ素材集 第1〜4回・第7〜9回／業種別サンプルデータ3種／第8回デモ用資料束（39ファイル）／第7回デモ用の完成コード（GAS） |
