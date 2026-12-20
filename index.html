@@ -60,7 +60,7 @@ a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
 .use .d{font-size:.64rem;font-weight:700;letter-spacing:.04em;padding:.08rem .45rem;border-radius:99px;background:var(--x-card);color:var(--x-ink-2);}
 
 /* 02 制作物カード */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
 .c{display:flex;flex-direction:column;background:var(--x-card);border-radius:var(--x-r);padding:1.4rem 1.4rem 1.2rem;box-shadow:var(--x-shadow);}
 .band:not(.alt) .c{background:var(--x-alt);box-shadow:none;}
 .c .num{font-size:.72rem;font-weight:700;letter-spacing:.05em;color:var(--x-orange);}
@@ -103,7 +103,7 @@ a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
 .warnbox b{color:var(--x-orange);}
 
 /* 04 設計の理由 */
-.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
 .dec .r{background:var(--x-card);border-radius:var(--x-r);padding:1.4rem;box-shadow:var(--x-shadow);}
 .band:not(.alt) .dec .r{background:var(--x-alt);box-shadow:none;}
 .dec .q{font-weight:700;font-size:1.02rem;line-height:1.5;}
@@ -112,7 +112,7 @@ a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
 .dec .stat{display:block;font-size:2.4rem;font-weight:800;line-height:1.1;margin-bottom:.4rem;background:linear-gradient(90deg,var(--x-blue),var(--x-purple));-webkit-background-clip:text;background-clip:text;color:transparent;}
 
 /* 05 次にやること */
-.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
 .nx{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;background:var(--x-card);border-radius:var(--x-r);padding:1.3rem;box-shadow:var(--x-shadow);}
 .nx .i{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--x-ink);color:var(--x-bg);font-weight:800;}
 .nx h4{font-size:1rem;margin-bottom:.35rem;}
@@ -120,7 +120,7 @@ a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
 .nx b{color:var(--x-ink);}
 
 /* 06 未決事項 */
-.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem;margin-top:clamp(2rem,5vw,3rem);}
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem;margin-top:clamp(2rem,5vw,3rem);}
 .open .o{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;background:var(--x-alt);border-radius:18px;padding:1rem 1.1rem;font-weight:600;font-size:.92rem;line-height:1.6;}
 .band.alt .open .o{background:var(--x-card);box-shadow:var(--x-shadow);}
 .open .b{color:var(--x-orange);}
