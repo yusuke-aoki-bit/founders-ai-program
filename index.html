@@ -8,172 +8,183 @@
 <meta name="description" content="経営者向けAI実装講座の制作物インデックス。どの資料をいつ使うか、設計判断の理由、次にやること。">
 <title>講座づくりの全体像｜AI実装講座</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>🗂️</text></svg>">
+<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/nav.css">
+
 <style>:root{color-scheme:light dark}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
-<body>
+<body class="x">
 <nav class="sitenav"><div class="sitenav-in"><span class="brand">AI実装講座 1対1版</span><span class="links"><a href="index.html" aria-current="page">全体像</a><a href="ai-map.html">図解 AIの全体像</a><a href="deliverables.html">成果物イメージ</a><a href="roadmap.html">学習ロードマップ</a><a href="forms.html">フォーム設置手順</a><a href="slides.html">登壇資料</a><a href="models.html">モデルと用語</a><a href="plan.html">受講者向け資料</a><a href="agent.html">エージェント設計</a><a href="automation.html">版と言語と点検</a></span></div></nav>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700;900&family=BIZ+UDPGothic:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-
 <style>
-:root{
-  --bg:#F1F2F3; --card:#FFFFFF; --card-2:#E7E9EA; --card-3:#F7F8F8;
-  --ink:#15181B; --ink-2:#545A60; --ink-3:#848A90;
-  --rule:#DBDDE0; --rule-2:#C2C6CA;
-  --graphite:#2B3136; --graphite-soft:#E5E7E9;
-  --gold:#8C6111; --gold-soft:#F6EEDC; --gold-line:#D6BC85;
-  --green:#2F6B4F; --green-soft:#E6F1EA;
-  --shadow:0 1px 2px rgba(21,24,27,.05), 0 12px 30px -20px rgba(21,24,27,.35);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#111315; --card:#1A1D20; --card-2:#23272B; --card-3:#191C1F;
-    --ink:#E8EAEB; --ink-2:#AFB4B9; --ink-3:#80868C;
-    --rule:#292E32; --rule-2:#393F44;
-    --graphite:#C6CCD1; --graphite-soft:#22262A;
-    --gold:#D9A63C; --gold-soft:#2A2214; --gold-line:#5B4A22;
-    --green:#7FC49F; --green-soft:#1A2A21;
-    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px -20px rgba(0,0,0,.8);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#111315; --card:#1A1D20; --card-2:#23272B; --card-3:#191C1F;
-  --ink:#E8EAEB; --ink-2:#AFB4B9; --ink-3:#80868C;
-  --rule:#292E32; --rule-2:#393F44;
-  --graphite:#C6CCD1; --graphite-soft:#22262A;
-  --gold:#D9A63C; --gold-soft:#2A2214; --gold-line:#5B4A22;
-  --green:#7FC49F; --green-soft:#1A2A21;
-  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px -20px rgba(0,0,0,.8);
-}
-*{box-sizing:border-box;}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
-  font-size:15.5px; line-height:1.95; -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:64rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2.6rem);}
-h1,h2,h3,h4{font-family:"Noto Serif JP",serif; margin:0; font-weight:700; text-wrap:balance;}
-p{margin:0;}
-a{color:var(--gold);}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums;}
-.lbl{font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.2em; font-weight:600; color:var(--gold);}
+/* トップページ固有の部品（共通は assets/site.css） */
+.x .okbox{position:relative;padding-left:4rem!important;background:var(--x-card);border-radius:var(--x-r);padding:1.4rem 1.5rem;box-shadow:var(--x-shadow);font-size:.92rem;color:var(--x-ink-2);line-height:1.85;}
+.x .okbox:before{content:"✓";position:absolute;left:1.3rem;top:1.35rem;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--x-green-soft);color:var(--x-green);font-weight:800;}
+.x .okbox b{color:var(--x-ink);}
 
-header{background:var(--card); border-bottom:1px solid var(--rule);}
-.hd{padding:clamp(2.4rem,6vw,4rem) 0 clamp(1.8rem,4vw,2.6rem);}
-.hd .lbl{display:block; margin-bottom:1.2rem;}
-h1{font-size:clamp(1.95rem,5vw,3.1rem); line-height:1.36; letter-spacing:.01em;}
-.sub{margin-top:1.2rem; color:var(--ink-2); max-width:40rem; line-height:2.05; font-size:.98rem;}
-.counts{display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:0; margin-top:2rem; border:1px solid var(--rule-2);}
-.counts div{padding:.9rem 1.05rem; border-right:1px solid var(--rule); background:var(--bg);}
-.counts div:last-child{border-right:none;}
-.counts b{display:block; font-family:"IBM Plex Mono",monospace; font-size:.6rem; letter-spacing:.16em; color:var(--ink-3); font-weight:600;}
-.counts span{font-size:1.02rem; font-weight:700; font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;}
+/* サイトの地図 */
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+@media(max-width:860px){.map{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.map{grid-template-columns:1fr;}}
+.zone{border-radius:var(--x-r);padding:1.3rem 1.2rem 1.1rem;background:var(--x-card);box-shadow:var(--x-shadow);}
+.zone h3{font-size:1.02rem;margin:.55rem 0 .2rem;}
+.zone > p{font-size:.8rem;color:var(--x-ink-2);line-height:1.6;}
+.zone ul{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.35rem;}
+.zone li a{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-size:.86rem;font-weight:600;color:var(--x-ink);background:var(--x-alt);border-radius:12px;padding:.5rem .75rem;}
+.zone li a:after{content:"›";color:var(--x-ink-3);font-weight:400;}
+.zone li a:hover{text-decoration:none;background:var(--x-line-2);}
+.zone .who{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:.12rem .55rem;border-radius:99px;}
+.z1 .who{background:var(--x-blue-soft);color:var(--x-blue-ink);}
+.z2 .who{background:var(--x-purple-soft);color:var(--x-purple);}
+.z3 .who{background:var(--x-orange-soft);color:var(--x-orange);}
+.z4 .who{background:var(--x-green-soft);color:var(--x-green);}
+.z1{border-top:4px solid var(--x-blue);} .z2{border-top:4px solid var(--x-purple);} .z3{border-top:4px solid var(--x-orange);} .z4{border-top:4px solid var(--x-green);}
 
-section{padding:clamp(2.8rem,6vw,4.4rem) 0; border-bottom:1px solid var(--rule);}
-section:last-of-type{border-bottom:none;}
-.sh{display:flex; align-items:baseline; gap:.95rem; margin-bottom:.6rem;}
-.sh .k{font-family:"IBM Plex Mono",monospace; font-size:.75rem; font-weight:600; color:var(--gold); white-space:nowrap; padding-top:.3rem;}
-h2{font-size:clamp(1.35rem,3.2vw,1.9rem); line-height:1.5;}
-.lead{margin-top:.8rem; max-width:42rem; color:var(--ink-2); line-height:2.05; font-size:.95rem;}
+/* 01 時間軸 */
+.tl{position:relative;display:grid;gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+.tl:before{content:"";position:absolute;left:1.05rem;top:1rem;bottom:1rem;width:2px;background:var(--x-line);}
+.ph{position:relative;display:grid;grid-template-columns:11rem 1fr;gap:1.2rem;padding-left:3rem;}
+@media(max-width:700px){.ph{grid-template-columns:1fr;gap:.4rem;}}
+.ph:before{content:"";position:absolute;left:.55rem;top:.35rem;width:1rem;height:1rem;border-radius:50%;background:var(--x-blue);box-shadow:0 0 0 4px var(--x-bg);}
+.band.alt .ph:before{box-shadow:0 0 0 4px var(--x-alt);}
+.ph.para:before{background:var(--x-green);}
+.when .t{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--x-blue);}
+.ph.para .when .t{color:var(--x-green);}
+.when .n{display:block;font-size:1.12rem;font-weight:700;margin-top:.1rem;}
+.ph .body{background:var(--x-card);border-radius:var(--x-r);padding:1.2rem 1.3rem;box-shadow:var(--x-shadow);}
+.ph .body p{font-size:.9rem;color:var(--x-ink-2);line-height:1.85;}
+.ph .body strong{color:var(--x-ink);}
+.uses{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;}
+.use{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;padding:.3rem .75rem .3rem .35rem;border-radius:99px;background:var(--x-alt);color:var(--x-ink);}
+a.use{color:var(--x-blue-ink);font-weight:600;}
+a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
+.use .d{font-size:.64rem;font-weight:700;letter-spacing:.04em;padding:.08rem .45rem;border-radius:99px;background:var(--x-card);color:var(--x-ink-2);}
 
-.tl{margin-top:2.2rem; border-top:1px solid var(--rule-2);}
-.ph{display:grid; grid-template-columns:9.5rem minmax(0,1fr); gap:1.6rem; padding:1.4rem 0; border-bottom:1px solid var(--rule); align-items:start;}
-.ph .when{padding-top:.15rem;}
-.ph .when .t{font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.14em; color:var(--gold); font-weight:600; display:block; margin-bottom:.2rem;}
-.ph .when .n{font-family:"Noto Serif JP",serif; font-weight:700; font-size:1.02rem; line-height:1.5;}
-.ph .body p{font-size:.92rem; color:var(--ink-2); line-height:1.95;}
-.uses{display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.75rem;}
-.use{
-  display:inline-flex; align-items:center; gap:.4rem; font-size:.8rem; text-decoration:none;
-  background:var(--card); border:1px solid var(--rule-2); color:var(--ink); padding:.32rem .7rem; line-height:1.6;
-}
-.use:hover{border-color:var(--gold); color:var(--gold);}
-.use .d{font-family:"IBM Plex Mono",monospace; font-size:.6rem; letter-spacing:.1em; color:var(--ink-3);}
-.use:hover .d{color:var(--gold);}
-.ph.para{background:var(--gold-soft); border-bottom:none; padding-left:1.1rem; padding-right:1.1rem; margin-top:.8rem; border:1px solid var(--gold-line);}
-@media(max-width:760px){
-  .ph{grid-template-columns:1fr; gap:.5rem;}
-}
+/* 02 制作物カード */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+.c{display:flex;flex-direction:column;background:var(--x-card);border-radius:var(--x-r);padding:1.4rem 1.4rem 1.2rem;box-shadow:var(--x-shadow);}
+.band:not(.alt) .c{background:var(--x-alt);box-shadow:none;}
+.c .num{font-size:.72rem;font-weight:700;letter-spacing:.05em;color:var(--x-orange);}
+.c h3{font-size:1.12rem;margin:.3rem 0 .15rem;line-height:1.45;}
+.c .fmt{font-size:.74rem;color:var(--x-ink-3);font-weight:600;}
+.c .mid{font-size:.86rem;color:var(--x-ink-2);line-height:1.8;margin-top:.8rem;flex:1;}
+.c .bot{font-size:.8rem;color:var(--x-ink-2);line-height:1.7;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--x-line-2);}
+.c .bot .w{display:inline-block;font-size:.68rem;font-weight:700;padding:.05rem .5rem;border-radius:99px;background:var(--x-orange-soft);color:var(--x-orange);margin-right:.4rem;}
+.c .bot b{color:var(--x-ink);}
+.c .ok{color:var(--x-green);font-weight:600;}
+.c .links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;}
+.c .go{display:inline-block;font-size:.8rem;font-weight:600;padding:.34rem .95rem;border-radius:99px;background:var(--x-blue);color:#fff;}
+.c .go + .go,.c .links .go:nth-child(2){background:transparent;color:var(--x-blue);box-shadow:inset 0 0 0 1px var(--x-blue);}
+.c .go:hover{text-decoration:none;filter:brightness(1.08);}
+.c .file{font-size:.8rem;color:var(--x-ink-3);}
 
-.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:1rem; margin-top:2rem;}
-.c{background:var(--card); border:1px solid var(--rule-2); box-shadow:var(--shadow); display:flex; flex-direction:column;}
-.c .top{padding:1.1rem 1.2rem .9rem; border-bottom:1px solid var(--rule);}
-.c .num{font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.16em; color:var(--gold); font-weight:600;}
-.c h3{font-size:1.06rem; line-height:1.55; margin-top:.35rem;}
-.c .fmt{font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.08em; color:var(--ink-3); margin-top:.4rem;}
-.c .mid{padding:.95rem 1.2rem; font-size:.87rem; color:var(--ink-2); line-height:1.95; flex:1;}
-.c .bot{padding:.7rem 1.2rem 1rem; border-top:1px dashed var(--rule-2); font-size:.8rem;}
-.c .bot .w{font-family:"IBM Plex Mono",monospace; font-size:.6rem; letter-spacing:.16em; color:var(--ink-3); font-weight:600; display:block; margin-bottom:.15rem;}
-.c .links{display:flex; flex-wrap:wrap; gap:.55rem 1.1rem; margin-top:.6rem;}
-.c a.go{display:inline-block; font-size:.82rem; word-break:break-all;}
-.c .file{font-family:"IBM Plex Mono",monospace; font-size:.74rem; color:var(--ink-2); margin-top:.5rem; word-break:break-all; display:block;}
-.ok{color:var(--green); font-weight:700;}
+/* 03 講座の骨格 */
+.course{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+@media(max-width:760px){.course{grid-template-columns:1fr;}}
+.half{border-radius:var(--x-r);padding:1.3rem;background:var(--x-card);box-shadow:var(--x-shadow);}
+.half h3{font-size:1rem;display:flex;justify-content:space-between;align-items:baseline;}
+.half h3 small{font-size:.74rem;color:var(--x-ink-3);font-weight:600;}
+.steps{display:grid;gap:.4rem;margin-top:.9rem;}
+.st{display:grid;grid-template-columns:3.4rem 1fr;gap:.7rem;align-items:center;border-radius:14px;padding:.55rem .75rem;background:var(--x-alt);}
+.st .n{font-size:.78rem;font-weight:800;color:var(--x-blue);}
+.half.adv .st .n{color:var(--x-purple);}
+.st b{font-size:.86rem;font-weight:600;display:block;line-height:1.5;}
+.st.staff{background:var(--x-orange-soft);}
+.st.staff .n{color:var(--x-orange);}
+.st.staff b:after{content:"社員同席";margin-left:.45rem;font-size:.64rem;font-weight:700;padding:.05rem .45rem;border-radius:99px;background:var(--x-orange);color:#fff;vertical-align:.1em;}
+.arrowdown{text-align:center;color:var(--x-ink-3);font-size:.8rem;margin-top:.8rem;}
+.tw{margin-top:1.6rem;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--x-r);background:var(--x-card);box-shadow:var(--x-shadow);}
+.tw table{border-collapse:collapse;width:100%;min-width:640px;font-size:.86rem;}
+.tw th,.tw td{text-align:left;vertical-align:top;padding:.8rem 1rem;border-bottom:1px solid var(--x-line-2);line-height:1.65;}
+.tw th{font-size:.72rem;color:var(--x-ink-3);font-weight:700;letter-spacing:.04em;}
+.tw tr:last-child td{border-bottom:none;}
+.tw td.k{font-weight:700;white-space:nowrap;color:var(--x-ink-2);}
+.tw tr.sep td{border-top:2px solid var(--x-line);}
+.warnbox{margin-top:1.6rem;background:var(--x-orange-soft);border-radius:var(--x-r);padding:1.4rem 1.5rem;font-size:.88rem;line-height:1.9;color:var(--x-ink);}
+.warnbox b{color:var(--x-orange);}
 
-.tw{overflow-x:auto; margin-top:1.8rem;}
-table{border-collapse:collapse; width:100%; min-width:34rem; font-size:.87rem; background:var(--card);}
-th,td{padding:.58rem .8rem; text-align:left; border-bottom:1px solid var(--rule); line-height:1.8; vertical-align:top;}
-thead th{background:var(--graphite); color:var(--card); font-size:.73rem; letter-spacing:.08em; border-bottom:none; font-weight:700;}
-tbody tr:nth-child(even){background:var(--card-3);}
-td.k{font-family:"IBM Plex Mono",monospace; white-space:nowrap; color:var(--ink-3); font-variant-numeric:tabular-nums;}
-tbody tr.sep td{border-top:2px solid var(--gold-line);}
-td b{font-weight:700;}
+/* 04 設計の理由 */
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+.dec .r{background:var(--x-card);border-radius:var(--x-r);padding:1.4rem;box-shadow:var(--x-shadow);}
+.band:not(.alt) .dec .r{background:var(--x-alt);box-shadow:none;}
+.dec .q{font-weight:700;font-size:1.02rem;line-height:1.5;}
+.dec .a{font-size:.86rem;color:var(--x-ink-2);line-height:1.85;margin-top:.6rem;}
+.dec .a b{color:var(--x-ink);}
+.dec .stat{display:block;font-size:2.4rem;font-weight:800;line-height:1.1;margin-bottom:.4rem;background:linear-gradient(90deg,var(--x-blue),var(--x-purple));-webkit-background-clip:text;background-clip:text;color:transparent;}
 
-.next{margin-top:1.8rem; display:flex; flex-direction:column; gap:.85rem;}
-.nx{display:grid; grid-template-columns:2.4rem minmax(0,1fr); gap:1rem; background:var(--card); border:1px solid var(--rule-2); padding:1.05rem 1.2rem; align-items:start;}
-.nx .i{width:1.9rem; height:1.9rem; display:grid; place-items:center; background:var(--gold); color:var(--card); font-family:"IBM Plex Mono",monospace; font-size:.85rem; font-weight:600;}
-:root[data-theme="dark"] .nx .i{color:#111315;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nx .i{color:#111315;}}
-.nx h4{font-size:1rem; line-height:1.6; margin-bottom:.25rem;}
-.nx p{font-size:.88rem; color:var(--ink-2); line-height:1.9;}
+/* 05 次にやること */
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin-top:clamp(2rem,5vw,3rem);}
+.nx{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;background:var(--x-card);border-radius:var(--x-r);padding:1.3rem;box-shadow:var(--x-shadow);}
+.nx .i{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--x-ink);color:var(--x-bg);font-weight:800;}
+.nx h4{font-size:1rem;margin-bottom:.35rem;}
+.nx p{font-size:.86rem;color:var(--x-ink-2);line-height:1.8;}
+.nx b{color:var(--x-ink);}
 
-.dec{margin-top:1.8rem; border:1px solid var(--rule-2); background:var(--card);}
-.dec .r{display:grid; grid-template-columns:14rem minmax(0,1fr); gap:1.2rem; padding:1rem 1.2rem; border-bottom:1px solid var(--rule);}
-.dec .r:last-child{border-bottom:none;}
-.dec .q{font-family:"Noto Serif JP",serif; font-weight:700; font-size:.94rem; line-height:1.7;}
-.dec .a{font-size:.88rem; color:var(--ink-2); line-height:1.95;}
-.dec .a b{color:var(--ink); font-weight:700;}
-@media(max-width:700px){.dec .r{grid-template-columns:1fr; gap:.3rem;}}
-
-.open{margin-top:1.6rem; display:flex; flex-direction:column; gap:0; border:1px solid var(--rule-2);}
-.open .o{display:grid; grid-template-columns:1.5rem minmax(0,1fr); gap:.8rem; padding:.8rem 1.1rem; border-bottom:1px solid var(--rule); background:var(--card); font-size:.89rem; line-height:1.9;}
-.open .o:last-child{border-bottom:none;}
-.open .o .b{color:var(--gold); font-family:"IBM Plex Mono",monospace; font-weight:600;}
-.open .o i{font-style:normal; display:block; font-size:.82rem; color:var(--ink-3); margin-top:.1rem;}
-
-.warnbox{margin-top:1.6rem; padding:1.05rem 1.25rem; background:var(--gold-soft); border-left:3px solid var(--gold); font-size:.89rem; line-height:1.95; color:var(--ink-2);}
-.warnbox b{color:var(--gold); font-weight:700;}
-.okbox{margin-top:1.6rem; padding:1.05rem 1.25rem; background:var(--green-soft); border-left:3px solid var(--green); font-size:.89rem; line-height:1.95; color:var(--ink-2);}
-.okbox b{color:var(--green); font-weight:700;}
-
-footer{padding:2rem 0 3.2rem; font-size:.79rem; color:var(--ink-3); line-height:1.9; border-top:1px solid var(--rule);}
-:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+/* 06 未決事項 */
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem;margin-top:clamp(2rem,5vw,3rem);}
+.open .o{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;background:var(--x-alt);border-radius:18px;padding:1rem 1.1rem;font-weight:600;font-size:.92rem;line-height:1.6;}
+.band.alt .open .o{background:var(--x-card);box-shadow:var(--x-shadow);}
+.open .b{color:var(--x-orange);}
+.open i{display:block;font-style:normal;font-weight:400;font-size:.8rem;color:var(--x-ink-2);margin-top:.3rem;line-height:1.7;}
 </style>
 
-<header>
-<div class="wrap hd">
-  <span class="lbl">経営者向け AI実装講座　制作物インデックス</span>
-  <h1>1件の講座を、<br>まるごと立ち上げるための一式。</h1>
-  <p class="sub">中小企業の経営者に1対1でAI活用を教える講座を、提案から修了後のフォローまで通して動かすための資料一式です。対象は<strong>すでにChatGPTを使っている</strong>経営者・役員。「使っている」と「仕事が変わった」の間を埋めるのが、この講座の商品価値です。</p>
-  <div class="counts">
-    <div><b>制作物</b><span>19点</span></div>
-    <div><b>講座構成</b><span>全12回</span></div>
-    <div><b>1回</b><span>120分</span></div>
-    <div><b>通し</b><span>24時間</span></div>
-    <div><b>形式</b><span>1対1 オンライン</span></div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">経営者向け AI実装講座 ｜ 制作物インデックス</p>
+    <h1>1件の講座を、<br><span class="grad">まるごと立ち上げる。</span></h1>
+    <p class="sec-lead">中小企業の経営者に1対1でAI活用を教える講座を、提案から修了後のフォローまで通して動かすための資料一式です。対象は<strong>すでにChatGPTを使っている</strong>経営者・役員。「使っている」と「仕事が変わった」の間を埋めるのが、この講座の商品価値です。</p>
+    <div class="stats">
+      <div><b>制作物</b><span>19点</span></div>
+      <div><b>講座構成</b><span>全12回</span></div>
+      <div><b>1回</b><span>120分</span></div>
+      <div><b>通し</b><span>24時間</span></div>
+      <div><b>形式</b><span>1対1 オンライン</span></div>
+    </div>
   </div>
-</div>
 </header>
 
-<main class="wrap">
+<section class="band alt" id="map">
+  <div class="wrap">
+    <p class="eyebrow">00　このサイトの地図</p>
+    <h2 class="sec-h rv">誰が、いつ開くページか。</h2>
+    <p class="sec-lead rv">ページは読む人で4つに分かれます。受講者に送るのは青の列だけです。青の列のページには講師用のナビを出していません。</p>
+    <div class="map rv">
+      <div class="zone z1"><span class="who">受講者に送る</span><h3>受講者向け</h3><p>講師用ページへのリンクは張っていません。</p><ul>
+        <li><a href="student.html">受講のご案内</a></li>
+        <li><a href="ai-map.html">図解 AIの全体像</a></li>
+        <li><a href="handouts/index.html">読む資料（全12回）</a></li>
+      </ul></div>
+      <div class="zone z2"><span class="who">提案・契約</span><h3>見せる・取り決める</h3><p>金額の妥当性を、現物で説明します。</p><ul>
+        <li><a href="deliverables.html">受講成果物イメージ</a></li>
+        <li><a href="samples/sample.html">成果物サンプル</a></li>
+        <li><a href="docs/curriculum.html">カリキュラム設計書</a></li>
+        <li><a href="legal/memorandum.html">覚書ひな形</a></li>
+      </ul></div>
+      <div class="zone z3"><span class="who">講座を回す</span><h3>準備と進行</h3><p>各回の3日前と前日に開きます。</p><ul>
+        <li><a href="docs/handbook.html">講師用ハンドブック</a></li>
+        <li><a href="slides.html">登壇資料</a></li>
+        <li><a href="plan.html">受講者向け資料の見本</a></li>
+        <li><a href="forms.html">フォーム設置手順</a></li>
+        <li><a href="agent.html">エージェント設計</a></li>
+      </ul></div>
+      <div class="zone z4"><span class="who">講師自身</span><h3>学ぶ・調べる</h3><p>受講者の一歩先を歩き続けるために。</p><ul>
+        <li><a href="roadmap.html">学習ロードマップ</a></li>
+        <li><a href="models.html">モデルと用語</a></li>
+        <li><a href="automation.html">版と言語と点検</a></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
 
-<div class="okbox" style="margin-top:2rem;"><b>2026年9月版。提案資料の差し替えは完了しています。</b>8月の初版から4点変わりました。①1回 <b>90分 → 120分</b>（全12回で18時間 → <b>24時間</b>）。増えた30分はすべて定着に使い、教える内容は増やしません。②受講者は<b>すでにChatGPTを使っている</b>前提に変更。③第2回を「入門」から「<b>今の使い方を作り直す</b>」へ。④<b>初回120分を能力把握の回</b>として独立設計（実演観察の3課題・観察記録シート・レベル判定）。進行の詳細はすべて講師用ハンドブック（05）に入っています。</div>
 
-<section>
-  <div class="sh"><span class="k">01</span><h2>いつ、どれを使うのか。</h2></div>
-  <p class="lead">19点の制作物（未収録の予備1点を含む）を、案件の時間軸に沿って案内します。受講者が決まったら、受講者別キットの白紙を複写して準備を始めます。</p>
-  <div class="tl">
+
+
+<section class="band" id="s1">
+  <div class="wrap">
+  <p class="eyebrow">01　使う順番</p>
+  <h2 class="sec-h rv">いつ、どれを使うのか。</h2>
+  <p class="sec-lead rv">19点の制作物（未収録の予備1点を含む）を、案件の時間軸に沿って案内します。受講者が決まったら、受講者別キットの白紙を複写して準備を始めます。</p>
+  <div class="okbox rv" style="margin-top:1.8rem"><b>2026年9月版。提案資料の差し替えは完了しています。</b>8月の初版から4点変わりました。①1回 <b>90分 → 120分</b>（全12回で18時間 → <b>24時間</b>）。増えた30分はすべて定着に使い、教える内容は増やしません。②受講者は<b>すでにChatGPTを使っている</b>前提に変更。③第2回を「入門」から「<b>今の使い方を作り直す</b>」へ。④<b>初回120分を能力把握の回</b>として独立設計（実演観察の3課題・観察記録シート・レベル判定）。進行の詳細はすべて講師用ハンドブック（05）に入っています。</div>
+  <div class="tl rv">
 
     <div class="ph">
       <div class="when"><span class="t">STEP 01</span><span class="n">提案するとき</span></div>
@@ -245,12 +256,15 @@ footer{padding:2rem 0 3.2rem; font-size:.79rem; color:var(--ink-3); line-height:
     </div>
 
   </div>
+  </div>
 </section>
 
-<section>
-  <div class="sh"><span class="k">02</span><h2>制作物 19点。</h2></div>
-  <p class="lead">Webページはそのまま開き、ファイルはリンクからダウンロードできます。受講者別キット（19）は7枚で1点として数えます。集合研修版（18）の予備1点だけは未収録で、掲載済みは18点です。</p>
-  <div class="cards">
+<section class="band alt" id="s2">
+  <div class="wrap">
+  <p class="eyebrow">02　制作物</p>
+  <h2 class="sec-h rv">制作物 19点。</h2>
+  <p class="sec-lead rv">Webページはそのまま開き、ファイルはリンクからダウンロードできます。受講者別キット（19）は7枚で1点として数えます。集合研修版（18）の予備1点だけは未収録で、掲載済みは18点です。</p>
+  <div class="cards rv">
 
     <div class="c">
       <div class="top">
@@ -468,15 +482,22 @@ footer{padding:2rem 0 3.2rem; font-size:.79rem; color:var(--ink-3); line-height:
       <div class="bot"><span class="w">使いかた</span>使い方から始め、アクセスを限定した保管先へ複写。<b>記入済みの写しは公開リポジトリに置かず、名前は仮名か記号にする</b>
       <div class="links"><a class="go" href="templates/受講者別キット/00_使い方.md">使い方を開く →</a></div></div>
     </div>
-    </div>
 
+  </div>
   </div>
 </section>
 
-<section>
-  <div class="sh"><span class="k">03</span><h2>講座の骨格。</h2></div>
-  <p class="lead">「自分が使う」から「会社で回る」まで積み上げ、そこから「仕組みでつなぐ」「組織に載せる」「事業を組み直す」へ進みます。前の回の成果物が次の回の材料になるため、欠席には必ず個別補講を入れます。</p>
-  <div class="tw">
+<section class="band" id="s3">
+  <div class="wrap">
+  <p class="eyebrow">03　講座の骨格</p>
+  <h2 class="sec-h rv">講座の骨格。</h2>
+  <p class="sec-lead rv">「自分が使う」から「会社で回る」まで積み上げ、そこから「仕組みでつなぐ」「組織に載せる」「事業を組み直す」へ進みます。前の回の成果物が次の回の材料になるため、欠席には必ず個別補講を入れます。</p>
+  <div class="course rv">
+    <div class="half"><h3>基礎編 <small>自分が使う → 会社で回る</small></h3><div class="steps"><div class="st"><span class="n">第1回</span><b>現状把握と地図づくり</b></div><div class="st"><span class="n">第2回</span><b>今のChatGPTの使い方を作り直す</b></div><div class="st"><span class="n">第3回</span><b>文書とコミュニケーションのAI化</b></div><div class="st"><span class="n">第4回</span><b>数字と判断のAI化</b></div><div class="st"><span class="n">第5回</span><b>自社専用AIをつくる</b></div><div class="st staff"><span class="n">第6回</span><b>社内へのお披露目と12か月計画</b></div></div></div>
+    <div class="half adv"><h3>上級編 <small>つなぐ → 組織に載せる → 組み直す</small></h3><div class="steps"><div class="st"><span class="n">第7回</span><b>手作業のつなぎ目をなくす</b></div><div class="st"><span class="n">第8回</span><b>社内の知識を検索できるようにする</b></div><div class="st"><span class="n">第9回</span><b>複数の工程をまとめて任せる</b></div><div class="st"><span class="n">第10回</span><b>品質を測る・壊れたら気づく</b></div><div class="st"><span class="n">第11回</span><b>組織に載せる</b></div><div class="st staff"><span class="n">第12回</span><b>AIを前提に事業を組み直す</b></div></div></div>
+  </div>
+  <p class="arrowdown rv">前の回の成果物が、次の回の材料になります。各回で手元に残るものは下の表のとおりです。</p>
+  <div class="tw rv">
     <table>
       <thead><tr><th>回</th><th>テーマ</th><th>手元に残るもの</th></tr></thead>
       <tbody>
@@ -495,20 +516,23 @@ footer{padding:2rem 0 3.2rem; font-size:.79rem; color:var(--ink-3); line-height:
       </tbody>
     </table>
   </div>
-  <div class="warnbox"><b>時間要件は24時間で単独クリア。ただし急所は時間ではありません。</b>120分×12回＝24時間なので、人材開発支援助成金（事業展開等リスキリング支援コース）の「実訓練時間10時間以上」はパッケージ単独で満たします（基礎編のみの12時間でも満たす）。中小企業は経費助成75%、上限は10〜100時間未満で1人30万円。計画届は訓練開始日の<b>6か月前から1か月前までの間</b>。制度は<b>令和8年度末までの時限措置</b>です。<br><br><b>令和8年8月3日の改正で、厚労省は対象外の例として「生成AIを利用するために汎用的なプロンプトの作り方を学ぶ訓練」を名指ししました。</b>対象になる例は「生成AIを活用して商品提案書の構成案作成、文章生成、修正方法を学ぶ営業担当者向けの訓練」。本講座は各回の演習を受講企業の実業務・実データに限定しているため後者ですが、<b>それは計画届の書き方で決まります</b>。各回の「手元に残るもの」を到達目標にそのまま転記するのが最も説明力があります。なお「既存ソフトの操作習得のみ対象外」は令和6年4月版から既にある要件で、8月3日改正の内容ではありません。改正で新設されたのは<b>eラーニング訓練の同一労働者・一の年度1回まで</b>という制限です（一般の訓練は年3回まで）。<br><br><b>案件ごとに労働局へ確認する5項目：</b>①オンライン1対1のOFF-JT該当性　②<b>オンライン1対1がeラーニング扱いにならないか</b>（なると年1回制限が直撃）　③本講座の構成が「汎用的なプロンプトの作り方」に当たらないか　④社員同席回（第6・12回）の計上可否　⑤訓練時間の記録様式。隔週12回は約5.5か月かかるため、<b>2026年11月以降の開始は年度をまたぎます</b>。申請の可否は断定せず、代行も請けないこと。</div>
+  <div class="warnbox rv"><b>時間要件は24時間で単独クリア。ただし急所は時間ではありません。</b>120分×12回＝24時間なので、人材開発支援助成金（事業展開等リスキリング支援コース）の「実訓練時間10時間以上」はパッケージ単独で満たします（基礎編のみの12時間でも満たす）。中小企業は経費助成75%、上限は10〜100時間未満で1人30万円。計画届は訓練開始日の<b>6か月前から1か月前までの間</b>。制度は<b>令和8年度末までの時限措置</b>です。<br><br><b>令和8年8月3日の改正で、厚労省は対象外の例として「生成AIを利用するために汎用的なプロンプトの作り方を学ぶ訓練」を名指ししました。</b>対象になる例は「生成AIを活用して商品提案書の構成案作成、文章生成、修正方法を学ぶ営業担当者向けの訓練」。本講座は各回の演習を受講企業の実業務・実データに限定しているため後者ですが、<b>それは計画届の書き方で決まります</b>。各回の「手元に残るもの」を到達目標にそのまま転記するのが最も説明力があります。なお「既存ソフトの操作習得のみ対象外」は令和6年4月版から既にある要件で、8月3日改正の内容ではありません。改正で新設されたのは<b>eラーニング訓練の同一労働者・一の年度1回まで</b>という制限です（一般の訓練は年3回まで）。<br><br><b>案件ごとに労働局へ確認する5項目：</b>①オンライン1対1のOFF-JT該当性　②<b>オンライン1対1がeラーニング扱いにならないか</b>（なると年1回制限が直撃）　③本講座の構成が「汎用的なプロンプトの作り方」に当たらないか　④社員同席回（第6・12回）の計上可否　⑤訓練時間の記録様式。隔週12回は約5.5か月かかるため、<b>2026年11月以降の開始は年度をまたぎます</b>。申請の可否は断定せず、代行も請けないこと。</div>
+  </div>
 </section>
 
-<section>
-  <div class="sh"><span class="k">04</span><h2>なぜ、この設計にしたのか。</h2></div>
-  <p class="lead">あとから「なぜこうなっているのか」が分からなくなりがちな判断を、理由ごと残しておきます。</p>
-  <div class="dec">
+<section class="band alt" id="s4">
+  <div class="wrap">
+  <p class="eyebrow">04　設計の理由</p>
+  <h2 class="sec-h rv">なぜ、この設計にしたのか。</h2>
+  <p class="sec-lead rv">あとから「なぜこうなっているのか」が分からなくなりがちな判断を、理由ごと残しておきます。</p>
+  <div class="dec rv">
     <div class="r">
       <div class="q">なぜ知識講座にしなかったのか</div>
-      <div class="a">中小企業がAI導入で止まる理由の第1位は「成功事例・活用事例の情報が足りない」（83.3%）。<b>不足しているのは知識ではなく「自社の場合はこうなる」という具体像</b>です。だから一般論の講義を最小化し、受講者自身の実データを教材にしました。</div>
+      <div class="a"><span class="stat">83.3%</span>中小企業がAI導入で止まる理由の第1位は「成功事例・活用事例の情報が足りない」（83.3%）。<b>不足しているのは知識ではなく「自社の場合はこうなる」という具体像</b>です。だから一般論の講義を最小化し、受講者自身の実データを教材にしました。</div>
     </div>
     <div class="r">
       <div class="q">なぜ1対1が効くのか</div>
-      <div class="a">導入検討段階の壁の第1位は「推進人材がいない」（32.0%）。中小企業には社長の代わりに進める人がいません。1対1は<b>社長の代わりに推進役が横に座る場</b>として、この構造に直接効きます。</div>
+      <div class="a"><span class="stat">32.0%</span>導入検討段階の壁の第1位は「推進人材がいない」（32.0%）。中小企業には社長の代わりに進める人がいません。1対1は<b>社長の代わりに推進役が横に座る場</b>として、この構造に直接効きます。</div>
     </div>
     <div class="r">
       <div class="q">なぜ社内へのお披露目を置いたのか</div>
@@ -520,7 +544,7 @@ footer{padding:2rem 0 3.2rem; font-size:.79rem; color:var(--ink-3); line-height:
     </div>
     <div class="r">
       <div class="q">なぜ上級編に品質測定の回があるのか</div>
-      <div class="a">導入後の課題として「効果測定・成果可視化が困難」が21.3%。品質を測れないと改善も社内説明もできません。正解セット10件を作って月1回流すだけの素朴な仕組みですが、<b>これを教えられる講師は少なく、そのまま差別化になります</b>。</div>
+      <div class="a"><span class="stat">21.3%</span>導入後の課題として「効果測定・成果可視化が困難」が21.3%。品質を測れないと改善も社内説明もできません。正解セット10件を作って月1回流すだけの素朴な仕組みですが、<b>これを教えられる講師は少なく、そのまま差別化になります</b>。</div>
     </div>
     <div class="r">
       <div class="q">なぜ「ChatGPT既利用」を前提にしたのか</div>
@@ -535,11 +559,14 @@ footer{padding:2rem 0 3.2rem; font-size:.79rem; color:var(--ink-3); line-height:
       <div class="a">成果物イメージに載っている削減時間は、講座で提示する目標水準であり、実績ではありません。実績として掲載する場合は、確認済みの根拠と書面の許諾を別途確認します。</div>
     </div>
   </div>
+  </div>
 </section>
 
-<section>
-  <div class="sh"><span class="k">05</span><h2>次にやること。</h2></div>
-  <div class="next">
+<section class="band" id="s5">
+  <div class="wrap">
+  <p class="eyebrow">05　次にやること</p>
+  <h2 class="sec-h rv">次にやること。</h2>
+  <div class="next rv">
     <div class="nx">
       <div class="i">1</div>
       <div>
@@ -569,11 +596,14 @@ footer{padding:2rem 0 3.2rem; font-size:.79rem; color:var(--ink-3); line-height:
       </div>
     </div>
   </div>
+  </div>
 </section>
 
-<section>
-  <div class="sh"><span class="k">06</span><h2>まだ決まっていないこと。</h2></div>
-  <div class="open">
+<section class="band alt" id="s6">
+  <div class="wrap">
+  <p class="eyebrow">06　未決事項</p>
+  <h2 class="sec-h rv">まだ決まっていないこと。</h2>
+  <div class="open rv">
     <div class="o"><span class="b">◇</span><span>開催時期と、初回までの日程<i>助成金を使うなら計画届から逆算。第6回・第12回の社内お披露目の日程も初回に確定させる</i></span></div>
     <div class="o"><span class="b">◇</span><span>録画の社内共有範囲と、機密資料の保持期限<i>初回に書面で合意する雛形が未作成。「この区間は録画を止める」運用にすると踏み込みやすい</i></span></div>
     <div class="o"><span class="b">◇</span><span>回と回の間の質問窓口をどのツールで運用するか<i>返信の目安時間を明示する前提。1対1では詰まったまま2週間放置されると講座が止まる</i></span></div>
@@ -581,13 +611,24 @@ footer{padding:2rem 0 3.2rem; font-size:.79rem; color:var(--ink-3); line-height:
     <div class="o"><span class="b">◇</span><span>診断結果を受講者本人へ自動返信するか<i>Apps Scriptに数行足せば対応可能。まずは手動で返して反応を見てからでよい</i></span></div>
     <div class="o"><span class="b">◇</span><span>修了後のフォローアップ商品<i>第10回の月次チェックが自然な接点。月1回の伴走として別建てにするのが有力</i></span></div>
   </div>
+  </div>
 </section>
 
-</main>
 
-<footer class="wrap">
+<footer class="endnote">
+  <div class="wrap">
   <p>設計の根拠：中小企業基盤整備機構「中小企業のAI等の利活用に係る実態調査」（2026年3月）／商工中金「中小企業の生成AIの利用にかかる調査」（2026年1月調査・3月公表）。制度・プラン・機能名に関する記載は<b>2026年9月時点</b>のものです。この領域は数週間で変わるため、案件の開始前に料金と主要機能名だけは必ず再確認してください（3か月ごとの見直しをハンドブック第5部に定めています）。</p>
   <p style="margin-top:.6rem;">本サイトに掲載している事例・数値は、講座の目標水準を示すための説明用の例であり、実績値ではありません。検索エンジンには登録していません（noindex）。</p>
+  </div>
 </footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+/* 旧デザインのページを、共通デザイン（site.css）の色と文字に揃える上書き */
+:root:root:root{
+  --bg:#f5f5f7; --card:#ffffff; --card-2:#fafafc; --card-3:#ececf0;
+  --paper:#ffffff; --paper-2:#f5f5f7; --paper-3:#ececf0;
+  --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b;
+  --rule:#e8e8ed; --rule-2:#d2d2d7;
+  --pine:#0071e3; --pine-soft:#e8f1fc; --pine-line:#a9c9f0;
+  --indigo:#0071e3; --indigo-soft:#e8f1fc; --indigo-line:#a9c9f0;
+  --blue:#0071e3; --blue-soft:#e8f1fc; --blue-line:#a9c9f0; --ink-blue:#0071e3;
+  --teal:#0071e3; --teal-soft:#e8f1fc; --teal-line:#a9c9f0;
+  --graphite:#1d1d1f; --graphite-soft:#f5f5f7;
+  --brass:#b64400; --brass-soft:#fdf0e7; --gold:#b64400; --gold-soft:#fdf0e7; --gold-line:#f0c7a8;
+  --brick:#b64400; --brick-soft:#fdf0e7; --seal:#b64400; --seal-soft:#fdf0e7;
+  --alert:#c4290f; --alert-soft:#fdecea;
+  --green:#1a7f45; --green-soft:#e6f4ec; --leaf:#1a7f45; --leaf-soft:#e6f4ec; --done:#1a7f45;
+  --shadow:0 2px 6px rgba(0,0,0,.04),0 18px 40px -24px rgba(0,0,0,.22);
+}
+@media (prefers-color-scheme:dark){
+  :root:root:root{
+    --bg:#000000; --card:#1c1c1e; --card-2:#232325; --card-3:#2c2c2e;
+    --paper:#1c1c1e; --paper-2:#000000; --paper-3:#2c2c2e;
+    --ink:#f5f5f7; --ink-2:#a1a1a6; --ink-3:#8e8e93;
+    --rule:#2c2c2e; --rule-2:#424245;
+    --pine:#2997ff; --pine-soft:#0d2540; --pine-line:#1f4f80;
+    --indigo:#2997ff; --indigo-soft:#0d2540; --indigo-line:#1f4f80;
+    --blue:#2997ff; --blue-soft:#0d2540; --blue-line:#1f4f80; --ink-blue:#2997ff;
+    --teal:#2997ff; --teal-soft:#0d2540; --teal-line:#1f4f80;
+    --graphite:#f5f5f7; --graphite-soft:#1c1c1e;
+    --brass:#ff9f5a; --brass-soft:#33200f; --gold:#ff9f5a; --gold-soft:#33200f; --gold-line:#6b3f1d;
+    --brick:#ff9f5a; --brick-soft:#33200f; --seal:#ff9f5a; --seal-soft:#33200f;
+    --alert:#ff6a55; --alert-soft:#3a1712;
+    --green:#4cc38a; --green-soft:#12291d; --leaf:#4cc38a; --leaf-soft:#12291d; --done:#4cc38a;
+    --shadow:0 2px 6px rgba(0,0,0,.5),0 18px 40px -24px rgba(0,0,0,.9);
+  }
+}
+body.lg{background:var(--bg);color:var(--ink);font-family:var(--x-font);-webkit-font-smoothing:antialiased;font-feature-settings:"palt";}
+body.lg :not(code,pre,kbd,samp,code *,pre *,svg *){font-family:var(--x-font);}
+body.lg :is(h1,h2,h3){letter-spacing:.005em;font-weight:700;}
+body.lg h1{letter-spacing:-.005em;}
+body.lg a{text-underline-offset:.18em;}
+body.lg h1{font-size:clamp(2.1rem,5.6vw,3.4rem)!important;line-height:1.2!important;}
+body.lg .rounded-lg{border-radius:18px!important;}
+body.lg .rounded-sm{border-radius:10px!important;}

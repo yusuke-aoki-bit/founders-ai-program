@@ -9,10 +9,10 @@
 <title>第9回 複数の工程をまとめて任せる｜各回の資料</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>📖</text></svg>">
 <style>
-:root{color-scheme:light dark;--ink:#141413;--sub:#5e5d59;--line:#e3dccb;--bg:#faf9f5;--card:#fff;--acc:#8C6111;--seal:#B04A2F;--navy:#2F4F6B;--ok:#eef5ee}
-@media (prefers-color-scheme:dark){:root{--ink:#ece9e1;--sub:#a9a59b;--line:#3a3833;--bg:#1a1917;--card:#23221f;--acc:#D9A63C;--seal:#e07a5f;--navy:#9cc0e0;--ok:#22302a}}
+:root{color-scheme:light dark;--ink:#1d1d1f;--sub:#6e6e73;--line:#e8e8ed;--bg:#ffffff;--card:#f5f5f7;--acc:#0071e3;--seal:#b64400;--navy:#0058b0;--ok:#e6f4ec}
+@media (prefers-color-scheme:dark){:root{--ink:#f5f5f7;--sub:#a1a1a6;--line:#2c2c2e;--bg:#000000;--card:#1c1c1e;--acc:#2997ff;--seal:#ff9f5a;--navy:#6cb6ff;--ok:#12291d}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:46rem;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2rem) 4rem}
 .top{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.82rem;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:.6rem}
 .top a{color:inherit}
@@ -22,7 +22,7 @@ header.hd{margin:1.6rem 0 1.2rem}
 .hd .sub{color:var(--sub);margin:0}
 table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem;font-size:.95rem}
 th,td{border:1px solid var(--line);padding:.55rem .7rem;vertical-align:top;text-align:left}
-th{background:rgba(140,97,17,.07);font-weight:700}
+th{background:rgba(0,113,227,.06);font-weight:700}
 table.kv th[scope=row]{width:32%}
 .summary th{width:8.5rem}
 section{margin-top:2.2rem}
@@ -32,26 +32,26 @@ h2 .kk{font-size:.8rem;color:var(--sub);margin-right:.5rem;font-weight:500}
 h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
 .lead{font-weight:700;color:var(--navy);font-size:1.05rem}
 .punch{font-weight:700;color:var(--seal);border-left:4px solid var(--seal);padding:.2rem 0 .2rem .8rem}
-.lesson{background:var(--ok);padding:.5rem .8rem;font-weight:700;border-radius:4px}
+.lesson{background:var(--ok);padding:.5rem .8rem;font-weight:700;border-radius:10px}
 .lesson:before{content:"→ ";color:var(--seal)}
-.quote{background:var(--card);border:1px solid var(--line);border-left:5px solid #c9bfa8;padding:.5rem .8rem;margin:.4rem 0}
+.quote{background:var(--card);border:1px solid var(--line);border-left:5px solid #d2d2d7;padding:.5rem .8rem;margin:.4rem 0}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.cmp>div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem}
+.cmp>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.6rem .9rem}
 .cmp .lb{font-size:.82rem;color:var(--sub);font-weight:700}
 @media(max-width:640px){.cmp{grid-template-columns:1fr}}
 ol.flow{padding-left:1.4rem}
 ol.flow li{margin:.3rem 0}
-.step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem 1rem .8rem;margin:1rem 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.4rem 1rem .8rem;margin:1rem 0}
 .step h3{margin-top:.6rem}
 .step h3 .sn{color:var(--seal);font-size:.85rem;margin-right:.5rem}
 .step .lb{font-size:.82rem;color:var(--sub);font-weight:700;margin:.6rem 0 .1rem}
-pre{white-space:pre-wrap;word-break:break-word;background:rgba(140,97,17,.06);border:1px solid var(--line);padding:.6rem .8rem;border-radius:4px;font:inherit;font-size:.93rem;margin:.2rem 0}
-.ok{background:var(--ok);padding:.4rem .7rem;border-radius:4px;margin:.2rem 0}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,113,227,.05);border:1px solid var(--line);padding:.6rem .8rem;border-radius:10px;font:inherit;font-size:.93rem;margin:.2rem 0}
+.ok{background:var(--ok);padding:.4rem .7rem;border-radius:10px;margin:.2rem 0}
 .qa dt{font-weight:700;color:var(--navy);margin-top:.9rem}
 .qa dt:before{content:"Q　";color:var(--seal)}
 .qa dd{margin:.2rem 0 0}
 .qa dd:before{content:"A　";color:var(--navy);font-weight:700}
-.hw{background:var(--ok);font-weight:700;font-size:1.05rem;padding:.7rem 1rem;border-radius:6px}
+.hw{background:var(--ok);font-weight:700;font-size:1.05rem;padding:.7rem 1rem;border-radius:16px}
 .note{color:var(--sub);font-size:.9rem}
 nav.pn{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.92rem}
 nav.pn a{color:var(--acc)}
@@ -59,7 +59,7 @@ nav.pn a{color:var(--acc)}
 .toc a{color:var(--acc)}
 @media(max-width:640px){.toc{columns:1}}
 ol.list{padding:0;list-style:none}
-ol.list li{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:.6rem 0;padding:.7rem 1rem}
+ol.list li{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:.6rem 0;padding:.7rem 1rem}
 ol.list a{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem}
 ol.list a:hover{text-decoration:underline}
 ol.list .n{color:var(--seal);font-weight:700;margin-right:.5rem}
