@@ -1,4 +1,4 @@
-<title>講座づくりの全体像</title>
+<title>講師用トップ</title>
 <style>
 /* トップページ固有の部品（共通は assets/site.css） */
 .x .okbox{position:relative;padding-left:4rem!important;background:var(--x-card);border-radius:var(--x-r);padding:1.4rem 1.5rem;box-shadow:var(--x-shadow);font-size:.92rem;color:var(--x-ink-2);line-height:1.85;}
@@ -130,12 +130,14 @@ a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
   <div class="wrap">
     <p class="eyebrow">00　このサイトの地図</p>
     <h2 class="sec-h rv">誰が、いつ開くページか。</h2>
-    <p class="sec-lead rv">ページは読む人で4つに分かれます。受講者に送るのは青の列だけです。青の列のページには講師用のナビを出していません。</p>
+    <p class="sec-lead rv">ページは読む人で4つに分かれます。受講者に送るのは青の列だけで、サイトのトップ（index.html）1ページにまとめています。トップには講師用のナビを出していません（いちばん下に小さく「講師用」の入口だけあります）。</p>
     <div class="map rv">
-      <div class="zone z1"><span class="who">受講者に送る</span><h3>受講者向け</h3><p>講師用ページへのリンクは張っていません。</p><ul>
-        <li><a href="student.html">受講のご案内</a></li>
-        <li><a href="ai-map.html">図解 AIの全体像</a></li>
-        <li><a href="handouts/index.html">読む資料（全12回）</a></li>
+      <div class="zone z1"><span class="who">受講者に送る</span><h3>受講者向け（1ページ）</h3><p>メニューはページ内で移動します。</p><ul>
+        <li><a href="index.html#guide">受講のご案内</a></li>
+        <li><a href="index.html#course">12回の内容・各回の資料</a></li>
+        <li><a href="index.html#ai">AIを知る（図解）</a></li>
+        <li><a href="index.html#terms">用語</a></li>
+        <li><a href="index.html#faq">よくあるご質問</a></li>
       </ul></div>
       <div class="zone z2"><span class="who">提案・契約</span><h3>見せる・取り決める</h3><p>金額の妥当性を、現物で説明します。</p><ul>
         <li><a href="deliverables.html">受講成果物イメージ</a></li>
@@ -153,7 +155,7 @@ a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
       <div class="zone z4"><span class="who">講師自身</span><h3>学ぶ・調べる</h3><p>受講者の一歩先を歩き続けるために。</p><ul>
         <li><a href="roadmap.html">学習ロードマップ</a></li>
         <li><a href="models.html">モデルと用語</a></li>
-        <li><a href="automation.html">版と言語と点検</a></li>
+        <li><a href="automation.html">バージョン管理と言語</a></li>
       </ul></div>
     </div>
   </div>
@@ -197,7 +199,7 @@ a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
         <p>受講者に診断シートを送り、現在地を数値で把握します。回答の「時間がかかっている業務」欄が、そのまま第1回の演習題材になります。Googleフォーム版とExcel版は配点が同一なので、どちらを使っても構いません。</p>
         <div class="uses">
           <span class="use"><span class="d">DOCX</span>覚書（基本契約に足す。弁護士確認済みのもの）</span>
-          <a class="use" href="student.html"><span class="d">WEB</span>受講のご案内（受講者に送る）</a>
+          <a class="use" href="index.html#guide"><span class="d">WEB</span>受講者向けページ（トップ。受講者に送る）</a>
           <a class="use" href="templates/受講者別キット/00_使い方.md"><span class="d">MD</span>受講者別キット（講師が複写して記入）</a>
           <span class="use"><span class="d">FORM</span>AIスキル診断（①のURL）</span>
           <span class="use"><span class="d">XLSX</span>AIスキル診断_事前アンケート</span>
@@ -437,12 +439,12 @@ a.use:hover{text-decoration:none;background:var(--x-blue-soft);}
     <div class="c">
       <div class="top">
         <span class="num">17 ／ 受講者に渡す</span>
-        <h3>受講のご案内</h3>
+        <h3>受講者向けページ（トップ）</h3>
         <div class="fmt">WEB ページ</div>
       </div>
-      <div class="mid">受講が決まった方に送るページ。初回の持ち物、120分の進み方、12回で持ち帰るもの、各回の準備、用語、よくある質問、録画と機密の扱いまで1枚に。<b>初回配布物をWebに置き換えたもの</b>です。</div>
-      <div class="bot"><span class="w">使いかた</span>申込が決まったらURLを送る。<b>講師用ページへのリンクは張っていない</b>ので、受講者が迷い込むことはない
-      <div class="links"><a class="go" href="student.html" target="_blank" rel="noopener">開く →</a></div></div>
+      <div class="mid">受講が決まった方に送る1ページ（サイトのトップ）。初回の持ち物、120分の進み方、12回で持ち帰るもの、各回の準備、用語、よくある質問、録画と機密の扱い、各回の資料への入口、図解「AIを知る」まで1枚に。<b>初回配布物をWebに置き換えたもの</b>です。</div>
+      <div class="bot"><span class="w">使いかた</span>申込が決まったらURLを送る。<b>講師用ナビは出していない</b>（ページ末尾に小さな「講師用」の入口だけ）
+      <div class="links"><a class="go" href="index.html" target="_blank" rel="noopener">開く →</a></div></div>
     </div>
 
     <div class="c">

@@ -231,23 +231,23 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
   <div class="lg">
     <div class="pic"><div class="fence"><div class="mini sm"></div><div class="mini sm"></div></div></div>
     <h4>ガードレール ＝ 囲い</h4>
-    <p>全体にかける決まりです。入れてはいけない情報、人の承認が要る操作、止め方、点検。箱がいくつ増えても、この囲いの中で動かします。</p>
+    <p>全体にかける決まりです。入れてはいけない情報、人の承認が要る操作、止め方、チェック。箱がいくつ増えても、この囲いの中で動かします。</p>
   </div>
 </div>
 <div class="lg" style="margin:0 0 1.2rem">
   <div class="pic"><div class="mini" style="border-color:var(--ink);background:var(--card-2)"></div><span class="arrow">⇄</span><div style="display:flex;flex-direction:column;gap:4px"><div class="mini sm" style="height:16px"></div><div class="mini sm" style="height:16px"></div><div class="mini sm" style="height:16px"></div></div></div>
   <h4>スーパーバイザー ＝ 取りまとめ役</h4>
-  <p>箱が増えてきたら、取りまとめ役を1つ置きます。仕事を分けて各ワーカーに渡し、結果を集めて点検します。自分では作業をしません。ワーカーは ChatGPT・Claude Code・Codex のどれでも動かせます。設計ボードの「スーパーバイザーが振り分ける」で切り替えます。</p>
+  <p>箱が増えてきたら、取りまとめ役を1つ置きます。仕事を分けて各ワーカーに渡し、結果を集めてチェックします。自分では作業をしません。ワーカーは ChatGPT・Claude Code・Codex のどれでも動かせます。設計ボードの「スーパーバイザーが振り分ける」で切り替えます。</p>
 </div>
 <p class="fine">設計の順番は、<strong>囲い → 箱を1つ → つなぐ</strong>です。先に囲いを決めておくと、あとから箱を足しても事故が起きにくくなります。</p>
 
 <h2 id="board"><span class="no">02</span>設計ボード</h2>
-<p class="h2sub">箱を押すと、下で中身を変えられます。箱のあいだの「関所」は、押すと置けます。変えるたびに、色と下の点検結果が変わります。内容はこのブラウザに保存されます。</p>
+<p class="h2sub">箱を押すと、下で中身を変えられます。箱のあいだの「関所」は、押すと置けます。変えるたびに、色と下のチェック結果が変わります。内容はこのブラウザに保存されます。</p>
 
 <div class="bar">
   <span style="font-size:.82rem;color:var(--ink-2)">ひな形から始める：</span>
   <button class="b" data-preset="minutes">議事録 → 状況まとめ</button>
-  <button class="b" data-preset="proposal">提案書の点検</button>
+  <button class="b" data-preset="proposal">提案書のチェック</button>
   <button class="b" data-preset="inquiry">問い合わせの一次回答</button>
   <button class="b" data-preset="sup">スーパーバイザーで調べてまとめる</button>
   <span class="sp"></span>
@@ -266,7 +266,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     <span><i style="border-color:var(--alert)"></i>自動で実行</span>
     <span><i style="border-color:var(--brass);background:var(--brass)"></i>関所（人が確認）</span>
     <span id="errKey"><i style="border:0;background:var(--alert);height:6px;border-radius:3px;width:22px"></i>誤りの広がり</span>
-    <span id="supKey" hidden><i style="border-color:var(--ink);background:var(--card-2)"></i>スーパーバイザー（分ける・集める・点検）</span>
+    <span id="supKey" hidden><i style="border-color:var(--ink);background:var(--card-2)"></i>スーパーバイザー（分ける・集める・チェック）</span>
   </div>
 </div>
 
@@ -285,7 +285,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
       <div class="tg" id="fRounds"></div>
       <label class="f">関所</label>
       <div id="fSupGates"></div>
-      <p class="fine">スーパーバイザーは自分では作業をしません。仕事を分けてワーカーに渡し、結果を集めて点検します。</p>
+      <p class="fine">スーパーバイザーは自分では作業をしません。仕事を分けてワーカーに渡し、結果を集めてチェックします。</p>
     </div>
     <div id="agFields">
     <label class="f" for="fName">名前（役割が分かる名前に）</label>
@@ -366,7 +366,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
   <li><div><b>ある質問・ない質問で確かめる</b><span>資料にある質問と、ない質問を1つずつ投げます。ない質問に「記載がありません」と答えれば合格です。</span></div></li>
   <li><div><b>2つ目の箱をつなぐ</b><span>最初の箱の直後に関所を置いてから、次の箱へ渡します。</span></div></li>
   <li><div><b>わざと壊す</b><span>入力を1つ欠けさせて流し、どこで止まるか、どこで気づけるかを見ます。</span></div></li>
-  <li><div><b>きっかけと点検を入れる</b><span>動いてから、時刻や新着で動かします。毎月、同じ質問で点検します。</span></div></li>
+  <li><div><b>きっかけとチェックを入れる</b><span>動いてから、時刻や新着で動かします。毎月、同じ質問でチェックします。</span></div></li>
 </ol>
 
 <div class="card">
@@ -387,7 +387,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
 
 <div class="card">
   <h3 style="margin:0 0 .5rem;font-size:1rem">スーパーバイザーとワーカーを、Codex・Claude Code で動かす</h3>
-  <p style="margin:0 0 .6rem">設計ボードで「スーパーバイザーが振り分ける」を選ぶと、スーパーバイザーが仕事を分けて、ワーカーに渡し、結果を集めて点検する形になります。ワーカーは1体ずつ、ChatGPT・Claude Code・Codex のどれで動かすかを選べます。</p>
+  <p style="margin:0 0 .6rem">設計ボードで「スーパーバイザーが振り分ける」を選ぶと、スーパーバイザーが仕事を分けて、ワーカーに渡し、結果を集めてチェックする形になります。ワーカーは1体ずつ、ChatGPT・Claude Code・Codex のどれで動かすかを選べます。</p>
   <div class="tbl"><table>
     <thead><tr><th>動かす場所</th><th>スーパーバイザーからの渡し方</th><th>置くもの</th></tr></thead>
     <tbody>
@@ -421,7 +421,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     <tr><td>3 数字を扱う箱</td><td>表を読ませる箱を作る。検算を関所として置く</td><td>月次レポートの箱</td><td>第4回</td></tr>
     <tr><td>4 つなぐ</td><td>2つ以上の箱を並べ、関所の位置を決める。わざと壊す</td><td>つなぎ方の設計書</td><td>第9回</td></tr>
     <tr><td>5 きっかけで動かす</td><td>時刻・新着で動かす。止め方を決める</td><td>自動で流れる仕組み1本</td><td>第7回</td></tr>
-    <tr><td>6 点検する</td><td>毎月、同じ質問で採点する</td><td>点検の質問と記録</td><td>第8回・第10回</td></tr>
+    <tr><td>6 チェックする</td><td>毎月、同じ質問で採点する</td><td>チェックの質問と記録</td><td>第8回・第10回</td></tr>
     <tr><td>7 社内に渡す</td><td>社員の方に見せ、権限「チャット」で渡す。ルールを1枚にする</td><td>社内説明とルール</td><td>第6回・第11回・第12回</td></tr>
   </tbody>
 </table>
@@ -441,7 +441,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     ['入れない情報',[['in1','個人名・給与は入れない'],['in2','取引先名・金額は伏せて入れる']]],
     ['人の承認が要る所',[['ap1','金額が決まる前に、人が見る'],['ap2','社外に出る前に、人が見る'],['ap3','取り消せない操作の前に、人が見る']]],
     ['設定',[['set1','設定は「常に確認」にしてある']]],
-    ['運用',[['op1','止め方を決めてある'],['op2','手作業に戻す手順を書いてある'],['op3','毎月、同じ質問で点検する']]]
+    ['運用',[['op1','止め方を決めてある'],['op2','手作業に戻す手順を書いてある'],['op3','毎月、同じ質問でチェックする']]]
   ];
   function ag(name,level,tools,doo,dont){var t={};tools.forEach(function(k){t[k]=1});return {name:name,level:level,tools:t,doo:doo,dont:dont}}
   var PRESETS={
@@ -449,7 +449,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
       agents:[ag('議事録係',1,['src','draft'],'会議のメモから、決まったこと・宿題・期限の3つに分けた議事録を作る','メモにないことを補わない／発言者の評価を書かない'),
               ag('状況まとめ係',1,['src','draft'],'議事録から、今週の進み具合と止まっている所をA4一枚にまとめる','数字を作らない／人の評価を書かない')],
       gates:[true,true],rails:{in1:1,ap2:1,set1:1}},
-    proposal:{name:'提案書の点検',trig:0,out:0,
+    proposal:{name:'提案書のチェック',trig:0,out:0,
       agents:[ag('形をそろえる係',1,['src','draft'],'出てきた提案を、費用・期間・担当・やめる基準の4項目に並べ直す','書かれていない数字を埋めない'),
               ag('抜けを指摘する係',0,['src'],'4項目のうち抜けている所と、提案者に返す質問の候補を挙げる','採用するかどうかを判断しない／人の評価をしない')],
       gates:[false,true],rails:{in1:1,set1:1}},
@@ -509,7 +509,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     if(S.trig>0 && !R.op1) r.push(['a','自動で動き出しますが、止め方が決まっていません','「スケジュール済み」から一時停止できることを確かめ、スイッチを入れます。']);
     if(S.trig>0 && !R.op2) r.push(['a','止まったときに、手作業に戻す手順がありません','自動が止まった日に、誰が何をするかを1行で書きます。']);
     if(S.agents.some(function(a){return a.level>=2}) && !R.set1) r.push(['a','実行まで任せる箱がありますが、設定が「常に確認」になっていません','設定 → アプリ →「許可を求める」を確かめます。']);
-    if(!R.op3) r.push(['a','点検の仕組みが、まだありません','動き出してからで構いません。毎月、同じ質問で採点します。']);
+    if(!R.op3) r.push(['a','チェックの仕組みが、まだありません','動き出してからで構いません。毎月、同じ質問で採点します。']);
     return {list:r,flag:flag};
   }
   function spread(){ // 誤りの広がり：箱を通るたびに増え、関所で0に戻る
@@ -532,7 +532,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     }
     if(isSup()){
       h+='<div class="conn"><button class="gate'+(S.sup.plan?' on':'')+'" data-pg="1">'+(S.sup.plan?'計画を<br>人が確認':'関所を<br>置く')+'</button></div>';
-      h+='<button class="node sup'+(sel===-1?' sel':'')+'" data-i="-1"><span class="n">スーパーバイザー</span><span class="nm">'+esc(S.sup.name||'（名前なし）')+'</span><span class="ex '+S.sup.exec+'">'+exName(S.sup.exec)+'</span><span class="rd">分ける → 渡す → 集める → 点検</span><span class="rd">差し戻しは最大 '+S.sup.rounds+' 回</span></button>';
+      h+='<button class="node sup'+(sel===-1?' sel':'')+'" data-i="-1"><span class="n">スーパーバイザー</span><span class="nm">'+esc(S.sup.name||'（名前なし）')+'</span><span class="ex '+S.sup.exec+'">'+exName(S.sup.exec)+'</span><span class="rd">分ける → 渡す → 集める → チェック</span><span class="rd">差し戻しは最大 '+S.sup.rounds+' 回</span></button>';
       h+='<div class="fan">'+S.agents.map(function(a,i){return '<div class="fr"><span class="ar">⇄</span>'+nodeHtml(a,i,false)+'</div>'}).join('')+'</div>';
       h+='<div class="conn"><button class="gate'+(S.fin?' on':'')+'" data-fg="1">'+(S.fin?'関所<br>人が確認':'関所を<br>置く')+'</button></div>';
     } else {
@@ -544,7 +544,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     }
     h+='<div class="end"><b>出す先</b><select id="selOut">'+OUT.map(function(t,i){return '<option value="'+i+'"'+(S.out===i?' selected':'')+'>'+t+'</option>'}).join('')+'</select></div>';
     $('flow').innerHTML=h;
-    // 点検
+    // チェック
     var red=C.list.filter(function(x){return x[0]==='r'}).length, amb=C.list.length-red;
     var cls=red?'r':(amb?'a':'g');
     var msg=red?'このまま動かすと事故になりうる所が '+red+' つあります':(amb?'動かす前に決めておきたい所が '+amb+' つあります':'大きな穴は見当たりません。本番の題材で、1回流してみます');
@@ -590,7 +590,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     var L=['■ 仕組みの名前：'+(S.name||'（未定）'),'■ 形：'+(isSup()?'スーパーバイザーが振り分ける':'順番に流す'),'■ きっかけ：'+TRIG[S.trig],'■ 出す先：'+OUT[S.out],''];
     if(isSup()){
       L.push('【スーパーバイザー】'+S.sup.name+'（'+exName(S.sup.exec)+'）');
-      L.push('　役目：分ける → 渡す → 集める → 点検');
+      L.push('　役目：分ける → 渡す → 集める → チェック');
       L.push('　差し戻しの上限：1つの依頼につき '+S.sup.rounds+' 回');
       L.push('　計画の関所：'+(S.sup.plan?'あり':'なし')+'／まとめの関所：'+(S.fin?'あり':'なし'));
       L.push('');
@@ -616,7 +616,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
       if(S.sup.plan) L.push('関所：振り分けの計画を人が確認');
       L.push('スーパーバイザー：'+S.sup.name+'（仕事を分けて渡す）');
       S.agents.forEach(function(a,i){L.push('　ワーカー'+(i+1)+'：'+a.name+'（'+exName(a.exec)+'・'+LV[a.level]+'）※ワーカーどうしは並んで動く')});
-      L.push('スーパーバイザー：結果を集めて点検（差し戻しは最大'+S.sup.rounds+'回）');
+      L.push('スーパーバイザー：結果を集めてチェック（差し戻しは最大'+S.sup.rounds+'回）');
       if(S.fin) L.push('関所：まとめを人が確認（出す前）');
       L.push('出す先：'+OUT[S.out]);
       return L;
@@ -689,12 +689,12 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
     L.push('・箱を足す、消す。');
     L.push('・ガードレールを、スイッチで入れる／外す。');
     L.push('');
-    L.push('【変えるたびに点検して、色で知らせること】');
+    L.push('【変えるたびにチェックして、色で知らせること】');
     L.push('・自動で実行する箱が、関所を通らずに社外へ出すとき：赤。');
     L.push('・最初の箱の直後に関所がないとき：黄。');
     L.push('・「やらないこと」が空の箱があるとき：黄。');
     L.push('・自動で動き出すのに、止め方が決まっていないとき：黄。');
-    L.push('・点検の結果は、信号（緑・黄・赤）と、理由の一覧で出す。');
+    L.push('・チェックの結果は、信号（緑・黄・赤）と、理由の一覧で出す。');
     L.push('');
     L.push('【画面の下に出すもの】');
     L.push('・いまの内容をまとめた設計書（文章）。変えるたびに書き直し、コピーするボタンを付ける。');
@@ -755,7 +755,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
   function supPrompt(){
     var R=S.rails||{}, L=[];
     if(S.sup.exec==='cc') L.push('# ファイル：CLAUDE.md（スーパーバイザーの指示）');
-    L.push('あなたは「'+S.sup.name+'」（スーパーバイザー）です。自分では作業をせず、仕事を分けてワーカーに渡し、結果を集めて点検します。');
+    L.push('あなたは「'+S.sup.name+'」（スーパーバイザー）です。自分では作業をせず、仕事を分けてワーカーに渡し、結果を集めてチェックします。');
     L.push('');
     L.push('【ワーカー】');
     S.agents.forEach(function(a){
@@ -774,7 +774,7 @@ pre.out{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMo
       else if(a.exec==='codex') L.push('　・'+a.id+'：渡す材料を workers/'+a.id+'/ に置いてから、次のコマンドを実行する → '+cxCmd(a,'依頼票')+'　最後に表示された文面を結果として受け取る。');
       else L.push('　・「'+a.name+'」：ChatGPTで動くので、依頼票をそのまま出力し、人に貼ってもらう。結果を貼り返してもらう。');
     });
-    L.push((k++)+'. 返ってきた結果を、依頼票の「終わりの条件」で点検する。満たさないものは、理由をつけて差し戻す。差し戻しは1つの依頼票につき最大'+S.sup.rounds+'回。それでも満たさなければ止めて、人に知らせる。');
+    L.push((k++)+'. 返ってきた結果を、依頼票の「終わりの条件」でチェックする。満たさないものは、理由をつけて差し戻す。差し戻しは1つの依頼票につき最大'+S.sup.rounds+'回。それでも満たさなければ止めて、人に知らせる。');
     L.push((k++)+'. 結果をまとめる。どのワーカーの結果を、まとめのどこに使ったかを書く。');
     if(S.fin) L.push((k++)+'. まとめを人に見せ、「出してよい」と言われるまで待ってから出す。');
     L.push('');

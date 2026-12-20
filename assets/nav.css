@@ -12,3 +12,4 @@
 @media (prefers-color-scheme:dark){.sitenav a[aria-current="page"]{color:#2997ff;background:rgba(41,151,255,.14);}}
 @media(max-width:560px){.sitenav .links{margin-left:0;width:100%;}.sitenav a{padding:.2rem .45rem;font-size:.74rem;}}
 @media (prefers-reduced-motion:reduce){.sitenav a{transition:none;}}
+.sitenav a.brand:hover{text-decoration:none;}
