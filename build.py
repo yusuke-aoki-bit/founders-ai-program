@@ -27,9 +27,11 @@ PAGES = [
 ]
 
 # 受講者向けページには講師用ナビを出さない
-NO_NAV = {"student.html"}
+NO_NAV = {"student.html", "ai-map.html"}
+# 講師用ナビには載せるが、ページ自体にはナビを出さない受講者向けページ
+LEARNER_LISTED = {"ai-map.html"}
 
-NAV_ITEMS = [(f, label) for f, label, _, _ in PAGES if f not in NO_NAV]
+NAV_ITEMS = [(f, label) for f, label, _, _ in PAGES if f not in NO_NAV or f in LEARNER_LISTED]
 
 def nav(current):
     if current in NO_NAV:

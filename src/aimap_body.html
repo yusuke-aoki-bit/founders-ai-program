@@ -254,12 +254,13 @@ td .v{font-weight:700;color:var(--blue-ink);}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
 .js .rv.on{opacity:1;transform:none;}
+@media print{.js .rv{opacity:1!important;transform:none!important;}}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none;}.toc a{transition:none;}}
 </style>
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">AI実装講座 ｜ 図解ガイド　2026年12月版</p>
+    <p class="eyebrow"><a href="student.html">受講のご案内</a>　｜　図解ガイド　2026年12月版</p>
     <h1>AIを、<span>図で掴む。</span></h1>
     <p class="sec-lead">仕組み、使い方の組み立て、最近の動き、版の管理、言語の決まりごと。経営の判断に要る技術を、7枚の地図で一通り見渡します。</p>
     <nav class="toc" aria-label="目次">
@@ -465,7 +466,7 @@ td .v{font-weight:700;color:var(--blue-ink);}
       </div>
       <div class="grid g2" style="margin-top:1.4rem">
         <p style="font-size:1rem;line-height:1.95">エージェントは、目標だけを渡すと、<b>計画→道具を使う→結果を見る</b>を自分で繰り返して仕上げる使い方です。</p>
-        <p class="small">任せる範囲が広いほど、外側の決まりごと（ガードレール）が要ります。どこまで触ってよいか、いくらまで使ってよいか、どこで止まって人に聞くか。第9回と「エージェント設計」のページで、図の上で決めます。</p>
+        <p class="small">任せる範囲が広いほど、外側の決まりごと（ガードレール）が要ります。どこまで触ってよいか、いくらまで使ってよいか、どこで止まって人に聞くか。第9回で、図の上で一緒に決めます。</p>
       </div>
     </div>
 
@@ -557,7 +558,6 @@ td .v{font-weight:700;color:var(--blue-ink);}
       <div><b>確かめる</b><span>自動点検と、実際に動かしての確認</span></div>
       <div><b>人が取り込む</b><span>取り込むか戻すかは人が決める</span></div>
     </div>
-    <p class="note rv">手順の詳しい説明と実例は「<a href="automation.html">版と言語と点検</a>」のページにあります。</p>
 
     <h3 class="h3 rv">版番号の読み方（③）</h3>
     <div class="card rv" style="padding:2rem 1.2rem">
