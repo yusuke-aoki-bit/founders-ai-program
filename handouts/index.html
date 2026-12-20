@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="description" content="全12回の各回の資料。前日に読んで中身を入れ、終わったあとの復習にも使います。">
+<title>各回の資料｜経営者のためのAI実装講座</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>📖</text></svg>">
+<style>
+:root{color-scheme:light dark;--ink:#141413;--sub:#5e5d59;--line:#e3dccb;--bg:#faf9f5;--card:#fff;--acc:#8C6111;--seal:#B04A2F;--navy:#2F4F6B;--ok:#eef5ee}
+@media (prefers-color-scheme:dark){:root{--ink:#ece9e1;--sub:#a9a59b;--line:#3a3833;--bg:#1a1917;--card:#23221f;--acc:#D9A63C;--seal:#e07a5f;--navy:#9cc0e0;--ok:#22302a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:46rem;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2rem) 4rem}
+.top{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.82rem;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.top a{color:inherit}
+header.hd{margin:1.6rem 0 1.2rem}
+.hd .n{color:var(--seal);font-weight:700;letter-spacing:.08em}
+.hd h1{font-size:clamp(1.45rem,5vw,1.9rem);line-height:1.4;margin:.2rem 0 .3rem}
+.hd .sub{color:var(--sub);margin:0}
+table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.55rem .7rem;vertical-align:top;text-align:left}
+th{background:rgba(140,97,17,.07);font-weight:700}
+table.kv th[scope=row]{width:32%}
+.summary th{width:8.5rem}
+section{margin-top:2.2rem}
+h2{font-size:1.2rem;line-height:1.5;border-bottom:2px solid var(--navy);padding-bottom:.3rem;margin:0 0 .8rem}
+h2 .no{color:var(--seal);margin-right:.6rem;font-variant-numeric:tabular-nums}
+h2 .kk{font-size:.8rem;color:var(--sub);margin-right:.5rem;font-weight:500}
+h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+.lead{font-weight:700;color:var(--navy);font-size:1.05rem}
+.punch{font-weight:700;color:var(--seal);border-left:4px solid var(--seal);padding:.2rem 0 .2rem .8rem}
+.lesson{background:var(--ok);padding:.5rem .8rem;font-weight:700;border-radius:4px}
+.lesson:before{content:"→ ";color:var(--seal)}
+.quote{background:var(--card);border:1px solid var(--line);border-left:5px solid #c9bfa8;padding:.5rem .8rem;margin:.4rem 0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cmp>div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem}
+.cmp .lb{font-size:.82rem;color:var(--sub);font-weight:700}
+@media(max-width:640px){.cmp{grid-template-columns:1fr}}
+ol.flow{padding-left:1.4rem}
+ol.flow li{margin:.3rem 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem 1rem .8rem;margin:1rem 0}
+.step h3{margin-top:.6rem}
+.step h3 .sn{color:var(--seal);font-size:.85rem;margin-right:.5rem}
+.step .lb{font-size:.82rem;color:var(--sub);font-weight:700;margin:.6rem 0 .1rem}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(140,97,17,.06);border:1px solid var(--line);padding:.6rem .8rem;border-radius:4px;font:inherit;font-size:.93rem;margin:.2rem 0}
+.ok{background:var(--ok);padding:.4rem .7rem;border-radius:4px;margin:.2rem 0}
+.qa dt{font-weight:700;color:var(--navy);margin-top:.9rem}
+.qa dt:before{content:"Q　";color:var(--seal)}
+.qa dd{margin:.2rem 0 0}
+.qa dd:before{content:"A　";color:var(--navy);font-weight:700}
+.hw{background:var(--ok);font-weight:700;font-size:1.05rem;padding:.7rem 1rem;border-radius:6px}
+.note{color:var(--sub);font-size:.9rem}
+nav.pn{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.92rem}
+nav.pn a{color:var(--acc)}
+.toc{columns:2;font-size:.9rem;padding-left:1.4rem}
+.toc a{color:var(--acc)}
+@media(max-width:640px){.toc{columns:1}}
+ol.list{padding:0;list-style:none}
+ol.list li{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:.6rem 0;padding:.7rem 1rem}
+ol.list a{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem}
+ol.list a:hover{text-decoration:underline}
+ol.list .n{color:var(--seal);font-weight:700;margin-right:.5rem}
+ol.list p{margin:.2rem 0 0;color:var(--sub);font-size:.9rem}
+@media print{.top,nav.pn{display:none}body{background:#fff;color:#000}.step,.cmp>div{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>経営者のためのAI実装講座　各回の資料</span></div><header class="hd"><h1>各回の資料　全12回</h1><p class="sub">各回の前日に読んでおくと、当日の120分を手を動かす時間に使えます。終わったあとの復習にも使えます。スマホでもパソコンでも読めます。印刷するときは、ブラウザの印刷から。</p></header><ol class="list"><li><a href="01.html"><span class="n">第1回</span>現状把握と地図づくり</a><p>どこにAIを当てるかを決める</p><p>手元に残るもの：業務棚卸しシート／AI化する業務 上位3つ</p></li><li><a href="02.html"><span class="n">第2回</span>今のChatGPTの使い方を作り直す</a><p>毎回ゼロから打つのを、やめます</p><p>手元に残るもの：棚卸し表／保存した頼み方5本（設定できれば、毎朝のまとめも）</p></li><li><a href="03.html"><span class="n">第3回</span>文書とコミュニケーションのAI化</a><p>はじめて、社員に渡せるものを作ります</p><p>手元に残るもの：社員が使える文書テンプレート 3種／頼み方集に追加した頼み方</p></li><li><a href="04.html"><span class="n">第4回</span>数字と判断のAI化</a><p>文章の道具から、判断を助ける道具へ</p><p>手元に残るもの：分析用の指示文／月次レポートの雛形</p></li><li><a href="05.html"><span class="n">第5回</span>自社専用AIをつくる</a><p>社長の技を、会社の資産に変えます</p><p>手元に残るもの：自社資料を読んで答えるAI 1つ／AI利用ルール（A4一枚）</p></li><li><a href="06.html"><span class="n">第6回</span>社内へのお披露目と12か月計画</a><p>社員のみなさんと一緒に見る回です</p><p>手元に残るもの：12か月ロードマップ／社内説明の完了</p></li><li><a href="07.html"><span class="n">第7回</span>手作業のつなぎ目をなくす</a><p>点で使う、から、流れで使うへ</p><p>手元に残るもの：自動で流れる業務フロー 1本</p></li><li><a href="08.html"><span class="n">第8回</span>社内の知識を検索できるようにする</a><p>「あの資料どこ」を、社内から減らします</p><p>手元に残るもの：社内資料を検索できるAI／足りない資料の一覧</p></li><li><a href="09.html"><span class="n">第9回</span>複数の工程をまとめて任せる</a><p>人に仕事を任せるのと、同じ設計です</p><p>手元に残るもの：工程図と「人が確認する場所」を書いた設計書</p></li><li><a href="10.html"><span class="n">第10回</span>品質を測る・壊れたら気づく</a><p>「なんとなく良くなった」を終わらせます</p><p>手元に残るもの：正解セット10件／毎月20分のチェック手順</p></li><li><a href="11.html"><span class="n">第11回</span>組織に載せる</a><p>講師がいなくなっても、回る形に</p><p>手元に残るもの：推進体制図／権限・費用の管理表／効果測定シート</p></li><li><a href="12.html"><span class="n">第12回</span>AIを前提に事業を組み直す</a><p>道具の話を終えて、事業の話に戻ります</p><p>手元に残るもの：3年構想（A4一枚）／書き直した12か月ロードマップ</p></li></ol></div>
+</body>
+</html>

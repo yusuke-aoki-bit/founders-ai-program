@@ -24,7 +24,8 @@ class Links(HTMLParser):
                 self.found.append(v.strip())
 
 def pages():
-    return sorted(glob.glob(os.path.join(ROOT, "*.html")))
+    # 読む資料（handouts/）のWebページも点検する
+    return sorted(glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "handouts", "*.html")))
 
 def check_local(page, href):
     path = urllib.parse.unquote(href.split("#")[0].split("?")[0])

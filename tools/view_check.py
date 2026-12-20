@@ -28,7 +28,8 @@ def serve():
 def main():
     os.makedirs(OUT, exist_ok=True)
     srv = serve(); base = "http://127.0.0.1:%d/" % srv.server_address[1]
-    names = sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "*.html")))
+    names = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for p in
+                   glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "handouts", "*.html")))
     problems = []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME) if CHROME else p.chromium.launch()
@@ -45,7 +46,7 @@ def main():
                     cw = pg.evaluate("document.documentElement.clientWidth")
                     if sw > cw + 1:
                         errs.append("スマホ幅で横にはみ出し: %dpx > %dpx" % (sw, cw))
-                pg.screenshot(path=os.path.join(OUT, "%s_%s.png" % (name[:-5], tag)), full_page=False)
+                pg.screenshot(path=os.path.join(OUT, "%s_%s.png" % (name[:-5].replace("/", "_"), tag)), full_page=False)
                 problems += ["%s\t%s\t%s" % (name, tag, e) for e in errs]
                 pg.close()
         b.close()
