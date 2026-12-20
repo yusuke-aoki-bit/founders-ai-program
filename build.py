@@ -4,6 +4,8 @@ import re, os, io
 PAGES = [
     ("index.html",        "全体像",     "src/index_body.html",
      "経営者向けAI実装講座の制作物インデックス。どの資料をいつ使うか、設計判断の理由、次にやること。"),
+    ("ai-map.html",       "図解 AIの全体像", "src/aimap_body.html",
+     "AIの仕組み・使い方の組み立て・2026年の動向・版の管理・言語の仕様を、図で体系的に。受講者向けの図解ガイド。"),
     ("deliverables.html", "成果物イメージ", "src/deliverables_body.html",
      "1対1版（全12回・24時間）で受講者が持ち帰る成果物7点の完成イメージ。"),
     ("roadmap.html",      "学習ロードマップ", "src/roadmap_body.html",
@@ -25,9 +27,11 @@ PAGES = [
 ]
 
 # 受講者向けページには講師用ナビを出さない
-NO_NAV = {"student.html"}
+NO_NAV = {"student.html", "ai-map.html"}
+# 講師用ナビには載せるが、ページ自体にはナビを出さない受講者向けページ
+LEARNER_LISTED = {"ai-map.html"}
 
-NAV_ITEMS = [(f, label) for f, label, _, _ in PAGES if f not in NO_NAV]
+NAV_ITEMS = [(f, label) for f, label, _, _ in PAGES if f not in NO_NAV or f in LEARNER_LISTED]
 
 def nav(current):
     if current in NO_NAV:
@@ -60,7 +64,7 @@ TPL = """<!doctype html>
 </html>
 """
 
-EMOJI = {"index.html":"🗂️","deliverables.html":"📐","roadmap.html":"🧭","forms.html":"📋","slides.html":"🖥️","models.html":"🧮","student.html":"📘","plan.html":"💬","agent.html":"🧩","automation.html":"🔁"}
+EMOJI = {"index.html":"🗂️","ai-map.html":"🗺️","deliverables.html":"📐","roadmap.html":"🧭","forms.html":"📋","slides.html":"🖥️","models.html":"🧮","student.html":"📘","plan.html":"💬","agent.html":"🧩","automation.html":"🔁"}
 
 for out, label, src, desc in PAGES:
     raw = io.open(src, encoding="utf-8").read()
