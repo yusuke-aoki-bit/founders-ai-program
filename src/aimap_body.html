@@ -164,6 +164,10 @@ svg text{font-family:inherit;}
 .band:not(.alt) .flow .f{background:var(--alt);box-shadow:none;}
 .flow .f b{display:block;font-size:.95rem;margin-bottom:.15rem;}
 .flow .f span{color:var(--ink-2);font-size:.8rem;line-height:1.6;display:block;}
+.flow.six{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;counter-reset:fs;}
+.flow.six .f:before{counter-increment:fs;content:counter(fs);float:right;font-size:.8rem;font-weight:700;color:var(--ink-3);}
+@media(max-width:760px){.flow.six{grid-template-columns:1fr 1fr;}}
+@media(max-width:460px){.flow.six{grid-template-columns:1fr;}}
 .flow .ar{flex:0 0 auto;align-self:center;color:var(--ink-3);font-size:1.2rem;}
 @media(max-width:620px){.flow{flex-direction:column;}.flow .ar{transform:rotate(90deg);}}
 
@@ -247,6 +251,9 @@ td .v{font-weight:700;color:var(--blue-ink);}
 .gl dt{font-weight:700;font-size:.88rem;margin-top:.55rem;}
 .gl dd{margin:0;font-size:.8rem;color:var(--ink-2);line-height:1.6;}
 
+pre.code{margin:0;background:#1d1d1f;color:#f5f5f7;border-radius:var(--r);padding:1.3rem 1.5rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.75;overflow-x:auto;white-space:pre;}
+pre.code b{color:#6cb6ff;font-weight:600;} pre.code .cm{color:#8e8e93;}
+@media (prefers-color-scheme:dark){pre.code{background:#1c1c1e;}}
 .src{font-size:.82rem;line-height:1.75;color:var(--ink-2);padding-left:1.2rem;}
 .src li{margin:.25rem 0;}
 .endnote{background:var(--alt);padding:2.6rem 0 3rem;font-size:.82rem;color:var(--ink-3);}
@@ -262,7 +269,7 @@ td .v{font-weight:700;color:var(--blue-ink);}
   <div class="wrap">
     <p class="eyebrow"><a href="student.html">受講のご案内</a>　｜　図解ガイド　2026年12月版</p>
     <h1>AIを、<span>図で掴む。</span></h1>
-    <p class="sec-lead">仕組み、使い方の組み立て、最近の動き、版の管理、言語の決まりごと。経営の判断に要る技術を、7枚の地図で一通り見渡します。</p>
+    <p class="sec-lead">仕組み、使い方の組み立て、最近の動き、版の管理、言語の決まりごと、AIと作る開発の作法。経営の判断に要る技術を、8枚の地図で一通り見渡します。</p>
     <nav class="toc" aria-label="目次">
       <a href="#c1"><b>01</b><span>全体像</span><i>AIは5つの層でできている</i></a>
       <a href="#c2"><b>02</b><span>動く仕組み</span><i>次の一語を当て続ける</i></a>
@@ -271,7 +278,8 @@ td .v{font-weight:700;color:var(--blue-ink);}
       <a href="#c5"><b>05</b><span>最近の動向</span><i>2026年に何が変わったか</i></a>
       <a href="#c6"><b>06</b><span>版の管理</span><i>版は3か所で動いている</i></a>
       <a href="#c7"><b>07</b><span>言語の仕様</span><i>決める所と動く所</i></a>
-      <a href="#c8"><b>08</b><span>用語の地図</span><i>層ごとに整理した29語</i></a>
+      <a href="#c8"><b>08</b><span>AI駆動開発</span><i>書き方と管理の作法</i></a>
+      <a href="#c9"><b>09</b><span>用語の地図</span><i>層ごとに整理した34語</i></a>
     </nav>
   </div>
 </header>
@@ -626,10 +634,116 @@ td .v{font-weight:700;color:var(--blue-ink);}
   </div>
 </section>
 
-<!-- 08 -->
+<!-- 08 AI駆動開発 -->
 <section class="band" id="c8">
   <div class="wrap">
-    <p class="eyebrow">08　用語の地図</p>
+    <p class="eyebrow">08　AI駆動開発</p>
+    <h2 class="sec-h rv">AIと書くなら、<br>小さく、はっきり、記録して。</h2>
+    <p class="sec-lead rv">AIにコードを書かせる開発では、書く速さより「AIが読み違えない」「人が確かめやすい」「いつでも戻せる」ことが効きます。人が読みやすいコードは、AIにとっても読みやすいコードです。</p>
+
+    <h3 class="h3 rv">人とAIと機械の分担</h3>
+    <div class="flow six rv">
+      <div class="f"><b style="color:var(--orange)">人</b><b>目的と完了条件を書く</b><span>何ができたら終わりか。触ってよい範囲</span></div>
+      <div class="f"><b style="color:var(--blue)">AI</b><b>計画を出す</b><span>どのファイルをどう変えるか</span></div>
+      <div class="f"><b style="color:var(--orange)">人</b><b>計画を承認</b><span>ずれていたらここで直す</span></div>
+      <div class="f"><b style="color:var(--blue)">AI</b><b>小さく書いて試す</b><span>写し（ブランチ）の上で</span></div>
+      <div class="f"><b style="color:var(--green)">機械</b><b>自動点検</b><span>テスト・型・書式・個人情報</span></div>
+      <div class="f"><b style="color:var(--orange)">人</b><b>差分を読んで取り込む</b><span>最後に決めるのは人</span></div>
+    </div>
+    <p class="note rv">人が決めるのは「何を」と「取り込むか」。AIは「どう書くか」。機械は「決まった確認」。この線を引いておくと、任せる量を増やしても品質が崩れません。</p>
+
+    <h3 class="h3 rv">AIに向いた書き方、7つの原則</h3>
+    <div class="grid g3 rv">
+      <div class="card"><span class="tag">原則 1</span><h4>小さく分ける</h4><p>1つの関数は1つの仕事、1回の変更は1つの目的。AIが一度に読める範囲（04）に収まり、間違いも見つけやすくなります。</p></div>
+      <div class="card"><span class="tag">原則 2</span><h4>名前で語る</h4><p><code>calcInvoiceDueDate</code> のように、名前だけで役割が分かるようにします。AIは名前から意図を推測します。略語や <code>tmp2</code> は読み違いのもとです。</p></div>
+      <div class="card"><span class="tag">原則 3</span><h4>型を書く</h4><p>TypeScript の型や Python の型ヒントで「ここには日付が入る」と書いておくと、AIの書き間違いを機械が先に捕まえます。</p></div>
+      <div class="card"><span class="tag g">原則 4</span><h4>テストで完了を決める</h4><p>「この入力ならこの結果」をテストとして先に書きます。完了条件が機械で確かめられるので、AIに「テストが通るまで直して」と任せられます。</p></div>
+      <div class="card"><span class="tag o">原則 5</span><h4>秘密はコードに書かない</h4><p>APIキーやパスワードは環境変数やシークレットに置き、コードとAIへの貼り付けから外します。<code>.env</code> は Git の除外対象に入れます。</p></div>
+      <div class="card"><span class="tag">原則 6</span><h4>書式は機械に揃えさせる</h4><p>整形の道具（フォーマッタ）と点検の道具（リンター）を決めて自動でかけます。見た目の差分が消え、中身の変更だけが読めます。</p></div>
+      <div class="card"><span class="tag p">原則 7</span><h4>ありふれた道具を選ぶ</h4><p>広く使われている標準機能やライブラリを選びます。AIが学習でよく知っているので正確です。新しすぎる道具は、知識の締切日（03）より後で知らないことがあります。</p></div>
+    </div>
+
+    <h3 class="h3 rv">向いている書き方、向いていない書き方</h3>
+    <div class="tbl rv">
+      <table style="min-width:620px">
+        <thead><tr><th>場面</th><th>向いていない</th><th>向いている</th></tr></thead>
+        <tbody>
+          <tr><td>ファイル</td><td>1本に2,000行、何でも入っている</td><td>役割ごとに分け、1本は数百行まで</td></tr>
+          <tr><td>設定値</td><td>税率や締め日がコードの途中に直書き</td><td>設定ファイルにまとめ、名前を付ける</td></tr>
+          <tr><td>変更の単位</td><td>「ついでに」の修正が混ざった大きな変更</td><td>1つの頼みごと＝1つのブランチ＝1つの取り込み</td></tr>
+          <tr><td>説明</td><td>口頭で伝えて、どこにも残っていない</td><td>リポジトリの説明書（AGENTS.md など）に書く</td></tr>
+          <tr><td>確認</td><td>「動いたっぽい」で取り込む</td><td>テストと自動点検が緑になってから取り込む</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h3 rv">管理の仕方：AIへの説明書をリポジトリに置く</h3>
+    <div class="grid g2 rv" style="align-items:start">
+      <div class="svgbox">
+        <svg viewBox="0 0 400 300" role="img" aria-label="リポジトリのファイル構成の図。AGENTS.md、README.md、src、tests、自動点検の設定、除外設定が並び、それぞれに役割の説明が付いている">
+          <rect width="400" height="300" rx="14" class="s-card"/>
+          <g font-family="ui-monospace,Menlo,monospace" font-size="14">
+            <text x="24" y="40" class="s-ink" font-weight="700">my-tool/</text>
+            <text x="44" y="78" class="s-blue" font-weight="700">AGENTS.md</text>
+            <text x="44" y="114" class="s-ink">README.md</text>
+            <text x="44" y="150" class="s-ink">src/</text>
+            <text x="44" y="186" class="s-ink">tests/</text>
+            <text x="44" y="222" class="s-ink">.github/workflows/</text>
+            <text x="44" y="258" class="s-ink">.gitignore</text>
+          </g>
+          <g stroke="var(--line)"><line x1="30" y1="50" x2="30" y2="254"/></g>
+          <g font-size="12" class="s-ink2">
+            <text x="210" y="78" class="s-blue">AIへの説明書（作法・点検）</text>
+            <text x="210" y="114">人への説明書</text>
+            <text x="210" y="150">本体（役割ごとに分ける）</text>
+            <text x="210" y="186">完了条件（テスト）</text>
+            <text x="210" y="222">自動点検の門（CI）</text>
+            <text x="210" y="258">.env など秘密を外す</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p style="font-size:1rem;line-height:1.95"><b>AGENTS.md</b> は、AIのコーディング担当に向けた説明書を置くための共通の決まりです。2025年12月、MCP と並んで Agentic AI Foundation の最初の事業になりました。Claude Code では <code>CLAUDE.md</code> が同じ役割を持ちます。</p>
+        <p class="small" style="margin-top:1rem">毎回口頭で伝えていた前提（作り方、点検のコマンド、触ってはいけない所）をここに書いておけば、どのAIに頼んでも同じ作法で動きます。</p>
+      </div>
+    </div>
+    <div class="rv" style="margin-top:1.2rem">
+<pre class="code"><span class="cm"># AGENTS.md（例）</span>
+<b>## このリポジトリ</b>
+請求書の締め日を計算して、Googleスプレッドシートに書き込む道具。
+
+<b>## 作り方と点検</b>
+- 言語：TypeScript 7.0、実行は Node.js
+- 点検：npm test と npm run lint が通ってから取り込む
+
+<b>## 守ること</b>
+- APIキーは .env に置く。コードと会話に貼らない
+- 本番のシートには書き込まない（試すときは「テスト用」シート）
+- 1つの頼みごとにつき1つのブランチ</pre>
+    </div>
+
+    <h3 class="h3 rv">管理の5つの決まり</h3>
+    <div class="steps5 rv">
+      <div><b>説明書を置く</b><span>AGENTS.md に前提・点検・禁止事項</span></div>
+      <div><b>1件1ブランチ</b><span>頼みごとごとに写しを分ける（06）</span></div>
+      <div><b>点検を門にする</b><span>テスト・型・書式・個人情報が緑で通過</span></div>
+      <div><b>権限は最小に</b><span>本番・削除・課金は人が承認</span></div>
+      <div><b>「なぜ」を残す</b><span>記録（コミット）に理由を書かせる</span></div>
+    </div>
+    <p class="note rv">この講座サイトも同じ形で運用しています。AIに直させた変更は、個人情報・リンク切れ・表示崩れの自動点検を通ってから取り込んでいます。</p>
+
+    <h3 class="h3 rv">頼むときの型</h3>
+    <div class="grid g2 rv">
+      <div class="card"><span class="tag o">足りない頼み方</span><h4>「請求書の締め日を自動で出して」</h4><p>どこで動くか、何ができたら終わりか、どこまで触ってよいかが無いので、AIは推測で広く書き換えます。</p></div>
+      <div class="card"><span class="tag g">伝わる頼み方</span><h4>目的・場所・完了条件・範囲・禁止</h4><p>「<b>目的</b>：取引先ごとの締め日を出す。<b>場所</b>：Node.js の TypeScript 7.0。<b>完了</b>：tests の3件が通る。<b>範囲</b>：src/dueDate.ts だけ。<b>禁止</b>：本番シートへの書き込み。まず計画を見せて」</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="band alt" id="c9">
+  <div class="wrap">
+    <p class="eyebrow">09　用語の地図</p>
     <h2 class="sec-h rv">言葉を、層で覚える。</h2>
     <p class="sec-lead rv">覚える必要はありません。出てきたときに、どの層の言葉かだけ分かれば十分です。</p>
     <div class="figure gl rv">
@@ -672,11 +786,18 @@ td .v{font-weight:700;color:var(--blue-ink);}
         <dt>コンパイラ</dt><dd>書いたものを動く形に変換する道具</dd>
         <dt>API</dt><dd>外からAIやシステムを呼び出す窓口</dd>
       </dl></section>
+      <section><h4 style="color:var(--blue)">AI駆動開発（08）</h4><dl>
+        <dt>AGENTS.md</dt><dd>AIのコーディング担当に向けた説明書の共通形式</dd>
+        <dt>テスト</dt><dd>期待する動きを確かめるコード。完了条件になる</dd>
+        <dt>リンター・フォーマッタ</dt><dd>書き方の点検と整形を自動でする道具</dd>
+        <dt>CI</dt><dd>変更のたびに自動点検を走らせる仕組み</dd>
+        <dt>環境変数・シークレット</dt><dd>鍵や設定をコードの外に置く場所</dd>
+      </dl></section>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="sources" style="padding-top:3.5rem;padding-bottom:3.5rem">
+<section class="band" id="sources" style="padding-top:3.5rem;padding-bottom:3.5rem">
   <div class="wrap">
     <p class="eyebrow">出典（すべて2026年12月20日に確認）</p>
     <ol class="src">
@@ -690,6 +811,7 @@ td .v{font-weight:700;color:var(--blue-ink);}
       <li>Microsoft「Announcing TypeScript 7.0」2026年7月8日 — <a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/" rel="noopener" target="_blank">devblogs.microsoft.com</a></li>
       <li>Oracle「Oracle Releases Java 27」2026年9月15日 — <a href="https://www.oracle.com/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/" rel="noopener" target="_blank">oracle.com</a></li>
       <li>ISO「ISO/IEC 9075-1:2023」 — <a href="https://www.iso.org/contents/data/standard/07/65/76583.html" rel="noopener" target="_blank">iso.org</a></li>
+      <li>Linux Foundation「Linux Foundation Announces the Formation of the Agentic AI Foundation」2025年12月9日（MCP・goose・AGENTS.md） — <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" rel="noopener" target="_blank">linuxfoundation.org</a></li>
       <li>Git「Upcoming breaking changes（Git 3.0）」 — <a href="https://git-scm.com/docs/BreakingChanges" rel="noopener" target="_blank">git-scm.com</a></li>
     </ol>
   </div>
