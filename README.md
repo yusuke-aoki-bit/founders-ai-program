@@ -27,11 +27,11 @@ GitHub Pages で公開していますが、検索エンジンには登録して�
 | 場所 | 中身 |
 |---|---|
 | `docs/` | 講師用ハンドブック（62ページ）／カリキュラム設計書（26ページ）／AIスキル診断_事前アンケート.xlsx |
-| `slides/pptx/` | 登壇資料 12本（各12〜20枚・画面手順つき） |
-| `handouts/` | 読む資料 12回分のWebページ＋一覧 `index.html`（台本なし・PDFは廃止）。`python3 tools/build_handouts.py` で PowerPoint から作る。各回の「Claude・Geminiでは」の表は `tools/ai_equiv.py`（3か月ごとに公式ヘルプで見直す） |
+| `slides/` | 登壇スライド 12本（Web。`slides/NN.html`、一覧は `slides/index.html`）。原稿は `slides/data/NN.json`、`python3 tools/build_slides.py` で作る。N キーで講師メモ、P キーで発表者用の窓 |
+| `handouts/` | 読む資料 12回分のWebページ＋一覧 `index.html`（台本なし・PDFは廃止）。`python3 tools/build_handouts.py` でスライドの原稿（`slides/data/`）から作る。各回の「Claude・Geminiでは」の表は `tools/ai_equiv.py`（3か月ごとに公式ヘルプで見直す） |
 | `templates/` | 成果物テンプレート.xlsx（14シート）／成果物テンプレート集_文書編 |
 | `samples/` | 成果物サンプル（記入済み・9ページ） |
-| `demo/` | ChatGPT操作手順書／デモ素材集 第1〜4回・第7〜9回／業種別サンプルデータ3種／第8回デモ用資料束（39ファイル）／第7回デモ用の完成コード（GAS） |
+| `demo/` | AI操作手順書（ChatGPT・Claude・Gemini）／デモ素材集 第1〜4回・第7〜9回／業種別サンプルデータ3種／第8回デモ用資料束（39ファイル）／第7回デモ用の完成コード（GAS） |
 | `legal/` | 業務委託・秘密保持・録画の取扱い 覚書ひな形（全14条＋別紙1 録画同意書） |
 | `assets/` | Apps Script 本体（`setupAll` で診断フォーム3種と自動採点シートを一括生成）／nav.css |
 
@@ -43,17 +43,17 @@ GitHub Pages で公開していますが、検索エンジンには登録して�
 
 ## サイトのビルド
 
-**HTMLを直接編集しないでください。** `src/*_body.html` が原稿で、`build.py` がナビとメタタグを付けて各ページを生成します。
+**`src/` から作るページの HTML は直接編集しないでください。** `src/*_body.html` が原稿で、`build.py` がナビとメタタグを付けて各ページを生成します。
 
 ```
 python3 build.py                  # src/ から *.html を再生成
-python3 tools/build_handouts.py   # slides/pptx/ から読む資料 handouts/*.html を再生成（要 python-pptx）
-python3 tools/build_docs.py       # Word の配布物（ハンドブック・設計書・デモ素材集・見本・雛形・覚書）を *.html に再生成（要 python-docx）
+python3 tools/build_slides.py     # slides/data/*.json から登壇スライド slides/*.html を再生成
+python3 tools/build_handouts.py   # 同じ原稿から読む資料 handouts/*.html を再生成
 ```
 
-配布物はPDFをやめ、Webページだけにしました（2026年12月20日）。読む資料（`handouts/`）は PowerPoint、そのほかの配布物は Word（docx）が正本で、Word は編集用に残しています。PowerPoint の本文が正本で、ノート欄（台本）は載せません。PowerPoint を直したら `tools/build_handouts.py` も流します。
+**PowerPoint・Word・PDF はやめ、すべて Web で完結させています（2026年12月20日）。** 登壇スライドと読む資料の正本は `slides/data/NN.json`（講師メモの notes は読む資料に載せません）。ハンドブック・設計書・デモ素材集・見本・雛形・覚書は、`docs/` などの `*.html` そのものが正本なので、HTML を直接直します。元の PowerPoint・Word はプロジェクトの `archive/PowerPoint_Word_2026-12-20/` と git の履歴に退避しています。Excel（サンプルデータ・テンプレート・診断）は、AI に読ませる材料として残しています。
 
-**デザイン（2026年12月20日から）**：共通の色・文字・部品は `assets/site.css`。`index.html` と `teacher.html` はこれで書いています（`build.py` の `NEW_DESIGN`）。ほかのページは本文のスタイルを残したまま、`assets/theme.css`（色と文字の上書き）と `assets/theme.js`（箱の角丸）で見た目を揃えています。読む資料と Word 由来のページは `tools/build_handouts.py`・`tools/build_docs.py` の中の CSS で同じ色にしています。
+**デザイン（2026年12月20日から）**：共通の色・文字・部品は `assets/site.css`。`index.html` と `teacher.html` はこれで書いています（`build.py` の `NEW_DESIGN`）。ほかのページは本文のスタイルを残したまま、`assets/theme.css`（色と文字の上書き）と `assets/theme.js`（箱の角丸）で見た目を揃えています。読む資料は `tools/build_handouts.py`、登壇スライドは `tools/build_slides.py` の中の CSS で同じ色にしています。
 
 `build.py` の `PAGES` にページを足すと、**全ページのナビが変わります。**1ページだけ push すると他のページのナビが古いままになるので、必ず全ページを再生成して push してください。
 

@@ -7,9 +7,6 @@ tools/build_handouts.py が読み、各回の資料に「Claude・Geminiでは�
 
 CHECKED = "2026年12月20日"
 
-# 回の題に ChatGPT が入っているものは、ここで言い換える（PowerPoint のファイル名・題は講師用に残す）
-TITLE_FIX = {2: "今のAIの使い方を作り直す"}
-
 # (やること, Claude, Gemini)
 ROWS = {
     1: [
