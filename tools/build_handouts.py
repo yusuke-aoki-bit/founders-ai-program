@@ -1,21 +1,20 @@
 # -*- coding: utf-8 -*-
-"""読む資料（各回のWebページ）を、登壇資料の PowerPoint から作る。
+"""読む資料（各回のWebページ）を、登壇スライドの原稿から作る。
 
 使い方（リポジトリの一番上で）:
-    python3 tools/build_handouts.py        # slides/pptx/*.pptx → handouts/01.html〜12.html と handouts/index.html
+    python3 tools/build_handouts.py        # slides/data/NN.json → handouts/01.html〜12.html と handouts/index.html
 
-正本は slides/pptx/ の PowerPoint の本文です。文言を直すときは PowerPoint を直してから、これを流します。
-ノート欄（講師の台本）は読みません。受講者が読む資料なので、台本は載せません。
-要 python-pptx（pip install python-pptx）。
+正本は slides/data/NN.json（登壇スライドの原稿）です。PowerPoint は2026年12月20日にやめました。
+文言を直すときは JSON の "t" を書き換え、tools/build_slides.py とこれを流します。
+notes（講師の台本）は読みません。受講者が読む資料なので、台本は載せません。
 """
-import glob, html, os, re, sys
-from pptx import Presentation
+import glob, html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai_equiv  # Claude・Gemini での手順（ChatGPT以外のAI）
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "slides", "pptx")
+SRC = os.path.join(ROOT, "slides", "data")
 OUT = os.path.join(ROOT, "handouts")
 FOOT_TOP = 6300000          # これより下はスライドのフッター
 RIGHT_COL = 6000000         # これより右は右の列
@@ -71,10 +70,29 @@ def sec(n, kicker, title, inner, sid):
             % (sid, n, E(kicker), E(title), inner))
 
 
+class _TF:
+    def __init__(self, sh):
+        self.text = "\n".join("".join(r["t"] for r in p["runs"]) for p in sh.get("paras", [])).replace("\x0b", "\n")
+
+
+class _Shape:
+    """JSON の図形を、python-pptx の図形と同じ読み方で扱うための小さな入れ物。"""
+    def __init__(self, sh):
+        self.left, self.top, self.width, self.height = sh["x"], sh["y"], sh["w"], sh["h"]
+        self.has_text_frame = bool(sh.get("paras"))
+        self.text_frame = _TF(sh) if self.has_text_frame else None
+
+
+class _Slide:
+    def __init__(self, sl):
+        self.shapes = [_Shape(x) for x in sl["shapes"]]
+
+
 def parse(path):
-    prs = Presentation(path)
+    with open(path, encoding="utf-8") as fh:
+        deck = json.load(fh)
     S = {"steps": []}
-    for slide in prs.slides:
+    for slide in [_Slide(x) for x in deck["slides"]]:
         bx = boxes(slide)
         kind = bx[0][2]
         rest = bx[1:]
@@ -380,14 +398,12 @@ def index(allS):
 
 
 def main():
-    files = sorted(glob.glob(os.path.join(SRC, "*.pptx")))
+    files = sorted(glob.glob(os.path.join(SRC, "*.json")))
     if not files:
-        sys.exit("slides/pptx/*.pptx が見つかりません")
+        sys.exit("slides/data/*.json が見つかりません")
     allS = {}
     for f in files:
         S = parse(f)
-        if S["n"] in ai_equiv.TITLE_FIX:
-            S["title"] = ai_equiv.TITLE_FIX[S["n"]]
         allS[S["n"]] = S
     os.makedirs(OUT, exist_ok=True)
     for n, S in sorted(allS.items()):
