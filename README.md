@@ -46,9 +46,10 @@ GitHub Pages で公開していますが、検索エンジンには登録して�
 ```
 python3 build.py                  # src/ から *.html を再生成
 python3 tools/build_handouts.py   # slides/pptx/ から読む資料 handouts/*.html を再生成（要 python-pptx）
+python3 tools/build_docs.py       # Word の配布物（ハンドブック・設計書・デモ素材集・見本・雛形・覚書）を *.html に再生成（要 python-docx）
 ```
 
-読む資料（`handouts/`）はPDFをやめ、Webページだけにしました（2026年12月20日）。PowerPoint の本文が正本で、ノート欄（台本）は載せません。PowerPoint を直したら `tools/build_handouts.py` も流します。
+配布物はPDFをやめ、Webページだけにしました（2026年12月20日）。読む資料（`handouts/`）は PowerPoint、そのほかの配布物は Word（docx）が正本で、Word は編集用に残しています。PowerPoint の本文が正本で、ノート欄（台本）は載せません。PowerPoint を直したら `tools/build_handouts.py` も流します。
 
 `build.py` の `PAGES` にページを足すと、**全ページのナビが変わります。**1ページだけ push すると他のページのナビが古いままになるので、必ず全ページを再生成して push してください。
 

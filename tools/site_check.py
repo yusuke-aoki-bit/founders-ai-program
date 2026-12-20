@@ -24,8 +24,9 @@ class Links(HTMLParser):
                 self.found.append(v.strip())
 
 def pages():
-    # 読む資料（handouts/）のWebページも点検する
-    return sorted(glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "handouts", "*.html")))
+    # 読む資料（handouts/）や配布物（docs/ など）のWebページも点検する
+    return sorted(glob.glob(os.path.join(ROOT, "*.html")) + [f for f in glob.glob(os.path.join(ROOT, "*", "*.html"))
+                   if os.path.basename(os.path.dirname(f)) not in ("src", "shots", "tools")])
 
 def check_local(page, href):
     path = urllib.parse.unquote(href.split("#")[0].split("?")[0])
