@@ -443,6 +443,40 @@ table.cmp td:first-child{width:16%;}
     <div class="step warn"><div class="sn">5</div><div class="sb"><h2>バックアップを決めてから広げる</h2><p>Redmine には仕事の経緯がたまります。データベースと添付ファイルの両方を毎日控え、<strong>一度は実際に戻してみて</strong>から全社に広げます。社外から使うなら、インターネットに直接公開せず VPN などを通します。</p></div></div>
   </div>
 
+  <h3 class="h3" id="git-issue">Git と組み合わせるなら：4つの形</h3>
+  <p class="lead">Git に替えても「番号で結ぶ」考え方は同じです。違うのは、<strong>課題管理を Git と同じサービスで済ませるか、別に持つか</strong>です。</p>
+  <div class="tw"><table class="cmp">
+    <thead><tr><th>形</th><th>つながり方</th><th>手間と注意</th><th>向いている会社</th></tr></thead>
+    <tbody>
+      <tr><td>A. Git と課題管理を同じサービスで</td><td>GitHub・GitLab・Backlog など。GitHub なら、プルリクエストに <code>fixes #123</code> と書くと、本番のブランチへマージしたときに課題が閉じる</td><td>いちばん少ない。課題もソースも、そのサービスに置くことになる</td><td><strong>これから始める会社</strong></td></tr>
+      <tr><td>B. Git と Redmine</td><td>Redmine が Git の履歴を読み、<code>refs #123</code> で結ぶ</td><td>Redmine と同じサーバーに <strong>Git の写しを置き、定期的に更新する</strong>仕組みが要る。SVN のように URL を登録するだけでは済まない</td><td>Redmine をすでに使い込んでいる</td></tr>
+      <tr><td>C. 古い案件は SVN、新しい案件は Git、課題は Redmine</td><td>どちらの履歴も、同じ Redmine の課題に結ぶ</td><td>B の手間に加え、2つの使い方を覚える。<strong>1つの案件を両方に置かない</strong></td><td><strong>SVN の資産が多く、少しずつ移りたい</strong></td></tr>
+      <tr><td>D. 1つの案件を SVN と Git で同時に使う</td><td><code>git svn</code> で両方をつなぐ</td><td>Git 側のマージの記録は SVN に伝わらない。公式の説明も、SVN へ送るブランチでのマージを勧めていない</td><td>会社の仕組みには勧めない。個人の作業用まで</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="fig" aria-label="SVNとGitを案件で分け、課題をRedmineにまとめる構成">
+    <div class="ft">図5　形C：案件ごとに分けて、課題は1か所に集める</div>
+    <div class="ov">
+      <div class="box"><span class="ic">🗄️</span><span class="nm">動いている古い案件</span><span class="ds">SVN のまま。無理に移さない</span></div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="box me"><span class="ic">🎫</span><span class="nm">Redmine</span><span class="ds">課題はすべてここ。SVN も Git も <code>refs #番号</code> で結ぶ</span></div>
+      <span class="ar" aria-hidden="true">←</span>
+      <div class="box"><span class="ic">🌱</span><span class="nm">新しい案件</span><span class="ds">Git で始める。AIに直させ、差分を見てマージする</span></div>
+    </div>
+    <figcaption>課題の置き場所を先に1つに決めておくと、ソースの置き場所が2つあっても迷いません。移すのは「次に大きく直す案件」からで十分です。</figcaption>
+  </figure>
+
+  <div class="tip"><b>迷ったら。</b>これから始めるなら A、SVN の案件が動いているなら C から入ります。AIに直させることが増えるほど、下書きのブランチと差分の確認がしやすい Git の良さが出ます。ただし、<strong>課題を書く習慣が無いまま Git に替えても、「なぜ」は残りません</strong>。先に番号の習慣、次に Git の順です。</div>
+
+  <h3 class="h3">SVN から Git へ1案件を移す手順</h3>
+  <div class="steps">
+    <div class="step"><div class="sn">1</div><div class="sb"><h2>写しで一度、最後まで試す</h2><p><code>git svn clone</code> で、SVN の履歴ごと Git に取り込みます。SVN の利用者名と、Git に残す名前・メールの対応表を先に作ります。</p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sb"><h2>中身を突き合わせる</h2><p>最新のファイルが同じか、ブランチとタグがそろっているか、パスワードなどが履歴に入っていないかを見ます。</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sb"><h2>日を決めて切り替える</h2><p>SVN への書き込みを止めてから取り込み直し、その日から Git だけを使います。両方に書ける期間を作りません。</p></div></div>
+    <div class="step warn"><div class="sn">4</div><div class="sb"><h2>古い SVN は、読むだけで残す</h2><p>過去のチケットは SVN の通し番号を指しています。消さずに読み取り専用にしておけば、昔の経緯をたどれ、問題があれば戻れます。</p></div></div>
+  </div>
+
   <div class="tip"><b>AIと組み合わせるなら。</b>チケットの文面は、そのまま AI への依頼文になります。「困っていること・こうなってほしい・触らない所・確かめ方」の4つを書いておくと、人にも AI にも同じ票で頼めます。コミットの説明文も AI に下書きさせ、番号が合っているかだけ人が見ます。顧客名やパスワードはチケットにも書きません。</div>
 </section>
 
@@ -453,7 +487,7 @@ table.cmp td:first-child{width:16%;}
 
 
   <figure class="fig" aria-label="言語が動く場所の地図">
-    <div class="ft">図5　どの言語が、どこで動くか</div>
+    <div class="ft">図6　どの言語が、どこで動くか</div>
     <div class="where">
       <div class="pl"><div class="pn"><span>☁️</span>Google のクラウド</div><div class="pd">スプレッドシート・Gmail・フォーム</div><span class="chip">Apps Script</span></div>
       <div class="pl"><div class="pn"><span>☁️</span>Microsoft 365</div><div class="pd">Excel・Outlook・Teams</div><span class="chip">Office Scripts</span><span class="chip">Power Automate</span></div>
@@ -565,7 +599,7 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
   <p class="easy"><b>ひとことで</b>毎回同じ「チェックリスト」を、人の代わりに機械が読み上げて確かめてくれる仕組みです。</p>
   <p class="lead">直すたびに同じ確認を手でやると、いつか抜けます。合否がはっきり決まる確認は、仕組みに毎回やらせます。文章の良し悪しや、マージするかどうかの判断は人に残します。</p>
   <figure class="fig" aria-label="自動チェックの流れ">
-    <div class="ft">図6　直してから使い始めるまで</div>
+    <div class="ft">図7　直してから使い始めるまで</div>
     <div class="cf">
       <div class="st"><b>✏️ 直す</b>AIに直させて保存する</div>
       <span class="ar" aria-hidden="true">→</span>
@@ -643,7 +677,7 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
 
 <footer class="wrap">
   <p>出典（2026年12月19日に確認）：<a href="https://support.google.com/drive/answer/2409045" target="_blank" rel="noopener">Google ドライブ ヘルプ「アクティビティとファイルのバージョンを確認する」</a>（30日・100バージョン）／<a href="https://support.microsoft.com/en-us/sharepoint/lists/documents-and-library/how-versioning-works-in-lists-and-libraries" target="_blank" rel="noopener">Microsoft サポート「How versioning works in lists and libraries」</a>（既定で有効・500バージョン）／<a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Google for Developers「Quotas for Google Services」</a>（1回6分、トリガー合計 90分／6時間）／<a href="https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences" target="_blank" rel="noopener">Microsoft Learn「Differences between Office Scripts and VBA macros」</a>（動く場所・権限・Power Automate）／<a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs「Billing and usage」</a>（公開リポジトリの標準ランナーは無料）。上限や料金は変わるため、使い始める前に確認し直してください。</p>
-  <p style="margin-top:.6rem;">「2. 課題管理」の出典（2026年12月24日に確認）：<a href="https://www.redmine.org/" target="_blank" rel="noopener">Redmine 公式</a>（オープンソース・SVN 連携）／<a href="https://www.redmine.org/projects/redmine/wiki/RedmineSettings" target="_blank" rel="noopener">Redmine「RedmineSettings」</a>（refs・fixes、完了時の状態は未設定、自動取り込み）／<a href="https://www.redmine.org/projects/redmine/wiki/redminerepositories" target="_blank" rel="noopener">Redmine「RedmineRepositories」</a>（SVN の URL の登録）／<a href="https://www.redmine.org/projects/redmine/wiki/FAQ" target="_blank" rel="noopener">Redmine「FAQ」</a>（SVN コマンドが必要、画面を開いたときに取り込む）／<a href="https://www.redmine.org/projects/redmine/wiki/download" target="_blank" rel="noopener">Redmine「Download」</a>（サポート中のバージョン）／<a href="https://subversion.apache.org/docs/release-notes/" target="_blank" rel="noopener">Apache Subversion「Release Notes」</a>（サポート中のバージョン）／<a href="https://svnbook.red-bean.com/en/1.8/svn.basic.in-action.html" target="_blank" rel="noopener">Version Control with Subversion</a>（通し番号とコミットの共有）／<a href="https://backlog.com/ja/blog/backlog-update-subversion-end-of-support/" target="_blank" rel="noopener">Backlog「Subversion機能の提供終了のお知らせ」</a>／<a href="https://backlog.com/ja/pricing/" target="_blank" rel="noopener">Backlog「料金プラン」</a>／<a href="https://backlog.com/ja/enterprise/" target="_blank" rel="noopener">Backlog「オンプレミス」</a>／<a href="https://www.atlassian.com/licensing/data-center-end-of-life" target="_blank" rel="noopener">Atlassian「Data Center End of Life」</a>（新規販売は2026年3月30日まで、提供は2029年3月28日まで）／<a href="https://www.atlassian.com/ja/software/jira/pricing" target="_blank" rel="noopener">Atlassian「Jira 価格プラン」</a>／<a href="https://marketplace.atlassian.com/apps/1212265/svn-gateway-subversion-links-in-jira" target="_blank" rel="noopener">Atlassian Marketplace</a>（クラウド版 Jira 用の SVN 連携アプリの例）。「向いている会社」と「導入の5つの手順」の進め方は、この講座としての考え方です。</p>
+  <p style="margin-top:.6rem;">「2. 課題管理」の出典（2026年12月24日に確認）：<a href="https://www.redmine.org/" target="_blank" rel="noopener">Redmine 公式</a>（オープンソース・SVN 連携）／<a href="https://www.redmine.org/projects/redmine/wiki/RedmineSettings" target="_blank" rel="noopener">Redmine「RedmineSettings」</a>（refs・fixes、完了時の状態は未設定、自動取り込み）／<a href="https://www.redmine.org/projects/redmine/wiki/redminerepositories" target="_blank" rel="noopener">Redmine「RedmineRepositories」</a>（SVN の URL の登録）／<a href="https://www.redmine.org/projects/redmine/wiki/FAQ" target="_blank" rel="noopener">Redmine「FAQ」</a>（SVN コマンドが必要、画面を開いたときに取り込む）／<a href="https://www.redmine.org/projects/redmine/wiki/download" target="_blank" rel="noopener">Redmine「Download」</a>（サポート中のバージョン）／<a href="https://subversion.apache.org/docs/release-notes/" target="_blank" rel="noopener">Apache Subversion「Release Notes」</a>（サポート中のバージョン）／<a href="https://svnbook.red-bean.com/en/1.8/svn.basic.in-action.html" target="_blank" rel="noopener">Version Control with Subversion</a>（通し番号とコミットの共有）／<a href="https://backlog.com/ja/blog/backlog-update-subversion-end-of-support/" target="_blank" rel="noopener">Backlog「Subversion機能の提供終了のお知らせ」</a>／<a href="https://backlog.com/ja/pricing/" target="_blank" rel="noopener">Backlog「料金プラン」</a>／<a href="https://backlog.com/ja/enterprise/" target="_blank" rel="noopener">Backlog「オンプレミス」</a>／<a href="https://www.atlassian.com/licensing/data-center-end-of-life" target="_blank" rel="noopener">Atlassian「Data Center End of Life」</a>（新規販売は2026年3月30日まで、提供は2029年3月28日まで）／<a href="https://www.atlassian.com/ja/software/jira/pricing" target="_blank" rel="noopener">Atlassian「Jira 価格プラン」</a>／<a href="https://marketplace.atlassian.com/apps/1212265/svn-gateway-subversion-links-in-jira" target="_blank" rel="noopener">Atlassian Marketplace</a>（クラウド版 Jira 用の SVN 連携アプリの例）／<a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue" target="_blank" rel="noopener">GitHub Docs「Linking a pull request to an issue」</a>／<a href="https://git-scm.com/docs/git-svn" target="_blank" rel="noopener">Git「git-svn」</a>（併用の注意）／<a href="https://git-scm.com/book/ms/v2/Git-and-Other-Systems-Migrating-to-Git" target="_blank" rel="noopener">Pro Git「Migrating to Git」</a>（移行）。Git の写しが要ることは、上の「RedmineRepositories」によります。「向いている会社」、4つの形の選び方、導入と移行の進め方は、この講座としての考え方です。</p>
   <p style="margin-top:.6rem;">関連：<a href="models.html">モデルと用語</a>／<a href="agent.html">エージェント設計</a></p>
 </footer>
 
