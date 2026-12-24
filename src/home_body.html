@@ -821,6 +821,13 @@ tr.sep td{border-top:2px solid var(--blue);}
       <div><b>人がマージする</b><span>マージするか戻すかは人が判断</span></div>
     </div>
 
+    <h3 class="h3 rv">課題管理とつなぐと、「なぜ変えたか」まで残る</h3>
+    <div class="grid g3 rv">
+      <div class="card"><h4>やることを票にする</h4><p>依頼を1件ずつ「チケット」にして、担当・期限・状態を1か所で見ます。数人なら表計算でも始められます。</p></div>
+      <div class="card"><h4>番号で結ぶ</h4><p>変更を記録するときに <code>refs #123</code> のように番号を書くと、依頼と変更がどちらからでもたどれます。</p></div>
+      <div class="card"><h4>今の環境のまま始める</h4><p>社内が SVN（Subversion）でも、Redmine なら標準の機能でつながります。<a href="automation.html#issue">構成図と導入の手順</a></p></div>
+    </div>
+
     <h3 class="h3 rv">バージョン番号の読み方（③）</h3>
     <div class="card rv" style="padding:2rem 1.2rem">
       <div class="semver">
@@ -1055,6 +1062,8 @@ tr.sep td{border-top:2px solid var(--blue);}
         <dt>差分（diff）</dt><dd>バージョン間で変わった行</dd>
         <dt>マージ</dt><dd>ブランチの変更を本番に統合すること</dd>
         <dt>タグ</dt><dd>特定のバージョンに付ける目印</dd>
+        <dt>チケット</dt><dd>やることを1件ずつ書いた票。担当・期限・状態を持つ</dd>
+        <dt>SVN（Subversion）</dt><dd>会社のサーバー1か所に履歴を集める、Git より前からあるバージョン管理</dd>
         <dt>セマンティック バージョニング</dt><dd>メジャー・マイナー・パッチの3つの数でバージョンを表す決まり</dd>
       </dl></section>
       <section><h4>言語（07）</h4><dl>
@@ -1164,7 +1173,7 @@ tr.sep td{border-top:2px solid var(--blue);}
 
 <section class="band" id="sources" style="padding-top:3.5rem;padding-bottom:3.5rem">
   <div class="wrap">
-    <p class="eyebrow">出典（すべて2026年12月20日に確認）</p>
+    <p class="eyebrow">出典（日付のないものは2026年12月20日に確認）</p>
     <ol class="src">
       <li>Anthropic「Claude Opus 5.5」2026年9月22日 — <a href="https://www.anthropic.com/news/claude-opus-5-5" rel="noopener" target="_blank">anthropic.com/news/claude-opus-5-5</a></li>
       <li>OpenAI「Model Release Notes」 — <a href="https://help.openai.com/en/articles/9624314-model-release-notes" rel="noopener" target="_blank">help.openai.com</a></li>
@@ -1178,6 +1187,7 @@ tr.sep td{border-top:2px solid var(--blue);}
       <li>ISO「ISO/IEC 9075-1:2023」 — <a href="https://www.iso.org/contents/data/standard/07/65/76583.html" rel="noopener" target="_blank">iso.org</a></li>
       <li>Linux Foundation「Linux Foundation Announces the Formation of the Agentic AI Foundation」2025年12月9日（MCP・goose・AGENTS.md） — <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" rel="noopener" target="_blank">linuxfoundation.org</a></li>
       <li>Git「Upcoming breaking changes（Git 3.0）」 — <a href="https://git-scm.com/docs/BreakingChanges" rel="noopener" target="_blank">git-scm.com</a></li>
+      <li>Redmine「RedmineSettings」（2026年12月24日に確認） — <a href="https://www.redmine.org/projects/redmine/wiki/RedmineSettings" rel="noopener" target="_blank">redmine.org</a></li>
     </ol>
   </div>
 </section>

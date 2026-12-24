@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="googlebot" content="noindex,nofollow">
-<meta name="description" content="AIに作らせたものを壊さずに育てるために。バージョン管理の基本、言語ごとの特徴と動く場所、自動点検、AIへの頼み方。">
-<title>バージョン管理・言語の特徴・自動チェック｜AI実装講座</title>
+<meta name="description" content="AIに作らせたものを壊さずに育てるために。バージョン管理の基本、課題管理とのつなぎ方（SVNとRedmine）、言語ごとの特徴と動く場所、自動点検、AIへの頼み方。">
+<title>バージョン管理・課題管理・言語の特徴・自動チェック｜AI実装講座</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>🔁</text></svg>">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/nav.css">
@@ -15,7 +15,7 @@
 <style>:root{color-scheme:light dark}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body class="lg">
-<nav class="sitenav"><div class="sitenav-in"><a class="brand" href="teacher.html">AI実装講座 講師用</a><span class="links"><a href="teacher.html">講師用トップ</a><a href="index.html">受講者向けトップ</a><a href="deliverables.html">成果物イメージ</a><a href="roadmap.html">学習ロードマップ</a><a href="forms.html">フォーム設置手順</a><a href="slides.html">登壇資料</a><a href="models.html">モデルと用語</a><a href="plan.html">受講者資料の見本</a><a href="agent.html">エージェント設計</a><a href="automation.html" aria-current="page">バージョン管理と言語</a></span></div></nav>
+<nav class="sitenav"><div class="sitenav-in"><a class="brand" href="teacher.html">AI実装講座 講師用</a><span class="links"><a href="teacher.html">講師用トップ</a><a href="index.html">受講者向けトップ</a><a href="deliverables.html">成果物イメージ</a><a href="roadmap.html">学習ロードマップ</a><a href="forms.html">フォーム設置手順</a><a href="slides.html">登壇資料</a><a href="models.html">モデルと用語</a><a href="plan.html">受講者資料の見本</a><a href="agent.html">エージェント設計</a><a href="automation.html" aria-current="page">バージョン・課題管理と言語</a></span></div></nav>
 <style>
 :root{
   --bg:#F5F6F9; --card:#FFFFFF; --card-2:#EDEFF4;
@@ -176,6 +176,9 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 .lg strong{color:var(--ink);}
 .codewrap + .codewrap{margin-top:.7rem;}
 
+table.cmp{min-width:44rem;}
+table.cmp td:first-child{width:16%;}
+
 /* ---- 図解 ---- */
 .fig{margin:1.2rem 0 0; background:var(--card); border:1px solid var(--rule-2); padding:1.1rem 1.2rem 1rem; box-shadow:var(--shadow);}
 .fig figcaption{font-size:.78rem; color:var(--ink-3); margin-top:.8rem; line-height:1.8;}
@@ -245,13 +248,14 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
 
 <header>
 <div class="wrap hd">
-  <div class="kick">VERSION CONTROL · LANGUAGES · AUTO CHECK</div>
+  <div class="kick">VERSION CONTROL · ISSUE TRACKING · LANGUAGES · AUTO CHECK</div>
   <h1>AIに作らせたものを、<br>壊さずに育てる。</h1>
-  <p class="sub">AIに仕組みや文書を作らせると、次は「直してほしい」が必ず来ます。そのときに困らないための3つの土台をまとめました。変更の記録を残すこと（バージョン管理）、作ったものがどの言語で、どこで動くかを知ること、そして確かめる作業を自動にすることです。</p>
+  <p class="sub">AIに仕組みや文書を作らせると、次は「直してほしい」が必ず来ます。そのときに困らないための4つの土台をまとめました。変更の記録を残すこと（バージョン管理）、頼まれた理由と記録をつなぐこと（課題管理）、作ったものがどの言語で、どこで動くかを知ること、そして確かめる作業を自動にすることです。</p>
   <div class="made">
     <div><b>01 残す</b><span>直す前にバージョンを残す</span></div>
-    <div><b>02 知る</b><span>言語と動く場所</span></div>
-    <div><b>03 確かめる</b><span>チェックは自動で</span></div>
+    <div><b>02 つなぐ</b><span>依頼と変更を番号で結ぶ</span></div>
+    <div><b>03 知る</b><span>言語と動く場所</span></div>
+    <div><b>04 確かめる</b><span>チェックは自動で</span></div>
     <div><b>人の出番</b><span>差分を見て決める</span></div>
   </div>
 </div>
@@ -267,13 +271,15 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
   <div class="ov">
     <div class="box"><span class="ic">📸</span><span class="nm">① 残す</span><span class="ds">AIに直させる前に、今の状態を「写真に撮る」ように保存する</span></div>
     <span class="ar" aria-hidden="true">→</span>
-    <div class="box"><span class="ic">🗺️</span><span class="nm">② 知る</span><span class="ds">作ったものが「どこで動くか」を知り、AIに伝える</span></div>
+    <div class="box"><span class="ic">🎫</span><span class="nm">② つなぐ</span><span class="ds">「なぜ直すか」を票に書き、変更と番号で結ぶ</span></div>
     <span class="ar" aria-hidden="true">→</span>
-    <div class="box"><span class="ic">✅</span><span class="nm">③ 確かめる</span><span class="ds">決まった確認は、機械が毎回やってくれる</span></div>
+    <div class="box"><span class="ic">🗺️</span><span class="nm">③ 知る</span><span class="ds">作ったものが「どこで動くか」を知り、AIに伝える</span></div>
+    <span class="ar" aria-hidden="true">→</span>
+    <div class="box"><span class="ic">✅</span><span class="nm">④ 確かめる</span><span class="ds">決まった確認は、機械が毎回やってくれる</span></div>
     <span class="ar" aria-hidden="true">→</span>
     <div class="box me"><span class="ic">🙋</span><span class="nm">あなたが決める</span><span class="ds">変わった所を見て「使う」か「元に戻す」かを選ぶ</span></div>
   </div>
-  <figcaption>難しい操作は覚えなくて大丈夫です。「直す前に保存」「どこで動くか伝える」「最後は自分で決める」の3つだけ持ち帰ってください。</figcaption>
+  <figcaption>難しい操作は覚えなくて大丈夫です。「直す前に保存」「理由を票に残す」「どこで動くか伝える」「最後は自分で決める」の4つだけ持ち帰ってください。</figcaption>
 </figure>
 
 <section class="blk" id="version">
@@ -302,6 +308,7 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
       <tr><td>Google ドライブに置いた Excel・PDF など</td><td>上書きのたびに古いバージョンが残る。</td><td>古いバージョンは<strong>30日たつか、新しいバージョンが100を超えると消えることがある</strong>。残したいバージョンは「完全に保存」を選ぶか、別名で保存する。</td></tr>
       <tr><td>Microsoft 365（SharePoint・OneDrive）</td><td>新しく作ったライブラリではバージョン管理が最初から有効で、<strong>直近500バージョン</strong>が自動で残る。</td><td>会社の管理者が上限を変えていることがある。社内の設定を一度確かめる。</td></tr>
       <tr><td>Git（GitHub など）</td><td>「コミット」という単位で、変更の中身と理由を一緒に残す。消さない限り期限は無い。</td><td>一度コミットした内容は、あとでファイルから消しても履歴に残る。パスワードや顧客の名前は最初から入れない。</td></tr>
+      <tr><td>SVN（Subversion）</td><td>会社のサーバー1か所に、コミットのたびに通し番号（リビジョン）で残る。</td><td>コミットした時点で全員の共有場所に入る。<strong>差分を見るのはコミットの前</strong>。試すときはブランチを作る。</td></tr>
     </tbody>
   </table></div>
 
@@ -359,19 +366,111 @@ footer.wrap{margin-top:clamp(3rem,7vw,4rem);}
   <div class="same">  請求書に書き出す</div>
 </div>
 <p style="margin-top:.5rem;">税率だけを頼んだのに、ほかの行まで赤や緑になっていたら、頼んでいない書き換えです。</p></div></div>
-    <div class="step"><div class="sn">4</div><div class="sb"><h2>確かめる</h2><p>いつものデータで一度動かします。決まった確認は、下の「3. 自動チェック」で機械に任せられます。</p></div></div>
+    <div class="step"><div class="sn">4</div><div class="sb"><h2>確かめる</h2><p>いつものデータで一度動かします。決まった確認は、下の「4. 自動チェック」で機械に任せられます。</p></div></div>
     <div class="step warn"><div class="sn">5</div><div class="sb"><h2>マージするか、戻すかを人が決める</h2><p>マージしたら、何を変えたかを一行で残します。おかしければ 1 のバージョンに戻します。</p><div class="callout"><b>履歴は消えません。</b>Git の履歴や共有ドライブのバージョンには、消したつもりの内容も残ります。API キー、パスワード、顧客や社員の名前は、AI に渡すファイルにも履歴にも最初から入れないでください。</div></div></div>
   </div>
 </section>
 
+<section class="blk" id="issue">
+  <h2>2. 課題管理：「なぜ直したか」を、記録とつなぐ</h2>
+  <p class="easy"><b>ひとことで</b>やることを1件ずつ「チケット」という票にして、担当・期限・状態を1か所で見えるようにすることです。</p>
+  <p class="lead">バージョン管理に残るのは「何を変えたか」です。「誰に頼まれて、なぜ変えたか」「まだ終わっていないものは何か」は、課題管理に残します。<strong>2つを番号でつなぐ</strong>と、変更から依頼へ、依頼から変更へ、どちらからでもたどれます。AIに直させる回数が増えるほど、このつながりが効いてきます。</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>知りたいこと</th><th>見る場所</th><th>残し方</th></tr></thead>
+    <tbody>
+      <tr><td>何を、いつ変えたか</td><td>バージョン管理（Git・SVN）</td><td>コミットするたびに自動で残る</td></tr>
+      <tr><td>なぜ変えたか、誰の依頼か</td><td>課題管理のチケット</td><td>直し始める前に、1件1枚で書く</td></tr>
+      <tr><td>誰が、いつまでにやるか</td><td>課題管理のチケット</td><td>担当者と期限を1つずつ決める</td></tr>
+      <tr><td>この変更は、どの依頼のものか</td><td>両方</td><td>コミットの説明文に<strong>チケット番号を書く</strong></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><b>道具の前に決めること。</b>「チケットの無い変更はしない」「1つのチケットに1つの用件」の2つです。数人なら、番号・用件・担当・期限・状態の5列を作ったスプレッドシートでも始められます。</div>
+
+  <h3 class="h3">SVN を使っている会社なら：Redmine をつなぐ</h3>
+  <p class="lead">社内のシステム開発では、Git より前からある SVN（Subversion）が今も使われていることがあります。課題管理のために、急いで Git へ移す必要はありません。無料で使えるオープンソースの課題管理ツール Redmine は、<strong>標準の機能で SVN とつながります</strong>。今のリポジトリは移さず、隣に Redmine を置く形です。</p>
+
+  <figure class="fig" aria-label="SVNとRedmineの全体構成">
+    <div class="ft">図3　全体構成：SVN はそのまま、隣に Redmine を置く</div>
+    <div class="svgw">
+    <svg viewBox="0 0 640 310" role="img" aria-label="担当者のパソコンからSVNサーバーへコミットし、ブラウザでRedmineのチケットを見る。RedmineはSVNサーバーの履歴を読みに行く">
+      <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dot-main"/></marker></defs>
+      <rect x="6" y="6" width="628" height="298" rx="12" fill="none" stroke="#8A8F9C" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="20" y="28" class="sm">社内ネットワーク</text>
+      <rect class="pr" x="24" y="105" width="150" height="100" rx="8"/>
+      <text x="99" y="136" class="lb" text-anchor="middle">担当者のパソコン</text>
+      <text x="99" y="160" class="sm" text-anchor="middle">SVN の操作ツール</text>
+      <text x="99" y="180" class="sm" text-anchor="middle">ブラウザ</text>
+      <rect class="pr" x="410" y="40" width="204" height="78" rx="8"/>
+      <text x="512" y="72" class="lb" text-anchor="middle">SVN サーバー</text>
+      <text x="512" y="95" class="sm" text-anchor="middle">今のリポジトリのまま</text>
+      <rect class="pr" x="410" y="204" width="204" height="84" rx="8"/>
+      <text x="512" y="236" class="lb" text-anchor="middle">Redmine（新しく置く）</text>
+      <text x="512" y="260" class="sm" text-anchor="middle">チケット・担当・期限・状態</text>
+      <path class="ln-main" style="stroke-width:2.5" d="M176 135 L406 80" marker-end="url(#arw)"/>
+      <path class="ln-main" style="stroke-width:2.5" d="M176 178 L406 244" marker-end="url(#arw)"/>
+      <path class="ln-main" style="stroke-width:2.5" d="M512 202 L512 121" marker-end="url(#arw)"/>
+      <text x="282" y="82" class="sm" text-anchor="middle">① 番号を書いてコミット</text>
+      <text x="274" y="240" class="sm" text-anchor="middle">② チケットを書く・見る</text>
+      <text x="502" y="166" class="sm" text-anchor="end">③ 履歴を読みに行く</text>
+    </svg>
+    </div>
+    <p class="hint">スマホでは図を横にずらして見られます。</p>
+    <figcaption>SVN サーバーが社内にある場合の例です。担当者の SVN の使い方は、説明文に番号を足すこと以外は変わりません。Redmine に登録する SVN のアカウントは、読むだけの権限にしておくと安全です。</figcaption>
+  </figure>
+
+  <figure class="fig" aria-label="コミットとチケットが結び付く流れ">
+    <div class="ft">図4　コミットとチケットが結び付く流れ</div>
+    <div class="ov">
+      <div class="box"><span class="ic">🎫</span><span class="nm">① 票を作る</span><span class="ds">「請求書の税率を直す」を登録。番号 #123 が付く</span></div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="box"><span class="ic">✏️</span><span class="nm">② 直して残す</span><span class="ds">説明文に #123 を書いてコミットする</span></div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="box"><span class="ic">🔗</span><span class="nm">③ つながる</span><span class="ds">Redmine が説明文を読み、#123 に変更を並べる</span></div>
+      <span class="ar" aria-hidden="true">→</span>
+      <div class="box me"><span class="ic">🙋</span><span class="nm">④ 人が閉じる</span><span class="ds">変更と結果を確かめて「完了」にする</span></div>
+    </div>
+    <div class="diff" aria-label="コミットの説明文の見本">
+      <div class="h">見本：コミットの説明文</div>
+      <div class="same">refs #123 請求書の税率を10%に変更      …… #123 に結び付けるだけ</div>
+      <div class="same">fixes #123 請求書の税率を10%に変更     …… 結び付けて、状態も変える</div>
+    </div>
+    <figcaption><code>refs</code> と <code>fixes</code> は Redmine の最初からの合言葉です。<code>fixes</code> で状態を変えるには、変更後の状態を管理画面で先に決めておきます（最初は未設定）。慣れるまでは <code>refs</code> だけにして、完了は人が付けるのがおすすめです。</figcaption>
+  </figure>
+
+  <h3 class="h3">Redmine・Backlog・Jira の比べ方</h3>
+  <p class="lead">SVN を使い続けるかどうかで、選び方が変わります。2026年12月24日に公式ページで確かめた内容です。</p>
+  <div class="tw"><table class="cmp">
+    <thead><tr><th>比べる点</th><th>Redmine</th><th>Backlog</th><th>Jira</th></tr></thead>
+    <tbody>
+      <tr><td>置き場所</td><td>自社で用意するサーバー</td><td>クラウド。自社サーバーに置くオンプレミス版もある</td><td>クラウド。自社に置く Data Center 版は<strong>新規の販売が終了</strong>し、2029年3月に提供も終わる</td></tr>
+      <tr><td>SVN とのつながり</td><td>標準の機能でつながる</td><td>クラウド版は<strong>2027年3月30日で SVN の提供を終了</strong>。オンプレミス版も終了予定（時期は未定）</td><td>クラウド版は、他社製の追加アプリを入れてつなぐ</td></tr>
+      <tr><td>費用のかかり方</td><td>ソフトは無料。サーバー代と、入れる・守る手間がかかる</td><td>クラウド版はプランごとの月額。オンプレミス版は人数に応じた年額とサーバー代</td><td>1人あたりの月額。10人までの無料プランがある</td></tr>
+      <tr><td>向いている会社</td><td>SVN を続ける。社内か委託先にサーバーを見られる人がいる</td><td>Git を使う、または Git へ移る予定がある</td><td>Git を使い、細かい進行管理までしたい</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><b>Backlog で SVN を使っている場合。</b>クラウド版では、新しい SVN リポジトリの作成が2026年12月25日に止まり、2027年3月31日から SVN が使えなくなります。社外の SVN を Backlog から見る機能も対象です。データは2027年4月30日に削除されるので、それまでに Git へ移すか、データを手元に残します。</div>
+
+  <h3 class="h3">導入の5つの手順</h3>
+  <div class="steps">
+    <div class="step"><div class="sn">1</div><div class="sb"><h2>今の環境を書き出す</h2><p>SVN のバージョン、サーバーの OS、リポジトリの URL、使う人数の4つです。SVN は 1.14 と 1.15 がサポート中で、1.13 以前は終わっています。古ければ、先に上げるかどうかを決めます。</p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sb"><h2>試し用の Redmine を立てる</h2><p>本番の SVN サーバーとは別の場所に置きます。Redmine を動かす側にも SVN のコマンドが要ります。Redmine 5.1 以前はサポートが終わっているので、新しいものを選びます。</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sb"><h2>リポジトリを1つだけつなぐ</h2><p>Redmine のプロジェクトの設定に、SVN の URL と読むだけのアカウントを登録します。最初の設定では、<strong>誰かがリポジトリの画面を開いたときにだけ</strong>新しいコミットを取り込みます。すぐ反映したければ、定期的に取り込む設定を足します。</p></div></div>
+    <div class="step"><div class="sn">4</div><div class="sb"><h2>1チームで2週間試す</h2><p>決まりは「説明文に <code>refs #番号</code> を書く」の1つだけにします。番号の付いていないコミットが何件あったかを数え、続けられるかを見ます。</p></div></div>
+    <div class="step warn"><div class="sn">5</div><div class="sb"><h2>バックアップを決めてから広げる</h2><p>Redmine には仕事の経緯がたまります。データベースと添付ファイルの両方を毎日控え、<strong>一度は実際に戻してみて</strong>から全社に広げます。社外から使うなら、インターネットに直接公開せず VPN などを通します。</p></div></div>
+  </div>
+
+  <div class="tip"><b>AIと組み合わせるなら。</b>チケットの文面は、そのまま AI への依頼文になります。「困っていること・こうなってほしい・触らない所・確かめ方」の4つを書いておくと、人にも AI にも同じ票で頼めます。コミットの説明文も AI に下書きさせ、番号が合っているかだけ人が見ます。顧客名やパスワードはチケットにも書きません。</div>
+</section>
+
 <section class="blk" id="lang">
-  <h2>2. 言語の特徴：AIが書いたものは、どこで動くのか</h2>
+  <h2>3. 言語の特徴：AIが書いたものは、どこで動くのか</h2>
   <p class="easy"><b>ひとことで</b>言語は「機械への指示書の書き方」です。日本語と英語があるように何種類もあり、<strong>動かす場所ごとに通じる言語が決まっています</strong>。</p>
   <p class="lead">AIは頼めばどの言語でも書きます。だからこそ、<strong>自社の環境で動く言語を、こちらから指定する</strong>ことが大事です。言語を選ぶ基準は性能ではなく「普段使っているサービスの中で動くか」です。</p>
 
 
   <figure class="fig" aria-label="言語が動く場所の地図">
-    <div class="ft">図3　どの言語が、どこで動くか</div>
+    <div class="ft">図5　どの言語が、どこで動くか</div>
     <div class="where">
       <div class="pl"><div class="pn"><span>☁️</span>Google のクラウド</div><div class="pd">スプレッドシート・Gmail・フォーム</div><span class="chip">Apps Script</span></div>
       <div class="pl"><div class="pn"><span>☁️</span>Microsoft 365</div><div class="pd">Excel・Outlook・Teams</div><span class="chip">Office Scripts</span><span class="chip">Power Automate</span></div>
@@ -479,11 +578,11 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
 </section>
 
 <section class="blk" id="check">
-  <h2>3. 自動チェック：決まった確認は、機械に任せる</h2>
+  <h2>4. 自動チェック：決まった確認は、機械に任せる</h2>
   <p class="easy"><b>ひとことで</b>毎回同じ「チェックリスト」を、人の代わりに機械が読み上げて確かめてくれる仕組みです。</p>
   <p class="lead">直すたびに同じ確認を手でやると、いつか抜けます。合否がはっきり決まる確認は、仕組みに毎回やらせます。文章の良し悪しや、マージするかどうかの判断は人に残します。</p>
   <figure class="fig" aria-label="自動チェックの流れ">
-    <div class="ft">図4　直してから使い始めるまで</div>
+    <div class="ft">図6　直してから使い始めるまで</div>
     <div class="cf">
       <div class="st"><b>✏️ 直す</b>AIに直させて保存する</div>
       <span class="ar" aria-hidden="true">→</span>
@@ -533,7 +632,7 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
 </section>
 
 <section class="blk" id="ask">
-  <h2>4. AIに頼むときの一言</h2>
+  <h2>5. AIに頼むときの一言</h2>
   <p class="easy"><b>ひとことで</b>下の文をコピーして、AIへのお願いの最後に貼るだけです。〇〇の所だけ自分の環境に書き換えます。</p>
   <p class="lead">次の文面を、修正を頼む指示の最後に付けてください。言語と動く場所を固定し、変更の範囲と戻し方を AI に先に言わせることで、思わぬ書き換えを防ぎます。</p>
   <div class="codewrap">
@@ -561,6 +660,7 @@ print(df.iloc[0:99, 0].isna().sum())         # A列の2〜100行目の空欄</pr
 
 <footer class="wrap">
   <p>出典（2026年12月19日に確認）：<a href="https://support.google.com/drive/answer/2409045" target="_blank" rel="noopener">Google ドライブ ヘルプ「アクティビティとファイルのバージョンを確認する」</a>（30日・100バージョン）／<a href="https://support.microsoft.com/en-us/sharepoint/lists/documents-and-library/how-versioning-works-in-lists-and-libraries" target="_blank" rel="noopener">Microsoft サポート「How versioning works in lists and libraries」</a>（既定で有効・500バージョン）／<a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Google for Developers「Quotas for Google Services」</a>（1回6分、トリガー合計 90分／6時間）／<a href="https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences" target="_blank" rel="noopener">Microsoft Learn「Differences between Office Scripts and VBA macros」</a>（動く場所・権限・Power Automate）／<a href="https://docs.github.com/en/actions/concepts/billing-and-usage" target="_blank" rel="noopener">GitHub Docs「Billing and usage」</a>（公開リポジトリの標準ランナーは無料）。上限や料金は変わるため、使い始める前に確認し直してください。</p>
+  <p style="margin-top:.6rem;">「2. 課題管理」の出典（2026年12月24日に確認）：<a href="https://www.redmine.org/" target="_blank" rel="noopener">Redmine 公式</a>（オープンソース・SVN 連携）／<a href="https://www.redmine.org/projects/redmine/wiki/RedmineSettings" target="_blank" rel="noopener">Redmine「RedmineSettings」</a>（refs・fixes、完了時の状態は未設定、自動取り込み）／<a href="https://www.redmine.org/projects/redmine/wiki/redminerepositories" target="_blank" rel="noopener">Redmine「RedmineRepositories」</a>（SVN の URL の登録）／<a href="https://www.redmine.org/projects/redmine/wiki/FAQ" target="_blank" rel="noopener">Redmine「FAQ」</a>（SVN コマンドが必要、画面を開いたときに取り込む）／<a href="https://www.redmine.org/projects/redmine/wiki/download" target="_blank" rel="noopener">Redmine「Download」</a>（サポート中のバージョン）／<a href="https://subversion.apache.org/docs/release-notes/" target="_blank" rel="noopener">Apache Subversion「Release Notes」</a>（サポート中のバージョン）／<a href="https://svnbook.red-bean.com/en/1.8/svn.basic.in-action.html" target="_blank" rel="noopener">Version Control with Subversion</a>（通し番号とコミットの共有）／<a href="https://backlog.com/ja/blog/backlog-update-subversion-end-of-support/" target="_blank" rel="noopener">Backlog「Subversion機能の提供終了のお知らせ」</a>／<a href="https://backlog.com/ja/pricing/" target="_blank" rel="noopener">Backlog「料金プラン」</a>／<a href="https://backlog.com/ja/enterprise/" target="_blank" rel="noopener">Backlog「オンプレミス」</a>／<a href="https://www.atlassian.com/licensing/data-center-end-of-life" target="_blank" rel="noopener">Atlassian「Data Center End of Life」</a>（新規販売は2026年3月30日まで、提供は2029年3月28日まで）／<a href="https://www.atlassian.com/ja/software/jira/pricing" target="_blank" rel="noopener">Atlassian「Jira 価格プラン」</a>／<a href="https://marketplace.atlassian.com/apps/1212265/svn-gateway-subversion-links-in-jira" target="_blank" rel="noopener">Atlassian Marketplace</a>（クラウド版 Jira 用の SVN 連携アプリの例）。「向いている会社」と「導入の5つの手順」の進め方は、この講座としての考え方です。</p>
   <p style="margin-top:.6rem;">関連：<a href="models.html">モデルと用語</a>／<a href="agent.html">エージェント設計</a></p>
 </footer>
 
